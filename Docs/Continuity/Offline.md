@@ -99,6 +99,10 @@ python -B Tools/Procedural-01/tests/workshop.py
 
 For the Pixie variant, run the source inspection from its own IRIS checkout with `--local-pixie` added. Run it before editing. The project guides describe dependency installation, builds and acceptance separately.
 
+## Optional VDR companion
+
+The same release offers [Project-IRIS-1.0.0-VDR.zip](https://github.com/Sakamoto0110/Project-IRIS/releases/download/v1.0.0/Project-IRIS-1.0.0-VDR.zip) and [Project-IRIS-1.0.0-VDR.sha256](https://github.com/Sakamoto0110/Project-IRIS/releases/download/v1.0.0/Project-IRIS-1.0.0-VDR.sha256). [Check and extract the companion](../../Coordination/AgentFiles/README.md) separately. From its folder run `python -B vdr_agents.py --install "$HOME/dev/iris-v1"`, using the same destination as the main recovery. The three new files and `.resources` belong above the individual Git roots. The add-on includes five reviewed assets with their provenance and a local CLI. The main ZIP, checksum and release tag are unchanged.
+
 ## Archive contents and terms
 
 `Project-IRIS.bundle` holds the release's IRIS checkout and history. `Sources-and-Lumen-LFS.zip` preserves the twelve public source selections and the Lumen LFS cache. `snapshot.json` identifies the exact commits, optional patches and expected asset counts. Keep these files and the checksum list together.

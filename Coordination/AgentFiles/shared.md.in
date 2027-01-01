@@ -1,0 +1,34 @@
+## Shared assets for every project under this folder
+
+Use the `vD-Resources` (VDR) store beside this file. The store directory is
+`.resources`. Read [the asset contract](.resources/AGENTS.md) before adopting
+or changing an asset. Each member repository keeps its own project instructions.
+
+For an icon, logo, font or other reusable asset, consult VDR first. An alias
+selects one file. A tag selects a group. Check provenance, terms and required
+notices with `vdr info`. Preserve the curated name and use `vdr cp` to stage
+the selection in a new directory. Inspect conflicts before changing a project.
+If an item is missing, report the gap instead of inventing a replacement.
+
+In PowerShell, locate this tree's CLI even if a different VDR is on PATH.
+Start in the common parent or any project below it.
+
+```powershell
+$folder = Get-Item -LiteralPath .
+while ($folder -and !(Test-Path -LiteralPath (Join-Path $folder.FullName 'codex-vdr.cmd') -PathType Leaf)) {
+    $folder = $folder.Parent
+}
+if (!$folder) { throw 'No shared VDR checkout above the current directory' }
+$vdr = Join-Path $folder.FullName '.resources/vdr.cmd'
+if (!(Test-Path -LiteralPath $vdr -PathType Leaf)) { throw 'Missing VDR in the shared parent' }
+& $vdr search neko
+& $vdr get neko-purple-light --abs
+& $vdr info neko-purple-light
+# After review, pass a new staging directory to the copy command.
+# & $vdr cp neko-purple-light "$stage"
+```
+
+`neko-purple-light` selects the ICO. `neko-purple-light.png` selects a
+different file. Copying `inter-regular.ttf` also brings `inter-license.txt`.
+The shared checkout may contain a limited offline catalog. Check
+`.resources/README.md` before assuming a pack or download is available.

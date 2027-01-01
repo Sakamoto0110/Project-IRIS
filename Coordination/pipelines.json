@@ -7,9 +7,9 @@
       "steps": [
         {
           "project": "vdr",
-          "action": "Identify the store revision. Resolve the exact alias with vdr get and inspect its origin and notices with vdr info.",
+          "action": "Check both top-level guides, then identify the store revision. Resolve the exact alias with vdr get and inspect its origin and notices with vdr info.",
           "tools": ["git", "python", "pillow", "vdr"],
-          "inputs": ["vdr-contract"]
+          "inputs": ["vdr-codex", "vdr-claude", "vdr-contract"]
         },
         {
           "project": "vdr",

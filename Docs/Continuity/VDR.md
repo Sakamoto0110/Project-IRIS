@@ -6,6 +6,7 @@
 
 | I need to | Start here |
 | --- | --- |
+| Add agent instructions and local asset lookup to the first kit | Install the [optional offline companion](../../Coordination/AgentFiles/README.md), then check [agent discovery](#agent-discovery). |
 | Verify the files in the first offline kit | [Verify the receivers](#verify-the-receivers). Only a current IRIS checkout and the recovered projects are needed. |
 | Reproduce the reviewed catalog | [Recover the store](#recover-the-store). The store can live separately from the projects. |
 | Change a font, icon or logo | [Review one adoption](#review-one-adoption). Compare the source, the local copy and the built product. |
@@ -51,7 +52,7 @@ if ($LASTEXITCODE) { throw 'Review the selected commit and working tree' }
 if ($LASTEXITCODE) { throw 'Review the VDR catalog and source files' }
 ```
 
-The Git check verifies the selected revision and checkout state. The asset check reads `.resources/manifest.json` and verifies five selected aliases, file locations, hashes, license metadata and actual bytes. These two checks answer different questions. An updated store can still contain all five reviewed files. A clean checkout can contain a new catalog with different aliases.
+The Git check verifies the selected revision, checkout state and parent discovery files. The asset check reads `.resources/manifest.json` and verifies five selected aliases, file locations, hashes, license metadata and actual bytes. These two checks answer different questions. An updated store can still contain all five reviewed files. A clean checkout can contain a new catalog with different aliases.
 
 For a **new combined recovery**, use a different unused parent. The default [twelve repositories](README.md#what-is-frozen-here) stay unchanged. Adding `--with-vdr` brings the count to 13. Provision [Lumen LFS separately](README.md#restore-an-exact-source-set) if starting from GitHub.
 
@@ -75,15 +76,76 @@ if (Test-Path -LiteralPath $store) { throw 'Inspect the existing store first' }
 git clone https://github.com/Sakamoto0110/vD-Resources.git "$store"
 if ($LASTEXITCODE) { throw 'Inspect the incomplete clone' }
 git -C "$store" rev-parse HEAD
+python -B Coordination/vdr_agents.py --install "$parent"
+if ($LASTEXITCODE) { throw 'Review existing parent instructions' }
 .\iris.cmd project vdr
 .\iris.cmd plan asset-review
 ```
 
 A plan returns `REVIEW` (exit 3) when the tools are present and a person still has to review terms. `BLOCKED` (exit 2) identifies missing or disabled inputs. The [planner](../../Coordination/README.md#choose-a-plan) resolves installations relative to IRIS. Only the `assets` command accepts an alternate root for this workflow.
 
+## Agent discovery
+
+`AGENTS.md` and `CLAUDE.md` belong in the common parent. A session inside a sibling repository has no reason to descend into `.resources` to find its instructions. The parent files direct it there. For an online recovery, `--with-vdr` and `--only VDR` install these files automatically. The [offline companion](../../Coordination/AgentFiles/README.md) supplies them and a limited VDR catalog. The original source kit still works on its own.
+
+```text
+iris-v1/
+├── AGENTS.md
+├── CLAUDE.md
+├── codex-vdr.cmd
+├── .resources/
+│   ├── AGENTS.md
+│   ├── manifest.json
+│   ├── tools/vdr.py
+│   └── vdr.cmd
+├── Project-IRIS/
+├── CatgirlsWorkspace/
+├── PixieEngineWorkspace/
+├── Lumen/
+└── NekoLib/
+```
+
+The [portable text](../../Coordination/AgentFiles/shared.md.in) adapts VDR's [two parent templates](https://github.com/Sakamoto0110/vD-Resources/tree/8bd25a47fb47513630b7b62a81e6af0bd40ca9de/templates). The original pointers assume `%USERPROFILE%\dev` and predate the public repository. The installer recognizes those exact copies at that original location and preserves them. New pointers locate the store relative to the common parent. They work even when `vdr` is missing from PATH or points to another checkout.
+
+For an existing full store, run these commands from current IRIS. Set `$parent` to the directory that contains `.resources`. Preview both pointers and the launcher before installing.
+
+```powershell
+python -B Coordination/vdr_agents.py --print
+python -B Coordination/vdr_agents.py --install "$parent"
+if ($LASTEXITCODE) { throw 'Inspect the conflict before continuing' }
+python -B Coordination/vdr_agents.py --check "$parent"
+```
+
+The installer checks all targets before creating any missing file. It refuses a Git root as the destination. If a parent has custom instructions, keep them. Review the matching section from `--print`, merge it into each relevant guide, then repeat the install. The launcher must match exactly. An existing VDR checkout and the offline subset must stay separate. No PATH entry, user configuration, workspace pin or member guide is rewritten.
+
+### Codex CLI inside a member
+
+[Codex instruction lookup](https://learn.chatgpt.com/docs/agent-configuration/agents-md) normally starts at the project root. In a nested Git repository this can skip the parent. Open PowerShell **inside the member** and run `& "$parent/codex-vdr.cmd"`. The [launcher](../../Coordination/AgentFiles/codex-vdr.cmd.in) sets [`project_root_markers`](https://learn.chatgpt.com/docs/config-file/config-reference) for that process. It uses its own filename as the marker because a member can have another directory called `.resources`. The child project's instructions stay in scope. Keep the launcher in the common parent.
+
+To check the CLI's actual input on a version with `debug prompt-input`, run this from the parent of a recovered Lumen tree. The diagnostic requires no model request. Keep full prompt data local.
+
+```powershell
+$parent = $PWD.Path
+Push-Location (Join-Path $parent 'Lumen')
+try {
+    $inputText = & "$parent/codex-vdr.cmd" debug prompt-input 'Check VDR discovery' | Out-String
+    if ($LASTEXITCODE -or $inputText -notmatch 'vD-Resources' -or
+        $inputText -notmatch 'Lumen project instructions') { throw 'Review Codex instruction discovery' }
+} finally {
+    Remove-Variable inputText -ErrorAction SilentlyContinue
+    Pop-Location
+}
+```
+
+This tests the CLI invocation. In another client, check the instructions shown for that session. Opening one member as a separate project may give the client a narrower root.
+
+### Claude Code
+
+The parent `CLAUDE.md` ends with `@.resources/AGENTS.md`. The [Claude Code import rules](https://code.claude.com/docs/en/memory) resolve this path relative to the importing file. Keep it on a separate line outside code fences. Review any import prompt and check `/memory` in a fresh session. Confirm both the common guidance and the member's own instructions. A local file check only proves that the import resolves on disk.
+
 ## Review one adoption
 
-Read the store's [AGENTS.md](https://github.com/Sakamoto0110/vD-Resources/blob/8bd25a47fb47513630b7b62a81e6af0bd40ca9de/AGENTS.md) and [catalog](https://github.com/Sakamoto0110/vD-Resources/blob/8bd25a47fb47513630b7b62a81e6af0bd40ca9de/MANIFEST.md). The VDR CLI imports Pillow. Check `python -c "from PIL import Image"` with the Python on PATH. Install Pillow in the intended Python environment if missing. The Git and IRIS file checks above do not require it.
+Read the store's [AGENTS.md](https://github.com/Sakamoto0110/vD-Resources/blob/8bd25a47fb47513630b7b62a81e6af0bd40ca9de/AGENTS.md) and [catalog](https://github.com/Sakamoto0110/vD-Resources/blob/8bd25a47fb47513630b7b62a81e6af0bd40ca9de/MANIFEST.md). The full VDR CLI imports Pillow. Check `python -c "from PIL import Image"` with the Python on PATH. Install Pillow in the intended Python environment if missing. The Git checks, IRIS file checks and offline companion's lookup and copy operations work without it.
 
 Use `$parent` from one of the store procedures. `vdr.cmd` resolves its own scripts, so it need not be on PATH. A tag can select many files. An alias identifies one file. For example, `neko-purple-light` selects an ICO while `neko-purple-light.png` selects the PNG.
 
@@ -112,6 +174,12 @@ foreach ($name in 'inter-regular.ttf', 'inter-license.txt') {
 ```
 
 `vdr cp` carries the font's notice. Keep the curated names on new imports. Compare the candidates before changing a consumer. If a deliberate update goes ahead, record the consumer revision, verify its inclusion rules and inspect a real build or package. Preserve the original terms. The MIT license of IRIS covers IRIS code. Catalog entries, vendor packs and other third-party files can carry separate terms.
+
+## Rebuild the offline companion
+
+From current IRIS, use `python -B Coordination/package_vdr.py "$parent/.resources" "$parent/vdr-build"` with a full VDR Git checkout containing the selected commit. The packaging machine needs Git, Python and Pillow. Choose an unused output folder. The [builder](../../Coordination/package_vdr.py) reads named Git blobs at the reviewed revision. It checks all five assets and their originals, validates the generated catalog with upstream tools and exports the installation and verification scripts. It adapts the VDR CLI to allow local lookup and copying, and defers image measurement dependencies. The tag vocabulary supports the validator. No pack contents, materials, remote sources, Git history, local cache, credentials or owner workspaces are bundled.
+
+Check the ZIP and matching SHA-256 file on a second machine or a clean recovery. Run the [offline walkthrough](../../Coordination/AgentFiles/README.md), confirm that all 21 consumer copies verify and compare both files from the font exercise. Keep the original source kit and its checksum intact. Changes to the selection need separate review of provenance, notices and distribution terms.
 
 ## Maintain the map
 

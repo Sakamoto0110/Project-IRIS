@@ -4,6 +4,8 @@
 
 The [public VDR catalog](../Docs/Continuity/VDR.md) is a separate project at `dev/.resources`. The current restoration tool accepts `--only VDR` for the store or `--with-vdr` to add it to the selected products. Its [reviewed assets](assets.json) can also verify an existing v1.0.0 recovery with no network access.
 
+Both VDR restoration modes also install [the parent instructions](../Docs/Continuity/VDR.md#agent-discovery). The [installer](vdr_agents.py) provides `--print`, `--install PARENT` and read-only `--check PARENT`. It keeps existing files and reports conflicts before installing. The [offline companion](AgentFiles/README.md) contains the same installer and the five approved assets. [package_vdr.py](package_vdr.py) builds it from the reviewed VDR revision.
+
 For the [offline release](../Docs/Continuity/Offline.md), use the copy of [recover.py](recover.py) in the extracted kit. It expects a sibling contents manifest, Git bundle and archives. The GitHub-generated source ZIP lacks those data files. The offline command restores the complete set, checks Git and LFS integrity, and optionally stages the two Pixie patches.
 
 [IRIS home](../README.md) · [Architecture](../Docs/Architecture.md) · [Connection register](../Docs/Contracts.md) · [Operations](../Docs/Operations.md)
@@ -96,7 +98,7 @@ An alternate Git worktree can have a different parent. Redirected Pictures folde
 
 [Map.check](iris.py) reads local files in the following order.
 
-1. Check each project anchor, relationship proof and recorded artifact. Then compare the reviewed VDR catalog entries, their source bytes and all six receivers, including local VAW Setup. For a partial checkout use [targeted checks](../Docs/Continuity/VDR.md#verify-the-receivers) instead.
+1. Check each project anchor, relationship proof and recorded artifact. Then compare the reviewed VDR catalog entries, their source bytes and all six receivers, including local VAW Setup. Verify the parent agent guides and launcher alongside the resource store. For a partial checkout use [targeted checks](../Docs/Continuity/VDR.md#verify-the-receivers) instead.
 2. For each workspace compare its ID and member set with the registry and composition. Compare member paths. Require an observed relation for each declared build dependency.
 3. For each package row require a known manifest path in the consumer's tool scope, inside the workspace. Compare the manifest SHA-256 with the composition. There are five Catgirls rows and one Pixie row in the reviewed composition. Three rows use the same graph manifest for different receivers.
 4. Compare the full SDK IDs in the declared selectors and their package catalogs. A file comparison does not inspect a running binary. See the [Calibrator mismatch](../Docs/Catgirls.md#replay-and-runtime-identity).

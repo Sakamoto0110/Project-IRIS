@@ -91,6 +91,9 @@ These are sibling locations on the reference workstation. The tree shows ownersh
 ```text
 Home
 ├─ dev
+│  ├─ AGENTS.md             common VDR guide for Codex
+│  ├─ CLAUDE.md             common guide and relative VDR import
+│  ├─ codex-vdr.cmd         session launcher for nested Git roots
 │  ├─ Project-IRIS [Git]    named .Iris on the original workstation
 │  │  ├─ Coordination       manifests, local reader and staging
 │  │  ├─ Docs               this maintainer guide
@@ -115,6 +118,8 @@ Home
 │  └─ NekoLib [Git]           .NET libraries, reference manual and tools
 └─ Pictures/Catgirls/Iris     private inputs, studies and run evidence
 ```
+
+The [top-level files](Continuity/VDR.md#agent-discovery) belong beside the checkouts. The folder containing them can have any name. The offline companion places the reviewed catalog in `.resources` without a Git history. The full online recovery uses a separate Git checkout there. Keep these two kinds of store in separate parents.
 
 The public workspace names link to their own setup guides at the revisions reviewed for this handoff. Use [CatgirlsWorkspace](https://github.com/Sakamoto0110/CatgirlsWorkspace/tree/68a6b8f9ffc4fbb032c6d27b574e7608918c2621) for character tools, [PixieEngineWorkspace](https://github.com/Sakamoto0110/PixieEngineWorkspace/tree/eda92e4e2e5bd1dec16a07e649d7d0d2c598df02) for engine tooling and [Lumen](https://github.com/Sakamoto0110/Lumen/tree/3b75124d6e954e89e92dc95c2e8f8258c6f885ac) for the game. Read the current composition before changing anything on a different revision.
 

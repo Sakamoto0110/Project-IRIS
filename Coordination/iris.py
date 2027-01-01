@@ -14,6 +14,7 @@ from pathlib import Path
 from zipfile import ZipFile, BadZipFile
 
 from asset_checks import AssetChecks
+import vdr_agents
 
 HERE = Path(__file__).resolve().parent
 ROOTS = {"iris": HERE.parent, "dev": HERE.parent.parent, "pictures": Path.home() / "Pictures",
@@ -253,6 +254,7 @@ class Map:
         for name, spec in self.artifacts.items():
             require(local(spec["path"]).is_file(), f"Missing artifact {name}")
         self.assets.verify(ROOTS["dev"], all_projects=True)
+        vdr_agents.prepare(ROOTS["dev"])
         for wid, workspace in self.workspaces.items():
             root = local(workspace["root"])
             workplace = read(root / workspace["contract"])

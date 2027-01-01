@@ -12,6 +12,8 @@ IRIS brings together the source recovery tools, maintainer guides and production
 
 The named ZIP includes IRIS, the twelve source checkouts and all 592 Lumen files managed by Git LFS. Verify and extract it, then run `python -B recover.py "$HOME/dev/iris-v1"` from the extracted folder. Choose an unused destination. You need Python 3.12+, Git and Git LFS. Source recovery works without a network connection. Building the products still requires their respective SDKs and toolchains.
 
+**For shared assets and agent discovery**, add the [optional VDR ZIP](https://github.com/Sakamoto0110/Project-IRIS/releases/download/v1.0.0/Project-IRIS-1.0.0-VDR.zip) and its [own checksum](https://github.com/Sakamoto0110/Project-IRIS/releases/download/v1.0.0/Project-IRIS-1.0.0-VDR.sha256). Follow the [offline setup](Coordination/AgentFiles/README.md). The installer places `AGENTS.md`, `CLAUDE.md`, `codex-vdr.cmd` and a five-file VDR catalog in the recovered projects' common parent. The catalog supports offline search, inspection and copying.
+
 ## Continue a project
 
 | Product | What the guide covers |
@@ -22,7 +24,7 @@ The named ZIP includes IRIS, the twelve source checkouts and all 592 Lumen files
 | [NekoLib](Docs/Continuity/NekoLib.md) | Maintain the stable 3.1.0 library family, qualify an application and prepare a coordinated 24-package candidate. |
 | [vD-Resources (VDR)](Docs/Continuity/VDR.md) | Recover the shared store, inspect asset provenance and verify the fonts, icons, logos and notices each consumer carries. |
 
-**Using VDR with the first release?** The [public store](https://github.com/Sakamoto0110/vD-Resources) joined the coordination map after v1.0.0. Its checkout is optional. From this version of IRIS, run `.\iris.cmd assets --root "$HOME/dev/iris-v1"` to check the 21 files already present in a restored kit. The check works offline without VDR installed. To retrieve the store along with a fresh GitHub recovery, use [`--with-vdr`](Docs/Continuity/VDR.md#recover-the-store).
+**Using VDR with the first release?** The [public store](https://github.com/Sakamoto0110/vD-Resources) joined the coordination map after the original ZIP. From this version of IRIS, run `.\iris.cmd assets --root "$HOME/dev/iris-v1"` to check the 21 files already present in a restored kit. The check works offline without VDR installed. To retrieve the full store along with a fresh GitHub recovery, use [`--with-vdr`](Docs/Continuity/VDR.md#recover-the-store).
 
 **Starting without the original machine?** Use the [continuity index](Docs/Continuity/README.md) for the exact revisions and recovery steps. From this checkout, `python -B Coordination/restore.py` lists the sources offline. [Recover the clean sources](Docs/Continuity/README.md#restore-an-exact-source-set) first. A separate [Pixie recovery](Docs/Continuity/README.md#recover-the-local-pixie-work) preserves 51 Engine and 27 Editor file changes. Each project retains its own Git history and release process.
 

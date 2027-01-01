@@ -1,0 +1,27 @@
+# VDR offline catalog for Project IRIS
+
+This is a limited catalog from [vD-Resources](https://github.com/Sakamoto0110/vD-Resources/tree/8bd25a47fb47513630b7b62a81e6af0bd40ca9de).
+The common parent of the project checkouts contains `AGENTS.md` and `CLAUDE.md`.
+Use the copy of `vdr.cmd` beside this file, even when another installation is on PATH.
+
+Consult [the generated catalog](MANIFEST.md) before choosing a shared mark or font.
+Use `search` for candidates, `get` to resolve one alias, `info` to read its provenance
+and `cp` to stage the reviewed file in a fresh directory. `list`, `tags`, `sets`
+and `exists` are available for discovery. Do not edit this offline store.
+Keep the curated name. Review any existing file in a consumer before adoption.
+
+- `neko-purple-light` and `neko-purple` select Windows ICO files.
+- `neko-purple-light.png` is the corresponding light PNG mark.
+- `inter-regular.ttf` selects Inter Regular. Its SIL Open Font License travels
+  with it as `inter-license.txt`. Inspect both files after copying.
+
+Check the receiving project file or asset declaration and verify the packaged
+result. Match the target type. An ICO for an executable and a PNG for a site
+serve different purposes. If an asset is absent, report it and consult the
+store maintainer. No external downloads, vendor packs, other materials or
+local cache are part of this catalog.
+
+The IRIS distributor adapted the upstream VDR CLI to expose only lookup and
+copy commands and to defer the Pillow import to image measurement. See
+`LICENSE` for the IRIS software and `fonts/inter-license.txt` for the font.
+Use a separate full VDR checkout for catalog maintenance.

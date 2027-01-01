@@ -132,6 +132,14 @@
   "disabledTools": [],
   "disabledByProject": {},
   "artifacts": {
+    "vdr-codex": {
+      "path": "dev/AGENTS.md",
+      "description": "Shared VDR instructions in the projects' common parent."
+    },
+    "vdr-claude": {
+      "path": "dev/CLAUDE.md",
+      "description": "Claude Code pointer importing .resources/AGENTS.md from the common parent."
+    },
     "vdr-contract": {
       "path": "dev/.resources/AGENTS.md",
       "description": "VDR selection, copying, provenance and catalog maintenance instructions."

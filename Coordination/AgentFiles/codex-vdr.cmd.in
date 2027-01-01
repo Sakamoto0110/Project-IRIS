@@ -1,0 +1,8 @@
+@echo off
+setlocal
+if not exist "%~dp0.resources\vdr.cmd" (
+    echo Missing .resources\vdr.cmd next to the launcher. 1>&2
+    exit /b 1
+)
+codex -c project_root_markers=[\"codex-vdr.cmd\"] %*
+exit /b %errorlevel%

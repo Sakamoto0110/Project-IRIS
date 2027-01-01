@@ -130,6 +130,10 @@ def main(argv=None):
                 if args.restore:
                     acquire(root / name, commit, changes)
                 inspect(root / name, commit, changes)
+        if root and "VDR" in families:
+            from vdr_agents import prepare
+            current = "VDR agent discovery"
+            prepare(root, install=bool(args.restore))
     except (OSError, subprocess.CalledProcessError, KeyError, ValueError) as exc:
         print(f"{current} failed. {exc}", file=sys.stderr)
         print("Keep any partial checkout. Inspect git status before trying a new directory.",

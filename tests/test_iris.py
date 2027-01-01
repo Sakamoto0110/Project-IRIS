@@ -86,6 +86,8 @@ class IrisTests(unittest.TestCase):
                 path = store / name
                 path.parent.mkdir(exist_ok=True, parents=True)
                 path.touch()
+            (self.root / "AGENTS.md").touch()
+            (self.root / "CLAUDE.md").touch()
             with patch("iris.importlib.util.find_spec", return_value=True), \
                     patch("iris.shutil.which", return_value="available"):
                 self.assertEqual(board.plan("asset-review"), 3)

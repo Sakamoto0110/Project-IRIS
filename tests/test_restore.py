@@ -40,10 +40,11 @@ class RecoveryChecks(unittest.TestCase):
         destination = Path(".resources")
         self.assertNotIn(destination, dict(restore.selection(None)))
         self.assertEqual(list(restore.selection(["VDR"])), [(destination, pin["commit"])])
-        with patch.object(restore, "inspect") as inspect:
+        with patch.object(restore, "inspect") as inspect, patch("vdr_agents.prepare") as prepare:
             self.assertEqual(restore.main(["--with-vdr", "--check", str(self.root)]), 0)
             self.assertEqual(inspect.call_count, 13)
             inspect.assert_called_with(self.root / destination, pin["commit"], False)
+            prepare.assert_called_once_with(self.root, install=False)
         with patch.object(restore, "git") as git:
             folder = self.root / destination
             restore.acquire(folder, pin["commit"], False)
