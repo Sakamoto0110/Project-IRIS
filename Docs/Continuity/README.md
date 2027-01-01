@@ -4,6 +4,8 @@
 
 If the original maintainer is unavailable, begin with the product you need to change. Each guide explains the architecture, a clean start, where to edit, how to test a first change, known limitations and where to record the next decision. All four products have independent entry points.
 
+**For a single download**, use the [offline release](https://github.com/Sakamoto0110/Project-IRIS/releases/tag/v1.0.0) and [recovery instructions](Offline.md). This path uses the packaged Lumen cache. The GitHub restoration procedure below is an alternative for retrieving selected sources directly from the upstream repositories.
+
 | Product | First task for a new maintainer | What to deliver back |
 | --- | --- | --- |
 | [Lumen](Lumen.md) | Restore the game assets. Follow a single watch from input through simulation and presentation. | An asset check, the player and SDK identity, a tested route and any remaining export or playtest gaps. |
@@ -96,9 +98,9 @@ The checks below were run on 1 January 2027. The results apply to the selected r
 
 | Exercise | Result | Remaining boundary |
 | --- | --- | --- |
-| Clone Project IRIS without a credential helper | The clean checkout passed 13 repository tests and two workshop tests. Staging carries 418 tool files plus the MIT notice. The provider was paused with no local observation. | No service, paid operation or private study was needed. |
+| Clone Project IRIS without a credential helper | The initial checkout passed 13 repository tests and two workshop tests. Version 1.0.0 adds six offline recovery tests. Staging carries 418 tool files plus the MIT notice. The provider was paused with no local observation. | No service, paid operation or private study was needed. |
 | Restore from GitHub | Twelve source checkouts matched the full IDs and both workspace compositions. | SDK provisioning, dependencies and compilation are separate steps. |
-| Recover from an offline archive on the reference machine | A fresh extraction restored all twelve Git checkouts. Lumen's 422 distinct LFS objects populated 592 files with no pointers left. Git LFS integrity checks and the runtime asset check passed. | The offline archive stays local. Public readers use the GitHub sources and LFS steps above. |
+| Recover from an offline archive on the reference machine | A fresh extraction restored all twelve Git checkouts. Lumen's 422 distinct LFS objects populated 592 files with no pointers left. Git LFS integrity checks and the runtime asset check passed. | The [public offline kit](Offline.md) excludes machine-specific test logs, personal state and private build prerequisites. |
 | Repeat Pixie recovery in a second directory | The five checkouts verified with both staged patches. The Git trees matched the captured Engine and Editor trees, including previously untracked files. | These development changes need their own builds and consumer acceptance. |
 | Compare the earlier Catgirls installation | The staged CLI and Calibrator agreed on eight replay cases and 44 comparisons. Studio 2.75's simulated catalog report succeeded. The older viewer loaded Pixie `1db5853b` while its baseline required `4b08aa27`. | No rebuild was performed. Use the public recipe's own selection for a new checkout. |
 | Trace Violeta and inspect the game | A fresh [isolated export](../Production.md#5-rehearse-export-and-installation-in-isolation) matched both installed files. All seven comparisons passed. A changed recipe seed failed exactly one comparison. The existing Release declaration matched 58 assets and 392 development inputs. | A game walkthrough, full Release suite and Shipping acceptance remain separate. |

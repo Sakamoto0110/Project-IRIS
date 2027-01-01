@@ -55,6 +55,14 @@ def change(name, commit):
     return spec, str(patch)
 
 
+def apply_change(folder, commit):
+    """Stage the reviewed patch in a freshly restored, clean member."""
+    spec, patch = change(folder.name, commit)
+    git(folder, "apply", "--check", "--index", "--whitespace=nowarn", patch)
+    git(folder, "apply", "--index", "--whitespace=nowarn", patch)
+    require(git(folder, "write-tree") == spec["tree"], f"Tree mismatch for {folder.name}")
+
+
 def acquire(folder, commit, with_changes):
     folder.mkdir(parents=True, exist_ok=False)
     git(folder, "init", "--quiet")
@@ -63,10 +71,7 @@ def acquire(folder, commit, with_changes):
     git(folder, "checkout", "--quiet", "--detach", commit)
     verify_composition(folder)
     if with_changes:
-        spec, patch = change(folder.name, commit)
-        git(folder, "apply", "--check", "--index", "--whitespace=nowarn", patch)
-        git(folder, "apply", "--index", "--whitespace=nowarn", patch)
-        require(git(folder, "write-tree") == spec["tree"], f"Tree mismatch for {folder.name}")
+        apply_change(folder, commit)
 
 
 def inspect(folder, commit, with_changes):

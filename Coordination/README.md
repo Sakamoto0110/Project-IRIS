@@ -2,6 +2,8 @@
 
 **To recover published source**, use the separate [continuity guide](../Docs/Continuity/README.md) and [restore.py](restore.py). Its [source manifest](sources.json) selects twelve repositories for reproduction. The operator commands below inspect the installed integration environment and the original studies. They have a different scope.
 
+For the [offline release](../Docs/Continuity/Offline.md), use the copy of [recover.py](recover.py) in the extracted kit. It expects a sibling contents manifest, Git bundle and archives. The GitHub-generated source ZIP lacks those data files. The offline command restores the complete set, checks Git and LFS integrity, and optionally stages the two Pixie patches.
+
 [IRIS home](../README.md) · [Architecture](../Docs/Architecture.md) · [Connection register](../Docs/Contracts.md) · [Operations](../Docs/Operations.md)
 
 This is the operator's reference for the local map. The owner sets priorities and spending decisions. A maintainer or Codex follows the map during active work. Each producer owns its files and each receiver decides which version to adopt. The reader has no background service, job queue or automatic authority over another project.

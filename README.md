@@ -6,6 +6,12 @@
 
 IRIS brings together the source recovery tools, maintainer guides and production tools for four independent projects. Start with the product you want to continue. A new maintainer can recover all twelve Git repositories at known revisions, inspect the changes that had not reached a branch, and follow the build, test and release instructions for each one.
 
+## Download the offline kit
+
+**[Project IRIS 1.0.0 — Offline Recovery Kit](https://github.com/Sakamoto0110/Project-IRIS/releases/download/v1.0.0/Project-IRIS-1.0.0-Offline.zip)** · [Release and SHA-256](https://github.com/Sakamoto0110/Project-IRIS/releases/tag/v1.0.0) · [Offline instructions](Docs/Continuity/Offline.md)
+
+The named ZIP includes IRIS, the twelve source checkouts and all 592 Lumen files managed by Git LFS. Verify and extract it, then run `python -B recover.py "$HOME/dev/iris-v1"` from the extracted folder. Choose an unused destination. You need Python 3.12+, Git and Git LFS. Source recovery works without a network connection. Building the products still requires their respective SDKs and toolchains.
+
 ## Continue a project
 
 | Product | What the guide covers |
