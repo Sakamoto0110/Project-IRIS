@@ -1,5 +1,7 @@
 # Violeta and the Iris character workshop
 
+[IRIS home](README.md) · [How the study becomes a game asset](Docs/Production.md) · [Isolated export exercise](Docs/Production.md#5-rehearse-export-and-installation-in-isolation)
+
 ## Open the local experiment
 
 From the Iris repository, run `.\iris.cmd workshop` to open the [current workshop](Tools/Procedural-01/README.md) with the local actor library. The original study remains in `%USERPROFILE%\Pictures\Catgirls\Iris\Procedural-01`. From an extracted authoring archive, open `Abrir Iris.cmd`. The Python server listens on a random loopback port. Leave its console open while generating. Use Ctrl+C to stop it.
@@ -55,11 +57,16 @@ python -B pixie_export.py export artifacts/violeta-api --profile play
 python -B pixie_export.py verify artifacts/violeta-api/violeta-api-pixie-play.zip
 ```
 
-Run the original export commands from the workshop root. The install step is separate from the browser download and requires a game project root.
+Run the original export commands from the workshop root.
 
 ```powershell
 python -B pixie_export.py export artifacts/violeta-api
 python -B pixie_export.py verify artifacts/violeta-api/violeta-api-pixie.zip
+```
+
+**Receiver write.** The next command installs files in the actual Lumen checkout. Use the [isolated exercise](Docs/Production.md#5-rehearse-export-and-installation-in-isolation) for a first run. Check the selected worktree and confirm that this is the actor and project you intend to update before installing.
+
+```powershell
 python -B pixie_export.py install artifacts/violeta-api/violeta-api-pixie.zip --project "$HOME\dev\Lumen"
 ```
 

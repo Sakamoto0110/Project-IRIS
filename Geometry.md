@@ -1,6 +1,8 @@
 # Character geometry for Pixie
 
-[Compare the original and optimized characters](../../Pictures/Catgirls/Iris/Procedural-01/optimization/release/index.html) · [Audit and run measurements](../../Pictures/Catgirls/Iris/Procedural-01/optimization/release/audit.json) · [Optimized Lumen build](../Lumen/build/iris-0.8.0.0/DevOps-IrisPlay/)
+[Production guide](Docs/Production.md#4-bake-and-choose-geometry) · [Profile comparison procedure](Tools/Procedural-01/optimization/quality/README.md) · [Game checks](Docs/Pixie-Lumen.md#choose-the-evidence-that-answers-the-question)
+
+The original comparison and measurements are local outputs. Open `index.html` and `audit.json` under `$HOME/Pictures/Catgirls/Iris/Procedural-01/optimization/release/` on the reference machine. Its optimized game build lives under `$HOME/dev/Lumen/build/iris-0.8.0.0/DevOps-IrisPlay/`. A source clone contains the procedures for making comparisons.
 
 ## Current release
 
@@ -58,14 +60,14 @@ $python = 'C:\Program Files\Blender Foundation\Blender 5.3\5.3\python\bin\python
 python -B optimization/stage.py --variants optimization/new-play --dry-run
 ```
 
-For new characters use the workshop or `--archive` with any verified compatible gameplay ZIP. To read custom installed pairs use `--input <npc-root> --actor <id>` and repeat the actor argument as needed. Recognized families use the workshop mesh naming convention. New families require visual review. A generic rig from an unrelated tool is outside the import contract. Use `stage.py --variants optimization/new-play --output <new-game-folder>` for a separate local Bridge package and `--verify <new-game-folder>` to check the result. [Comparison instructions](../../Pictures/Catgirls/Iris/Procedural-01/optimization/quality/README.md) cover custom actors. Run `python -B optimization/quality/review.py` and `python -B optimization/quality/audit.py` to recheck the recorded release.
+For new characters use the workshop or `--archive` with any verified compatible gameplay ZIP. To read custom installed pairs use `--input <npc-root> --actor <id>` and repeat the actor argument as needed. Recognized families use the workshop mesh naming convention. New families require visual review. A generic rig from an unrelated tool is outside the import contract. Use `stage.py --variants optimization/new-play --output <new-game-folder>` for a separate local Bridge package and `--verify <new-game-folder>` to check the result. [Comparison instructions](Tools/Procedural-01/optimization/quality/README.md) cover custom actors. Run `python -B optimization/quality/review.py` and `python -B optimization/quality/audit.py` to recheck the recorded release.
 
 ## Historical geometry study
 
 The following records describe the previous close, game and distance candidates. Their profile names and preservation rules remain available in the low-level optimizer. The current workshop names use `focus`, `play` and `crowd` instead.
 
 
-[Inspect the offline comparisons](../../Pictures/Catgirls/Iris/Procedural-01/optimization/visual/index.html)
+See the [offline comparison procedure](Tools/Procedural-01/optimization/visual/README.md). The study's generated gallery is `optimization/visual/index.html` under the local `Procedural-01` library.
 
 ### What to use
 

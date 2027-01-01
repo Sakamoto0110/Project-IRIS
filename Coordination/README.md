@@ -1,75 +1,115 @@
-# Iris coordination
+# IRIS coordination and command reference
 
-[Project Iris](../README.md) is the owner's private, local platform for coordinating production across projects. This folder records how the work fits together today. Codex follows the map during an active conversation. It has no resident service, scheduled jobs or automatic authority in another checkout.
+**To recover published source**, use the separate [continuity guide](../Docs/Continuity/README.md) and [restore.py](restore.py). Its [source manifest](sources.json) selects twelve repositories for reproduction. The operator commands below inspect the installed integration environment and the original studies. They have a different scope.
 
-## Start here
+[IRIS home](../README.md) · [Architecture](../Docs/Architecture.md) · [Connection register](../Docs/Contracts.md) · [Operations](../Docs/Operations.md)
 
-Run these commands in PowerShell with Python 3.11 or newer. The reader uses the standard library and resolves paths from this folder.
+This is the operator's reference for the local map. The owner sets priorities and spending decisions. A maintainer or Codex follows the map during active work. Each producer owns its files and each receiver decides which version to adopt. The reader has no background service, job queue or automatic authority over another project.
+
+## Commands and effects
+
+Run in PowerShell from the IRIS repository root. [iris.cmd](../iris.cmd) forwards arguments to [iris.py](iris.py) using `python -B`. The same reader can be called as `python -B Coordination/iris.py`. The reader uses the standard library and requires Python 3.11+. Use Python 3.12+ for the workshop and the full source checkout.
 
 ```powershell
-Set-Location "$HOME\dev\.Iris\Coordination"
-python -B iris.py status
-python -B iris.py project lumen
-python -B iris.py plan actor-delivery
-python -B iris.py check
+.\iris.cmd --help
+.\iris.cmd tools
+.\iris.cmd project workshop
+.\iris.cmd plan actor-delivery
+$code = $LASTEXITCODE
+"Plan returned $code"
 ```
 
-| Question | Local record |
+| Invocation after `.\iris.cmd` | Reads and reports | Side effects and limits |
+| --- | --- | --- |
+| `status` or no command | Provider observation, free space on the checkout volume, project and plan IDs | Read-only. Output can include private credit information. |
+| `tools` | Top-level guides under `Tools/*/README.md` | Read-only. Counts source groups, independently of the resource tools available on the host. |
+| `project <id>` | Root, role, scoped tools and relations touching this project or its workspace | Read-only. Prints missing tools without failing a successful query. Workspace IDs themselves are not valid project arguments. |
+| `plan <id>` | Ordered steps, anchors, specified tools, recorded inputs and acceptance criteria | Read-only. Does not run a step or check every possible precondition. |
+| `check` | The full installation and original Violeta delivery described below | Read-only. Stops at the first failed requirement. It can fail because of an unrelated missing historical file. |
+| `api` | Local provider record or tracked defaults | Read-only without update arguments. Explicit updates write only the ignored local record. |
+| `stage <path> --dry-run` | Working versions of tracked tools and potential destination conflicts | Preflight only. Requires a Git checkout. |
+| `stage <path>` | The same tracked paths, relative to `Tools` | Copies files with exclusive creation. Use a fresh working area. Read [staging details](#staging-and-workshop). |
+| `workshop [--headless] [--root PATH]` | [Character studio](../Tools/Procedural-01/app.py) and selected local library | Starts a loopback server and creates the library if absent. UI actions can generate files, export and replace eligible archives. Stop with Ctrl+C. |
+
+Capture `$LASTEXITCODE` immediately after a command. The following states are specific to the planner.
+
+| Exit | How to interpret it |
 | --- | --- |
-| Which participant owns a step, where does it live and which tools can it use? | [Projects and workspaces](projects.json) |
-| What crosses a project boundary and which file supports that claim? | [Relationships](relations.json) |
-| Where are the tools, resources and default policies? | [Resource manifest](resources.json) |
-| Which provider decision and credit observation apply on this machine? | `python -B iris.py api` reads the ignored `provider.local.json` when present. |
-| In what order does a job move, and what counts as delivery? | [Pipeline plans](pipelines.json) |
-| How do I inspect the map or record a resource decision? | [Local reader](iris.py) |
+| 0 | A query succeeded. For `plan`, `INPUTS FOUND` means all declared prerequisites tested by that plan were found. Read the remaining acceptance text. |
+| 1 | Unknown identifier, invalid data, missing proof or another handled error. Read the first `Review required` message. |
+| 2 | `BLOCKED` when an anchor, tool or input is missing, disabled, paused or wrong. `DEFERRED` takes precedence for a deferred plan. Argument parsing also uses 2 for invalid syntax. |
+| 3 | `REVIEW` when at least one manual or provider check remains and nothing blocks the plan. |
 
-## Who coordinates what
+An installed application can return its own status. A tool labeled `found` may lack a required version, active compiler environment or usable GPU. A plan marked `documented` can return any prerequisite status.
 
-The owner sets priorities, spending decisions and exceptions. Codex reads the current request, checks the relevant records and source files, and coordinates the requested work. An agent working inside a member project follows its checkout instructions and ownership boundaries. VAW supplies reusable local governance for the two workspaces and Lumen. Keep Iris itself outside VAW profiles, registries, generated updates and deployment packages.
+## Choose a plan
 
-This is the first explicit map of previously manual coordination. Reading it cannot grant permissions, message another thread or start a job. A new conversation in another repository may need an explicit pointer to this folder.
+The exact order and acceptance criteria live in [pipelines.json](pipelines.json). A plan represents a task, not the full dependency graph. Arrows can go both ways because a consumer can supply feedback or a separately adapted source.
 
-```mermaid
-flowchart LR
-  CG[CatgirlsEngine] -->|Graph SDK| CLI[CatgirlsCLI]
-  CG -->|Graph SDK and scene catalog| S[CatgirlsStudio]
-  CG -->|Graph SDK| C[CatgirlsCalibrator]
-  CLI -->|Staged CLI| C
-  S -->|Catalog data| C
-  S -->|Originals and receipts| B[Iris body calibration]
-  S -->|Catalog selections| W[Iris workshop]
-  W -->|Rig and viewer| B
-  W -->|Gameplay model and mapping| L[Lumen]
-  L -.->|Motion source adapted locally| W
-  P[PixieEngine] -->|Calibrator SDK| C
-  P -->|Editor SDK| E[PixieEditor]
-  P -->|Game SDK| L
-  I[PixieInspector] --> E
-  PL[PixieLib] -->|NuGet| I
-  N[NPC studies] -.->|Proposed illustrated shots| L
-```
+| Plan ID | Order and purpose | What the operator still needs to establish |
+| --- | --- | --- |
+| `image-batch` | Studio prepares selections and estimates, then uses its provider only if requested. | Reuse existing originals first. Establish scope and budget, account for failures and retain receipts. [Studio image path](../Docs/Catgirls.md#trace-a-single-image) |
+| `upscale` | Studio reads an approved original and runs Real-ESRGAN locally. | Check scale, test-time augmentation, dimensions and transparency against the source. Preserve the original. |
+| `graph-review` | Engine package → CLI → Calibrator | Verify actual loaded modules, staged CLI and catalog. [Runtime identity](../Docs/Catgirls.md#replay-and-runtime-identity) |
+| `body-fit` | Inspect the two cohorts, use workshop modules, build and check the pilots. | Verify complete originals, manifests, fitted contours and overlays. [Pilot workflow](../Tools/Iris-Base/README.md) |
+| `actor-delivery` | Verify the study, export the pair, inspect installation in Lumen, then evaluate the player. | The listed example checks an existing Violeta delivery. A missing downstream ZIP is expected before the first export. [Rehearsal](../Docs/Production.md#5-rehearse-export-and-installation-in-isolation) |
+| `geometry` | Compare a workshop profile, then measure it in Lumen. | Hold actor, camera, lighting and hardware fixed. Review silhouette and motion independently of speed. [Geometry](../Geometry.md) |
+| `lumen-dev` | Identify the development SDK and toolchain, then use the selected Lumen preset. | Check the actual build, installed cast and runtime evidence. [Development setup](../Docs/Pixie-Lumen.md#resolve-the-sdk-before-rebuilding) |
+| `lumen-shipping` | Select an isolated project copy and compatible public SDK, then verify the export. | Inspect the exporter identity and manifest, launch without source assets and record the walkthrough. Publication is separate. |
+| `hybrid-dialogue` | Examine the NPC study and compare illustrated and animated close-ups. | Deferred. The [design](../CharacterPresentation.md) has no verified consumer for the proposed illustrated shots. |
+| `materials` | Bake four map sets, verify their contents and review the surfaces. | Inspect seams, color spaces and lighting. Record consumer adoption separately. [Materials](../Tools/Materials-01/README.md) |
 
-An arrow identifies a specific contribution. The map includes feedback and adapted sources, so traversing every arrow would create cycles. Follow the ordered steps of the selected plan. In the relationship file, `observed` means a local contract is present, `derived` means a separately maintained copy, `review` describes feedback, `historical` records past use and `proposed` indicates future work. NekoLib is included for context only. The local PixieLib compatibility note does not establish an active integration.
+There is no separate automatic route for each tool. For example, [Isolation](../Tools/Isolation/README.md) prepares inputs for body fitting and the [Lumen snapshot](../Tools/Lumen/README.md) preserves three suites at a known revision. Their commands remain explicit.
 
-## Delivery boundaries
+For the full list of valid `project` arguments, including projects with no current plan, use the [project lookup](../Docs/Contracts.md#project-lookup).
 
-- **Catalog and body work.** CatgirlsCalibrator inspects the character graph. The [isolation tools](../Tools/Isolation/README.md) prepare the two cohorts. The [body workshop](../Tools/Iris-Base/README.md) uses the original isolated PNGs and matching manifests. Its editable pilots are study assets. An upscale is a separate visual derivative.
-- **Characters.** The [workshop](../Violeta.md) prepares an approved study. [Geometry profiles](../Geometry.md) are selected offline. [The export contract](../PixieExport.md) gives Lumen a gameplay GLB and an `iris-pixie/1` mapping. The ZIP transports the pair. Lumen owns installation, casting, game input and visual acceptance. The current [actor selection](../../Lumen/src/BridgePlayer.hpp) uses Violeta as player and Iris as companion. Other IDs are additional actors.
-- **Engine and game.** The Calibrator and Editor use different Pixie SDK identities, even when the version strings match. Lumen's [development selector](../../Lumen/.pixie-code/sdk.json) identifies its own private SDK. Use [Lumen's instructions](../../Lumen/README.md) to resolve a matching public authoring package and exporter for Shipping. Import, editor checks, exported-game tests and visual acceptance are distinct results.
-- **Dialogue.** [2D, 3D and hybrid presentation](../CharacterPresentation.md) remain independent choices. Emotional performance research is deferred. A gameplay package alone supplies no illustrated close-up.
+## Read a record
 
-## Operating the map
+| File | Key fields and validation |
+| --- | --- |
+| [projects.json](projects.json) | `workspaces` names the two containers with their membership and composition files. Each `projects` entry has a stable ID, root, anchor file, role, tool list and optional workspace. `context-only` entries cannot own pipeline steps. |
+| [relations.json](relations.json) | `from` and `to` reference a known project or workspace. `delivers` names the contribution. `proof` identifies a file. `state` determines how to interpret it. The [connection register](../Docs/Contracts.md) explains each one. |
+| [resources.json](resources.json) | `tools` defines one locator per tool. `artifacts` records named input paths. `providers` supplies safe defaults for new clones. `sharedTools` adds common utilities. `disabledTools` and `disabledByProject` can narrow access in the planner. |
+| [pipelines.json](pipelines.json) | Each key names a goal, stage, ordered nonempty `steps` and acceptance text. Every step names a project, action, scoped tool IDs and artifact IDs. A new step must reference entries defined in the other records. |
 
-1. Identify the requested outcome and current owner instructions. Read `project <id>` and `plan <id>`. Check the actual consumer selection before using a candidate SDK or asset.
-2. Reuse existing approved artifacts. Check applicable tools, storage, service availability and cost separately. The local map records eligible tools from the observed workflows. A tool listed here remains subject to the current task and the consumer's rules.
-3. During an authorized operation, let each producer own its output and each consumer own adoption. Maintain Iris sources under [Tools](../Tools/). Keep study data and run evidence in local working directories.
-4. Report producer output, consumer installation and runtime acceptance separately. For a changed handoff, update the relevant record and proof path, then rerun `check`. Retain historical evidence with its original scope.
+These are four version-1 schemas, each named `iris.<file-stem>/1`. The loader checks the schema string. The reader resolves paths relative to its own location and rejects resolved paths outside the selected root.
 
-### Tools and resources
+| Prefix | Resolution | Example |
+| --- | --- | --- |
+| `iris/` | IRIS repository | `iris/Tools/Procedural-01/catalog.py` |
+| `dev/` | Parent of the IRIS repository | `dev/Lumen/.pixie-code/sdk.json` |
+| `pictures/` | `Path.home() / "Pictures"` | `pictures/Catgirls/Iris/Procedural-01/artifacts/violeta-api/actor.glb` |
+| `programs/` | `ProgramFiles` environment variable with a Windows fallback | `programs/Blender Foundation/Blender 5.3/blender.exe` |
 
-Paths use `iris/` for this checkout, `dev/` for its parent, `pictures/` for the owner's Pictures folder and `programs/` for Program Files. Project tool lists record the initial working scope inferred from local sources. `sharedTools` adds common lookup tools. The owner can suspend a tool globally in `disabledTools` or locally in `disabledByProject`. For example, assigning `{"catgirls-studio": ["realesrgan"]}` to the latter suspends Studio upscaling while retaining other uses. An omitted tool has no recorded assignment. Changes to this inventory do not modify installed software or external permissions.
+An alternate Git worktree can have a different parent. Redirected Pictures folders and custom tool paths may also differ from the recorded layout. Check the resolved location before diagnosing a missing file. A workshop override changes that process only.
 
-### API decisions and credit
+`Map.tool_status` considers global and per-project exclusions first. It checks `command` on PATH, `module` through Python import discovery, `path` or every entry in `paths` for existence, and an optional `selector` against `sdkId`. A `manual` locator always needs review. A `provider` can be paused, unavailable or require review. Context-only projects receive no shared assignments. Editing these records affects planning, while the standalone programs retain their own controls.
+
+## What the full check proves
+
+[Map.check](iris.py) reads local files in the following order.
+
+1. Check each project anchor, relationship proof and recorded artifact. These are presence checks. The graph includes governance and historical records in addition to active build inputs.
+2. For each workspace compare its ID and member set with the registry and composition. Compare member paths. Require an observed relation for each declared build dependency.
+3. For each package row require a known manifest path in the consumer's tool scope, inside the workspace. Compare the manifest SHA-256 with the composition. There are five Catgirls rows and one Pixie row in the reviewed composition. Three rows use the same graph manifest for different receivers.
+4. Compare the full SDK IDs in the declared selectors and their package catalogs. A file comparison does not inspect a running binary. See the [Calibrator mismatch](../Docs/Catgirls.md#replay-and-runtime-identity).
+5. Read the installed Violeta mapping. Check schema, ID, relative model path and the GLB digest. Compare both installed files with their matching entries in the recorded **original** package. The implementation compares content digests. It never changes either copy.
+
+A successful run leaves several questions open. It does not compare member Git HEADs, detect uncommitted work, validate all files inside an SDK, test a provider, inspect every PNG, verify the companion rig contents, enforce an exact ZIP inventory, inspect the live cast or run the game. Use [the dedicated exporter](../Tools/Procedural-01/pixie_export.py) for archive validation and [consumer checks](../Docs/Pixie-Lumen.md) for runtime behavior.
+
+## Staging and workshop
+
+[stage.py](stage.py) enumerates `git ls-files -- Tools/`, then reads **working tree** bytes at those paths. An uncommitted edit to a tracked file travels into a rehearsal. An untracked script stays behind. Record the source commit and local differences. Files under the destination that are unrelated to the stage stay in place.
+
+The copier accepts a directory outside the checkout or beneath `.local`. It preflights missing or linked source paths, conflicting destinations and non-directory parents. Identical files are reused. Any detected content conflict stops the copy before the write phase. A disk or permission error during writing can leave a partial working directory. Keep it for diagnosis, then repeat in a fresh destination. Staging never fetches original studies.
+
+The [launcher](iris.py) checks the original Pictures library and fitted texture before starting the workshop. Directly running `app.py` uses its own sibling `artifacts` directory. [Production](../Docs/Production.md#1-find-the-active-library-and-inputs) describes the precedence and HTTP actions. A separate optimizer also has a file named `stage.py`. That [game variant tool](../Tools/Procedural-01/optimization/stage.py) works with prepared models.
+
+## Provider state
+
+The ignored file `Coordination/provider.local.json` holds the local provider record. A clone without that file uses tracked defaults. `api` with update arguments validates the change, writes a temporary file, checks for a concurrent edit and replaces the local record. It does not change the tracked defaults. Preserve a damaged or conflicting record for review.
+
+**The pause is a planning decision.** Studio, the NPC runner and the isolation clients do not consult the IRIS map. Never infer authorization from a tool's presence, a credit observation or a previous run.
 
 The owner can report availability and credit in conversation. Codex can record the report or confirm the balance from the [organization billing overview](https://platform.openai.com/settings/organization/billing/overview) when signed in. Refresh the page before recording the amount. Check that the intended organization is selected. No scheduled polling is configured.
 
@@ -81,23 +121,18 @@ The owner can report availability and credit in conversation. Codex can record t
 Examples below show local updates. Use the owner's actual values. An observation from the dashboard uses `--source billing-overview` and can include `--expires YYYY-MM-DD --expiring AMOUNT`. An owner report uses `--source owner`.
 
 ```powershell
-python -B iris.py api
-python -B iris.py api --use paused
-python -B iris.py api --availability unavailable
-python -B iris.py api --balance $observedUsd --source owner
+.\iris.cmd api
+.\iris.cmd api --use paused
+.\iris.cmd api --availability unavailable
+.\iris.cmd api --balance $observedUsd --source owner
 ```
 
 Keep billing evidence separate from production estimates. Studio can repeat usage metadata for each returned image. Count a request once by request ID when calculating from usage, or sum the allocated per-image costs. Never add both. Match organization, period, request scope and intervening credit changes before attributing a balance difference to a pricing error.
 
-### Reading the checks
+## Maintaining the map
 
-`check` validates the map, local proof paths, workspace membership, build edges, pinned package digests, SDK selectors and the installed Violeta pair against its archive. It does not require API access. Tool location checks in `project` and `plan` establish presence only. A review step can still require a browser, GPU, specific build environment or owner decision.
-
-| Exit | Meaning |
-| --- | --- |
-| 0 | Query or check succeeded, or listed local inputs were found. |
-| 1 | Invalid or inconsistent record, missing proof or unknown identifier. |
-| 2 | A plan is blocked or deferred, or command arguments are invalid. |
-| 3 | A plan needs review of a dependency or external resource. |
-
-Only `api` with update options writes provider decisions and observations to `provider.local.json`. A new checkout has no observed balance and starts paused. The reader never calls a provider. The separate `stage` and `workshop` commands copy local sources and start the loopback workshop respectively. See the [repository guide](../README.md) for the working directories and output locations.
+1. Find the consumer's actual contract and a stable proof file. Record the new owner, ID, folder, anchor and tools in `projects.json`. Add a new resource locator only if one is needed.
+2. Record the transfer and its state in `relations.json`. Add the same pair, evidence and verification method to [Contracts](../Docs/Contracts.md). An observed edge requires support from a real file. A proposal needs a design record.
+3. Describe a repeatable job in `pipelines.json` with the minimum scoped tools and named inputs. Add a row to [the plan index](#choose-a-plan). Keep approval and manual observation distinct from tool detection.
+4. Run the [offline checks](../Docs/Operations.md#first-hour-with-only-iris). Query the affected project and plan. On the reference machine run `.\iris.cmd check`. Compare the actual executable or installed files using the receiving project's guide.
+5. Record what changed, the evidence and remaining gaps in the [handoff](../Docs/Operations.md#handoff-record). Keep operational state local. An edit to IRIS never updates a VAW installation, changes a workspace pin or publishes a consumer.

@@ -1,5 +1,9 @@
 # Iris gameplay export for Pixie
 
+[Rehearse the export](Docs/Production.md#5-rehearse-export-and-installation-in-isolation) · [Trace the installed pair](Docs/Pixie-Lumen.md#trace-violeta-from-files-to-the-screen)
+
+The full guides live in the IRIS checkout. In the standalone workshop archive, read `README.md` for operator steps and `cmake/IrisActors.cmake` for the game integration helper.
+
 ## What to open
 
 The workshop keeps its source model and its gameplay derivative separate. See [the operator instructions](Violeta.md) for the button, CLI and install commands. Select **ZIP do estudo** for the original 62-joint rig. Select **Baixar ZIP da Pixie** for the gameplay pair. Deliver the latter to a game project. No API requests are required.
@@ -18,10 +22,10 @@ The engine loads a project-relative GLB. The game parses the JSON. The ZIP only 
 ## Project integration
 
 1. Install a verified archive into the game root. A mismatched destination is preserved. A second installation of the same pair changes nothing.
-2. Lumen's [asset list](../Lumen/CMakeLists.txt) includes Violeta alongside the original Iris assets. The [actor helper](../Lumen/cmake/IrisActors.cmake) validates and adds the selected pairs before `pixie_game`. Use `LUMEN_IRIS_ACTORS` for additional workshop actors. Keep any extra selections in a fresh shipping configuration and inspect its export plan.
+2. Lumen's [asset list](https://github.com/Sakamoto0110/Lumen/blob/3b75124d6e954e89e92dc95c2e8f8258c6f885ac/CMakeLists.txt) includes Violeta alongside the original Iris assets. The [actor helper](https://github.com/Sakamoto0110/Lumen/blob/3b75124d6e954e89e92dc95c2e8f8258c6f885ac/cmake/IrisActors.cmake) validates and adds the selected pairs before `pixie_game`. Use `LUMEN_IRIS_ACTORS` for additional workshop actors. Keep any extra selections in a fresh shipping configuration and inspect its export plan.
 3. Resolve `assets/npcs/violeta-api/gameplay.json` with the game's asset resolver. Resolve its `model` from the project root. Use `pixie::LoadModelGlb` and give each actor a separate `pixie::ModelInstance3D`. Bind the mapping with `titan::IrisLocomotion::Bind`. Use joint and clip lookups by name. The JSON joint indices refer to positions in the skin's joint array.
 4. For each textured primitive, resolve `ModelAsset3D.materials[primitive.material].baseColor` through the texture table to the embedded image. Upload the image once and keep its GPU texture alive. Set the material copy's `albedo` to that texture for both the main camera and the mirror. Passing the bare imported surface leaves that texture unbound.
-5. The [bridge player selection](../Lumen/src/BridgePlayer.hpp) assigns Violeta to the player. Iris remains a companion. Verify the checked skirt and crest, a blink, a wave and a planted turn in both views. Keep this visual acceptance separate from SDK import.
+5. The [bridge player selection](https://github.com/Sakamoto0110/Lumen/blob/3b75124d6e954e89e92dc95c2e8f8258c6f885ac/src/BridgePlayer.hpp) assigns Violeta to the player. Iris remains a companion. Verify the checked skirt and crest, a blink, a wave and a planted turn in both views. Keep this visual acceptance separate from SDK import.
 
 ## Playback contract
 

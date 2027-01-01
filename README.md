@@ -2,21 +2,52 @@
 
 **Interproject Resource Integration & Synthesis**
 
-IRIS brings the Catgirls, Pixie and Lumen projects together. This private repository holds the production tools, the coordination map and the handoff documentation. Each project still owns its own checkout and delivery.
+IRIS brings together the source recovery tools, maintainer guides and production tools for four independent projects. Start with the product you want to continue. A new maintainer can recover all twelve Git repositories at known revisions, inspect the changes that had not reached a branch, and follow the build, test and release instructions for each one.
+
+## Continue a project
+
+| Product | What the guide covers |
+| --- | --- |
+| [Lumen](Docs/Continuity/Lumen.md) | Recover the game, build a public player, walk a watch, trace the simulation and export a standalone copy. |
+| [PixieEngineWorkspace](Docs/Continuity/Pixie.md) | Build PixieEngine, PixieLib, PixieInspector and PixieEditor. Follow SDK and library changes to their consumers. |
+| [CatgirlsWorkspace](Docs/Continuity/Catgirls.md) | Build CatgirlsEngine, CatgirlsCLI, CatgirlsCalibrator and CatgirlsStudio. Trace a design or graph decision and verify the distributed programs. |
+| [NekoLib](Docs/Continuity/NekoLib.md) | Maintain the stable 3.1.0 library family, qualify an application and prepare a coordinated 24-package candidate. |
+
+**Starting without the original machine?** Use the [continuity index](Docs/Continuity/README.md) for the exact revisions and recovery steps. From this checkout, `python -B Coordination/restore.py` lists the sources offline. [Recover the clean sources](Docs/Continuity/README.md#restore-an-exact-source-set) first. A separate [Pixie recovery](Docs/Continuity/README.md#recover-the-local-pixie-work) preserves 51 Engine and 27 Editor file changes. Each project retains its own Git history and release process.
+
+The rest of this guide explains the connections. Catgirls supplies design choices and reference artwork. IRIS turns reviewed inputs into studies and deliverables. Lumen selects assets and game behavior. Pixie supplies engine technology. NekoLib can be maintained independently.
 
 ## Start here
 
-Keep this checkout at `$HOME\dev\.Iris` next to the participating projects. Open PowerShell in the checkout with Git and Python 3.12 or newer on PATH. On other platforms, replace `.\iris.cmd` with `python -B Coordination/iris.py` for the portable commands.
+**New to the integration?** Read [how the projects fit together](Docs/Architecture.md), then follow the [first hour on a clean checkout](Docs/Operations.md#first-hour-with-only-iris). You can explore the map, run the source tests and open an empty character workshop without restoring the owner's private library.
+
+**Trace one character.** Start with [Violeta's design](Docs/Catgirls.md#the-four-iris-handoffs). Follow [the recipe, rig, export and installation](Docs/Production.md#violeta-from-recipe-to-game). Finish at [the game code that puts her on screen](Docs/Pixie-Lumen.md#trace-violeta-from-files-to-the-screen). At each step, identify the exact file the next program reads. This explains how a new illustration, a verified model and an older character in a running game can all coexist.
+
+| Question | Guide |
+| --- | --- |
+| Which checkout owns a change? What do IRIS, Iris, VAW and the workspace names mean? | [Architecture and ownership](Docs/Architecture.md) |
+| Who supplies this input? Where can I verify the connection? | [Connection register](Docs/Contracts.md) with the recorded relationships and additional handoffs found in source |
+| How do the two catalogs, graph DLL, CLI, Studio and Calibrator interact? | [Catgirls](Docs/Catgirls.md) with identity checks and a replay |
+| Which archive should I deliver? Where do the NPC studies, fitting and materials go? | [IRIS production](Docs/Production.md) with an isolated installation exercise |
+| Why does the Editor, Calibrator or game use a different SDK? What proves the player works? | [Pixie and Lumen](Docs/Pixie-Lumen.md) with selection rules and runtime checks |
+| What can I restore, how do I diagnose a failure and what should I leave for the next person? | [Operations and handoff](Docs/Operations.md) |
+| What can I run? What do the exit codes and plan states mean? | [Command reference and plan index](Coordination/README.md) |
+
+## Explore without changing a project
+
+Open PowerShell 7 in the IRIS checkout with Git and Python 3.12 or newer on PATH. Use a [sibling layout](Docs/Architecture.md#find-a-checkout) for integration with installed projects. The public examples use `$HOME\dev\Project-IRIS`. An existing `$HOME\dev\.Iris` installation can use its own directory. For portable commands the equivalent entry point is `python -B Coordination/iris.py`.
 
 ```powershell
 .\iris.cmd tools
-.\iris.cmd status
-.\iris.cmd workshop
+.\iris.cmd project workshop
+.\iris.cmd plan actor-delivery
 ```
 
-The workshop runs on loopback. Close it with Ctrl+C. It opens the existing `Pictures\Catgirls\Iris\Procedural-01\artifacts` library if available. A new machine starts with an empty `.local\actors` library and the procedural Iris recipe. Use `workshop --root PATH` to pick another library. The fitted Violeta uniform uses the local Sunburst PNG. Set `IRIS_SUNBURST` to its full path if it lives elsewhere.
+These commands list the six tool groups, identify the workshop's dependencies and inspect prerequisites for the example delivery. A fresh machine can report `BLOCKED` because the example uses local studies and an existing game installation. Reading a plan never dispatches a job. See [what each status means](Coordination/README.md#commands-and-effects).
 
-## Tools
+The owner sets priorities and approves spending. Codex can coordinate work in an active conversation. VAW governs its own installations. Keep IRIS outside VAW workspaces, registries and automatic deployment. The [resource defaults](Coordination/resources.json) start paused with no recorded credit. Keep `Coordination/provider.local.json` and the output of `.\iris.cmd status` private.
+
+## Tool sources
 
 | Group | What it does |
 | --- | --- |
@@ -27,39 +58,28 @@ The workshop runs on loopback. Close it with Ctrl+C. It opens the existing `Pict
 | [Materials](Tools/Materials-01/README.md) | Bakes procedural PBR maps and builds a local viewer. |
 | [Lumen integration](Tools/Lumen/README.md) | Preserves the actor builder, acceptance drivers and crowd replay at a recorded Lumen revision. |
 
-Edit tool sources here. Some studies write beside their inputs. Use a fresh working directory when repeating one of those studies.
+To open the workshop, use `.\iris.cmd workshop`. It serves a loopback URL until Ctrl+C. It can open an existing `Pictures\Catgirls\Iris\Procedural-01\artifacts` library. To keep the session separate, start with [a fresh library](Docs/Operations.md#first-hour-with-only-iris). The fitted Violeta uniform requires the local Sunburst PNG. Set `IRIS_SUNBURST` to its full path if stored elsewhere.
+
+Edit tool sources here. Several studies write beside their inputs. For those, stage the tools into a fresh working directory before supplying local inputs.
 
 ```powershell
 .\iris.cmd stage .local\study --dry-run
 .\iris.cmd stage .local\study
 ```
 
-Staging copies the working versions of Git-tracked files under `Tools`, preserving their relative paths. It checks for conflicts before writing and never replaces an existing file. Supply local inputs as described in each group guide. Keep original studies, identity references, models, manifests from runs, provider records, credentials and builds outside Git. The original studies under `Pictures\Catgirls\Iris` remain independent.
+[Staging](Coordination/README.md#staging-and-workshop) copies the working versions of Git-tracked files under `Tools`, preserving their relative paths. It checks for conflicts and never replaces an existing file. Keep original studies, identity references, models, run manifests, provider records, credentials and builds outside Git. The studies in `Pictures\Catgirls\Iris` remain independent.
 
-## Coordination
-
-Start at the [private coordination map](Coordination/README.md). Iris is local to this owner's environment and specialized for these projects. VAW is private and reusable across different projects. Codex currently coordinates work during active conversations. The map records the relationships, permitted tools, resource observations and delivery checks that would otherwise live only in those conversations.
-
-Use `.\iris.cmd project workshop` or `.\iris.cmd plan actor-delivery` for a particular owner or handoff. The [resource manifest](Coordination/resources.json) contains defaults. The local API observation is stored separately in the ignored `Coordination/provider.local.json`. A fresh checkout starts paused with no credit observation. Reading a plan never dispatches a job. Keep Iris outside VAW workspaces, registries and automated deployment.
-
-## Offline checks
+## Verification
 
 ```powershell
 python -B -m unittest discover -s tests -v
 python -B Tools/Procedural-01/tests/workshop.py
-.\iris.cmd check
 ```
 
-The first two checks run on a clean checkout. The last checks the installed workspaces, SDK pins, study files and the Lumen player against its delivery archive. It requires the owner's local environment.
+Run both from a clean clone. The tests cover the repository, the documentation map and the workshop. For the installed environment, run `.\iris.cmd check`. It needs the owner's workspaces, SDK pins, study files and Lumen delivery. [Read the scope of this check](Coordination/README.md#what-the-full-check-proves) before claiming a runtime or visual result.
 
-## Characters
+## Character references and design history
 
-[Character presentation](CharacterPresentation.md) defines the three workstreams and their acceptance criteria.
+[Character presentation](CharacterPresentation.md) defines standalone 2D, animated 3D and hybrid dialogue. An illustrated close-up is a design option for selected shots. The [connection register](Docs/Contracts.md#iris-production) identifies which transfers have a working consumer.
 
-- **2D** covers standalone sprites, portraits and illustrated dialogue. A character can ship entirely in 2D.
-- **3D** covers playable characters, NPCs and fully animated 3D dialogue close-ups.
-- **Hybrid dialogue** lets a conversation switch between 3D shots and illustrated 2D close-ups of the same speaker.
-
-Both close-up styles are first-class choices. A conversation can stay in 3D throughout or use 2D for selected shots.
-
-See the [character workshop](Violeta.md), [3D geometry profiles](Geometry.md), [3D gameplay export](PixieExport.md) and [PixieEngine roadmap](ForPixie.md) for implementation details.
+Use [Violeta](Violeta.md) for workshop controls, [Geometry](Geometry.md) for mesh profiles and [Pixie export](PixieExport.md) for the gameplay format. The [original PixieEngine roadmap](ForPixie.md) preserves requirement IDs and acceptance targets. Check the receiving project for current implementation and release evidence.

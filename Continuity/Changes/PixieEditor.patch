@@ -1,0 +1,2133 @@
+diff --git a/docs/editor-movement.md b/docs/editor-movement.md
+index 8e16286c2b98f8bc5d7a99227aa01b5db49bcc32..808da4265b82413c987d5a657a59102c47565367 100644
+--- a/docs/editor-movement.md
++++ b/docs/editor-movement.md
+@@ -28,7 +28,7 @@ The editor and generic player now use this additional scene layer automatically.
+ ## Using the editor
+ 
+ Open the Engine movement-lab project without adding game code. Its saved
+-character uses the legacy KeyboardControl2D mapping. In **Entities > + Create**,
++character uses the legacy KeyboardControl2D mapping. In **World > Entities > + Create**,
+ choose **Static obstacle** for a visible static collider or **Character motor starter**
+ for a motor, generic KeyboardControl and a placeholder visual. The starter needs
+ game code to submit motor commands. The empty-space viewport menu also offers
+@@ -152,7 +152,7 @@ body rather than presenting one body's values as a shared result.
+ 
+ ## Compound bodies
+ 
+-**Entities > + Create > Compound box** creates one dynamic body with CompoundCollider2D.
++**World > Entities > + Create > Compound box** creates one dynamic body with CompoundCollider2D.
+ For existing geometry, use **Make compound** in Collider2D: the saved collider,
+ including unknown fields, becomes the first shape. RigidBody2D and drawable data
+ are retained. The collider replacement is recorded as one history step. Collider2D
+diff --git a/docs/handbook.md b/docs/handbook.md
+index 6e280d8557519f21df59b936aa0c73bd0ccc8325..94880ff82487fefa6dc6a79a192e7736653b606a 100644
+--- a/docs/handbook.md
++++ b/docs/handbook.md
+@@ -51,7 +51,7 @@ make that choice deliberately. See [projects](projects.md) for detailed routing.
+ 
+ ## 2. Edit, undo, redo and save
+ 
+-1. Click `shape` in **Entities** or click the visible shape in the viewport.
++1. Click `shape` in **World > Entities** or click the visible shape in the viewport.
+ 2. In **Inspector > Transform2D**, click **position x**, enter `100`, and press
+    Enter. Expect the object to move right and the title to acquire `*`.
+ 3. Press **Ctrl+Z**. Expect x to return to its previous value. Press **Ctrl+Y**
+@@ -172,8 +172,8 @@ asset limits, see [Engine export and troubleshooting](https://github.com/Sakamot
+ ## Choose the world dimension
+ 
+ Choose **2D world** or **3D world** when creating the project or an independent
+-Scene. Switch between the start World and independent Scenes under
+-**Entities → Authoring destination**. In an existing unclassified scene,
++Scene. Use **Open World** to return to the starting World, or choose an
++independent Scene under **World > Scenes**. In an existing unclassified scene,
+ set **World dimension** under **World properties** or **Scene properties**.
+ Save the scene to persist the choice. Classification reports incompatible
+ authored components and settings before changing the scene. Logical scopes
+diff --git a/docs/projects.md b/docs/projects.md
+index ec9bdc8a70f5b62434dba5da6431ad7a085e1155..83705cb0a5b88e6f8ce5a7f86cfe24553ef98c49 100644
+--- a/docs/projects.md
++++ b/docs/projects.md
+@@ -65,7 +65,8 @@ as it is. The editor creates no version-control files.
+   Reloading starts a new undo history. Build and load errors appear in **Code → Build output**.
+   SDKs without in-place reload support offer **Build and reopen**.
+   Use **Export game** to build a shipping player.
+-- **Authoring.** **+ Create > Basic shape**, in the Entities panel, adds an entity named `entity <n>` to the
++- **Authoring.** In **World**, find **+ Create > Basic shape** under the active destination's
++  **Entities**. This adds an entity named `entity <n>` to the
+   scene, with a transform and a 24-unit circle, and selects it. In the inspector, Add component
+   lists the types the selected entities do not all have, and a component's header has a close
+   button that removes it from all of them. The inspector's first line is the selected entity's
+@@ -171,12 +172,12 @@ as it is. The editor creates no version-control files.
+     drawn, a text by its block of lines, a path along its line with its ends circled, anything else
+     by a circle. What is drawn on
+     top is picked first: shapes, then sprites, then paths, then sprites of negative layers.
+-- **Entities.** Every entity, oldest first, by name or number; only the rows in view ask the engine
+-  for a name. A click selects one, Ctrl + click adds or takes out one, and Shift + click selects the
+-  range from the last one clicked. **+ Create** groups Basic shape and the existing physics presets;
+-  hover a preset to read its purpose. **Character motor starter** still requires project Behaviour
+-  code for movement. **Physics settings** appears separately under Settings. Total and selected
+-  counts remain visible above the list.
++- **World.** Expand **World > Scenes** to browse Scene branches and their **Entities**.
++  **World > Entities** contains entities directly in the starting World. Entities appear oldest first.
++  Click to select an entity, Ctrl + click to toggle it, or Shift + click to select a range within the
++  branch. **+ Create** groups Basic shape and the physics presets. Hover a preset to read its
++  purpose. **Character motor starter** still requires project Behaviour
++  code for movement. **Physics settings** appears separately under Settings.
+ - **Inspector.** For the selected entities, one section per component that all of them have: a PixieInspector built from the
+   engine's field descriptors (`src/Inspection/InspectorFactory.cs`), with one `AddField` per field (two
+   for a point or a vector, four for a rectangle) over a handle of the component, and the label,
+diff --git a/docs/world-and-scenes.md b/docs/world-and-scenes.md
+index e63cc208b7898bbe7ac2fb25990826da00e5a65d..ed2bca1c8e9d64d09d90d7ed42f9f1923289f4e1 100644
+--- a/docs/world-and-scenes.md
++++ b/docs/world-and-scenes.md
+@@ -4,7 +4,7 @@
+ 
+ ## World properties
+ 
+-**Session > World properties** selects a distinct World target in the existing Inspector.
++Click **World properties** in **World** or **Session** to inspect the World.
+ For projects retaining the legacy representation, Physics and Environment sections bind their unique v1 settings owners;
+ the Environment section contains ambient light and fog, while exposure, bloom and renderer
+ quality remain in their existing component editor. No proxy entity or missing capability is
+@@ -31,19 +31,19 @@ generation-checked candidate coordinator; `editor.presentation` reads its catalo
+ ## Independent Scenes
+ 
+ World is the starting playable destination. With an Engine SDK that supports
+-independent Scenes, open **Entities > Scenes > New Scene...**, enter a name,
++independent Scenes, open **World > Scenes > New Scene...**, enter a name,
+ select **Independent Scene (separate playable destination)**, and confirm.
+ This adds an empty Scene to the project catalog and leaves existing World and
+ Scene files in their current formats. The Editor opens the new Scene when the
+ current destination has no unsaved edits. Otherwise it keeps the current edits
+-open and adds the Scene to **Authoring destination**.
++open and adds the Scene to the hierarchy.
+ 
+-Choose **World** or a Scene in **Authoring destination** to work on its content.
+-The list, viewport, picking and edits use the active destination. Each
++Use **Open World** to return to the starting World, or choose an independent Scene under **World > Scenes** to open it.
++Expand the active destination to see its **Entities**. The viewport, picking and edits follow that destination. Each
+ destination has its own Undo and Redo history and viewport choices for this
+ Editor session. When the destination has unsaved edits, choose **Save and
+-switch** or **Cancel**. Use **Rename independent Scene...** to change its display
+-name. The identifying value shown beside the name stays the same after rename,
++switch** or **Cancel**. Use **Rename Scene...** inside the active branch to change its display
++name. Hover the Scene to see its ID, which stays the same after rename,
+ Save and reopen, including when two Scenes share a name.
+ 
+ **Play** opens the saved World on a project with independent Scenes. The
+@@ -55,10 +55,17 @@ discarded. Save the authoring files before exporting the game.
+ 
+ ## Scene authoring
+ 
+-**Entities > Scenes** lists logical Scene scopes and a World-properties target. Selecting a
+-Scene shows its members in the Entities list and opens its name and stable ID in the Inspector.
+-The list stays scoped when you select one of its entities. Choose **World properties** to see all
+-entities again. This list filter is independent of the viewport, its Environment and game input.
++**World > Scenes** lists logical Scene scopes in the starting World.
++Click a Scene name to show its authored entities in the **Viewport** and inspect its
++name and stable ID. Expand its arrow to browse its **Entities**. In 2D, pick and move
++entities in the image. In 3D, use **Frame Scene** to reframe its models, select an entity
++from the viewport list or the tree, and edit it in the **Inspector**. The view refreshes
++after edits and undo. **Hide model** temporarily reveals geometry behind the selected
++model. Use **Reveal model** or **Reveal all** to restore viewport visibility. **Show World**
++returns the viewport to the entire active destination.
++Entities without Scene membership appear under **World > Entities**.
++The dedicated Scene view uses the selected SDK's authoring renderer with the scene camera
++and environment in 2D. Running the game uses its own presentation.
+ Click **New Scene...**, enter a name, and choose **Create** or press Enter to create an empty
+ Scene scope. Leave **Legacy scope (shared World)** selected when both types are
+ available. **Cancel** and Escape close the dialog. Scene renames commit as one queued edit when
+@@ -70,7 +77,7 @@ edit expires the pending command.
+ membership** to another Scene or **Directly in World** first. Multiselection transfers form
+ one candidate/history entry and reject entirely if any member is generated, missing or
+ duplicated. Entity IDs, component reference payloads and unknown data remain unchanged.
+-**+ Create** places the new entity directly in World and returns the list to all entities.
++**+ Create** under the active destination's **Entities** adds an entity without Scene membership.
+ Assign the new entity with **Scene membership**. Scene Environment and gravity properties are
+ authored separately below. Bodies retain global gravity
+ until physical-technique approval; temporary unloading is not an implemented lifecycle.
+@@ -119,13 +126,13 @@ unscoped scenes. v1 remains flat and v2 supports logical Scene scopes. A change
+ to the v3 family uses a new destination. Existing v1 and v2 files can remain
+ in their formats. [Engine v3 scene contract](https://github.com/Sakamoto0110/PixieEngine/blob/ac48e01ed040ee607662e6cdf1f4ff9742c4b0f4/docs/modules/runtime/REFERENCE.md#version-3-parenting-scenes)
+ 
+-A version 3 project opened with a parenting-capable SDK lists only roots in
+-**Entities**. The Inspector shows the hierarchy immediately above **Add
++A version 3 project opened with a parenting-capable SDK lists only roots in its
++**Entities** branch. The Inspector shows the hierarchy immediately above **Add
+ component**, using the same header style as the components. Click a name to
+ show its components inside that branch. Open branches keep their components
+ visible when you select another entity in the tree. Use the arrows to expand
+ or collapse branches. Ctrl-click adjusts the selection and shows shared
+-components once above the tree. The Entities list highlights the selected
++components once above the tree. The **Entities** branch highlights the selected
+ entity's root.
+ 
+ In Edit mode, right-click a tree row and use **Set parent** to choose a parent
+diff --git a/src/Editing/SceneAuthoring.cs b/src/Editing/SceneAuthoring.cs
+index 41ebcfa4921cc06086ed0669168f4c6b4d39090b..d7d30b0a15fd3709fb36b493216d08d476ba6dfe 100644
+--- a/src/Editing/SceneAuthoring.cs
++++ b/src/Editing/SceneAuthoring.cs
+@@ -49,7 +49,7 @@ internal sealed class SceneAuthoring(EngineSession session, Selection selection,
+         switch (command)
+         {
+             case "scenecreate": Create(argument); break;
+-            case "sceneselect": if (argument == "world") selection.SetWorld(); else Select(Parse(argument)); break;
++            case "sceneselect": if (argument == "world") SelectWorld(); else Select(Parse(argument)); break;
+             case "scenerename":
+                 var split = argument.IndexOf(':');
+                 if (split < 0) throw new EngineException("Use scenerename=<scope ID>:<name>.");
+@@ -79,6 +79,15 @@ internal sealed class SceneAuthoring(EngineSession session, Selection selection,
+         session.Edits.RequireMutation();
+         if (!session.SceneScopes().Any(s => s.Id == id)) throw new EngineException("The Scene no longer exists.");
+         selection.SetScope(id);
++        if (session.Editing) SceneViewChanged?.Invoke(id);
++    }
++
++    internal Action<ulong?>? SceneViewChanged { get; set; }
++
++    internal void SelectWorld()
++    {
++        selection.SetWorld();
++        SceneViewChanged?.Invoke(null);
+     }
+     internal void Queue(string command, ulong scope = 0, string name = "", ulong[]? entities = null,
+         SceneDimension dimension = SceneDimension.Legacy)
+diff --git a/src/EditorSettings.cs b/src/EditorSettings.cs
+index aff70d8cc62f3e9e526eb43cb227e0e43c3f4b8b..2ee972b18cc40fd98bab89829ed1e05f3d58a5e6 100644
+--- a/src/EditorSettings.cs
++++ b/src/EditorSettings.cs
+@@ -60,6 +60,33 @@ internal sealed class EditorSettings
+         return ReadProjectSdks().FirstOrDefault(binding => string.Equals(binding.Key, full, PathComparison)).Value;
+     }
+ 
++    internal EngineSdk? ResolveProjectSdk(string folder, Func<EngineSdk?> defaultSdk)
++    {
++        EngineException? bindingError = null;
++        try
++        {
++            if (FindProjectSdk(folder) is { } binding)
++                return binding.Load(folder);
++        }
++        catch (EngineException error)
++        {
++            bindingError = error;
++        }
++
++        EngineSdk? selected;
++        try
++        {
++            selected = defaultSdk();
++            if (selected != null) _ = SdkRequirements.Validate(folder, selected);
++        }
++        catch (EngineException error) when (bindingError != null)
++        {
++            throw new EngineException($"Saved project SDK: {bindingError.Message}\nDefault SDK: {error.Message}");
++        }
++        if (selected == null && bindingError != null) throw bindingError;
++        return selected;
++    }
++
+     internal void RememberProjectSdk(string folder, EngineSdk sdk)
+     {
+         try
+diff --git a/src/Native/EngineSession.cs b/src/Native/EngineSession.cs
+index 828cd8094a6d99b35d34731c8141b30498541090..afea0ab8ddcbee0306e86fdfde99b8fb45fd1c7b 100644
+--- a/src/Native/EngineSession.cs
++++ b/src/Native/EngineSession.cs
+@@ -78,12 +78,36 @@ public sealed unsafe partial class EngineSession : IDisposable
+ 
+     // A session for the project in `folder`, which starts in edit mode.
+     public static EngineSession OpenProject(int width, int height, string folder)
++        => OpenProject(width, height, folder, GameLibrary.RequestedProjectModule, preview: false);
++
++    internal static EngineSession OpenSceneViewport(int width, int height, string folder)
++    {
++        if (!GameLibrary.SupportsSceneViewport)
++            throw new EngineException("This Engine SDK cannot open a separate scene view for a code project.");
++        return OpenProject(width, height, folder, module: null, preview: true);
++    }
++
++    private static EngineSession OpenProject(int width, int height, string folder, string? module, bool preview)
+     {
+         CheckVersion();
+-        using var catalog = SceneCatalog.Open(folder);
++        using var catalog = preview ? null : SceneCatalog.Open(folder);
+         var origin = catalog?.ReadScene(0);
+-        Check(PixieCapi.SessionOpenProject(width, height, folder, out var handle), "open the project");
+-        return new EngineSession(handle) { ProjectFolder = folder, savedOrigin = origin, openedCatalog = catalog?.Identity };
++        nint handle;
++        var ownsModule = module != null && GameLibrary.OpenProjectModule != null;
++        if (ownsModule)
++            Check(GameLibrary.OpenProjectModule!(width, height, folder, module!, out handle), "open the project module");
++        else
++            Check(PixieCapi.SessionOpenProject(width, height, folder, out handle), "open the project");
++        try
++        {
++            if (ownsModule) GameLibrary.PublishProjectModule(module!);
++            return new EngineSession(handle) { ProjectFolder = folder, savedOrigin = origin, openedCatalog = catalog?.Identity };
++        }
++        catch
++        {
++            PixieCapi.SessionDestroy(handle);
++            throw;
++        }
+     }
+ 
+     internal EngineSession OpenReloadCandidate(int width, int height, string module)
+diff --git a/src/Native/GameLibrary.cs b/src/Native/GameLibrary.cs
+index 5b366effa65c77fa86c5935823abda35700cbe15..a6cab0f7ce8e9a8e47a775f7c1866ccbbe99eef8 100644
+--- a/src/Native/GameLibrary.cs
++++ b/src/Native/GameLibrary.cs
+@@ -38,6 +38,9 @@ internal static class GameLibrary
+     internal delegate PixieResult OpenModuleProject(int width, int height,
+         [MarshalAs(UnmanagedType.LPUTF8Str)] string folder, [MarshalAs(UnmanagedType.LPUTF8Str)] string path, out nint handle);
+     internal static OpenModuleProject? OpenProjectModule { get; private set; }
++    internal static string? RequestedProjectModule => ProjectModule ?? (Selection is { } sdk && Path != null &&
++        !string.Equals(Path, sdk.RuntimePath, StringComparison.OrdinalIgnoreCase) ? Path : null);
++    internal static bool SupportsSceneViewport => RequestedProjectModule == null || OpenProjectModule != null;
+ 
+     internal static void PublishProjectModule(string path)
+     {
+diff --git a/src/Ui/EditorWindow.cs b/src/Ui/EditorWindow.cs
+index 9eab523309a5c7c968750476601218d3e3afda13..24da95381faca35ba68cb2bc9f844177e92da9e4 100644
+--- a/src/Ui/EditorWindow.cs
++++ b/src/Ui/EditorWindow.cs
+@@ -86,6 +86,7 @@ internal sealed class EditorWindow(EditorOptions options, string[] launchArgumen
+         io.IniFilename = (byte*)layoutStorage;
+         // No keyboard navigation: the arrows belong to the game while the viewport has focus.
+         io.ConfigFlags |= ImGuiConfigFlags.DockingEnable;
++        LoadWorldLayout(layoutPath);
+         KeyEvents.Install(window);
+         DropEvents.Install(window);
+         ImGuiImplGLFW.SetCurrentContext(context);
+@@ -135,9 +136,9 @@ internal sealed class EditorWindow(EditorOptions options, string[] launchArgumen
+         {
+             try
+             {
+-                var projectSdk = options.ProjectAction == null && options.Project is { } folder
+-                    ? Settings.FindProjectSdk(folder)?.Load(folder) : null;
+-                if ((projectSdk ?? Settings.RecallSdk()) is { } saved) SelectSdk(saved);
++                var sdk = options.ProjectAction == null && options.Project is { } folder
++                    ? Settings.ResolveProjectSdk(folder, Settings.RecallSdk) : Settings.RecallSdk();
++                if (sdk != null) SelectSdk(sdk);
+             }
+             catch (EngineException error)
+             {
+@@ -417,28 +418,14 @@ internal sealed class EditorWindow(EditorOptions options, string[] launchArgumen
+             }
+             catch (EngineException error) { Status.Show(error.Message, error: true); }
+         }
+-        var recorder = new Editing.EditRecorder(session, history, () => authoring.Recording);
+-        var files = new AssetChooser(session.ProjectFolder);
+-        using var assets = new AssetManagerPanel(session, files, selection, authoring);
+-        using var codeBuild = new CodeBuildPanel();
+-        using var inspector = new InspectorPanel(session, authoring, recorder, files)
+-        {
+-            OpenAtlasFrame = assets.OpenFrame,
+-            CodeBuildPending = () => codeBuild.Pending
+-        };
+-        var viewport = new ViewportPanel(session, selection, authoring, files).Started();
+-        viewport.Recorder = recorder;
+-        session.Edits.GestureActive = () => recorder.HasPendingEdits || inspector.HasActiveAuthoringGesture ||
+-            viewport.HasActiveAuthoringGesture || ImGui.IsAnyItemActive();
+-        var sceneEditor = new Editing.SceneDocumentEditor(session, selection, history, recorder, () => false, () => inspector.Rebind(selection));
+-        authoring.SceneEditor = sceneEditor;
+-        authoring.Scenes = new Editing.SceneAuthoring(session, selection, history, sceneEditor)
+-        {
+-            DestinationSwitchBlocked = () => codeBuild.Pending,
+-            DestinationChanged = viewport.OnDestinationChanged
+-        };
++        using var workspace = new ProjectWorkspace(session, selection, history, authoring);
++        var recorder = workspace.Recorder;
++        var assets = workspace.Assets;
++        var codeBuild = workspace.CodeBuild;
++        var inspector = workspace.Inspector;
++        var viewport = workspace.Viewport;
++        var entities = workspace.Entities;
+         viewport.Mode = options.Mode ?? (project ? ViewportMode.Select : ViewportMode.Game);
+-        var entities = new EntitiesPanel(session, selection, authoring);
+         var controls = new SessionPanel(session, gameName) { InspectWorld = selection.SetWorld };
+         if (options.Select != null && entities.Find(options.Select) is { } chosen)
+             selection.Set(chosen);
+@@ -594,7 +581,7 @@ internal sealed class EditorWindow(EditorOptions options, string[] launchArgumen
+         var title = "";
+         var exitCode = 0;
+         var previous = GLFW.GetTime();
+-        viewport.DrawControls = toolbar.DrawViewportControls;
++        viewport.DrawTools = toolbar.DrawViewportTools;
+         var editsApplied = false;
+         var nextCommand = 0;
+         var commandResumeAt = 0.0;
+@@ -652,7 +639,7 @@ internal sealed class EditorWindow(EditorOptions options, string[] launchArgumen
+             }
+ 
+             viewport.CloseColliderGestureBeforeCommands();
+-            authoring.Scenes.ProcessPending();
++            workspace.Scenes.ProcessPending();
+             if (session.Edits.IsBlocked) { FinishRecoveryFrame(now); continue; }
+             codeBuild.ApplyIfReady(session.Editing && leaving == Leaving.None && !Exporting() &&
+                 session.Edits.GestureActive?.Invoke() != true, ApplyReload);
+@@ -701,7 +688,9 @@ internal sealed class EditorWindow(EditorOptions options, string[] launchArgumen
+                 if (session.Edits.IsBlocked) { FinishRecoveryFrame(now); continue; }
+             }
+ #endif
+-            toolbar.Draw();
++            toolbar.DrawMenu();
++            if (session.Edits.IsBlocked) { FinishRecoveryFrame(now); continue; }
++            toolbar.DrawPlayback();
+             if (session.Edits.IsBlocked) { FinishRecoveryFrame(now); continue; }
+             ImGui.DockSpaceOverViewport(dockspace);
+             // Advance before drawing the live destination and binding its inspector for this frame.
+@@ -725,7 +714,7 @@ internal sealed class EditorWindow(EditorOptions options, string[] launchArgumen
+ #if PIXIE_DEVELOPMENT
+             CaptureFinished = viewport.Capture?.Finished ?? false;
+ #endif
+-            files.Draw();
++            workspace.Files.Draw();
+             codeBuild.Draw(session.Editing);
+             exportPanel.Draw();
+             if (exportPanel.Failed) exitCode = 3;
+@@ -1216,7 +1205,37 @@ internal sealed class EditorWindow(EditorOptions options, string[] launchArgumen
+         return ok;
+     }
+ 
+-    // Session above Entities on the left, the Inspector on the right, the Viewport in the middle.
++    private static void LoadWorldLayout(string path)
++    {
++        try
++        {
++            if (File.Exists(path) && MigrateWorldLayout(File.ReadAllText(path)) is { } layout)
++                ImGui.LoadIniSettingsFromMemory(layout);
++        }
++        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
++        {
++            Console.Error.WriteLine($"[warning] The editor's layout could not be read: {e.Message}");
++        }
++    }
++
++    internal static string? MigrateWorldLayout(string layout)
++    {
++        const string current = EntitiesPanel.WindowTitle;
++        const string newSection = $"[Window][{current}]";
++        if (layout.Contains(newSection, StringComparison.Ordinal)) return null;
++        // Preserve both the dock node assignment and the selected tab on that node.
++        foreach (var previous in new[] { "Hierarchy", "Entities" })
++        {
++            var oldSection = $"[Window][{previous}]";
++            if (layout.Contains(oldSection, StringComparison.Ordinal))
++                return layout.Replace(oldSection, newSection, StringComparison.Ordinal)
++                    .Replace($"Selected=0x{ImGuiP.ImHashStr(previous):X8}", $"Selected=0x{ImGuiP.ImHashStr(current):X8}",
++                        StringComparison.OrdinalIgnoreCase);
++        }
++        return null;
++    }
++
++    // Session above World on the left, the Inspector on the right, the Viewport in the middle.
+     private static unsafe void DockDefaultLayout(uint dockspace)
+     {
+         ImGuiP.DockBuilderRemoveNode(dockspace);
+@@ -1228,7 +1247,7 @@ internal sealed class EditorWindow(EditorOptions options, string[] launchArgumen
+         ImGuiP.DockBuilderSplitNode(rest, ImGuiDir.Right, 0.3f, &right, &middle);
+         ImGuiP.DockBuilderSplitNode(left, ImGuiDir.Up, 0.38f, &top, &bottom);
+         ImGuiP.DockBuilderDockWindow("Session", top);
+-        ImGuiP.DockBuilderDockWindow("Entities", bottom);
++        ImGuiP.DockBuilderDockWindow(EntitiesPanel.WindowTitle, bottom);
+         ImGuiP.DockBuilderDockWindow("Inspector", right);
+         ImGuiP.DockBuilderDockWindow("Viewport", middle);
+         ImGuiP.DockBuilderFinish(dockspace);
+diff --git a/src/Ui/EntitiesPanel.cs b/src/Ui/EntitiesPanel.cs
+index 80d40e2388fd8cb514c37079c3fa5602efe1cb81..719042c46f44d3c6c3fd76f2a6cf2b1d4cc52d09 100644
+--- a/src/Ui/EntitiesPanel.cs
++++ b/src/Ui/EntitiesPanel.cs
+@@ -4,80 +4,128 @@ using PixieEditor.Native;
+ 
+ namespace PixieEditor.Ui;
+ 
+-// World or Scene entities, oldest first, by name or number. A click chooses one, Ctrl + click adds or
+-// takes out one, and Shift + click chooses the range from the last one clicked. Only the rows in view
+-// ask the engine for a name, so a World of thousands stays cheap to list. Create entity adds one to
+-// the scene at the origin, with a transform and a circle so it shows, and chooses it.
++// Project destinations and Scene scopes above their live entities. Only visible rows read names.
+ internal sealed class EntitiesPanel(EngineSession session, Selection selection, Authoring authoring)
+ {
++    internal const string WindowTitle = "World";
++    private const ImGuiTreeNodeFlags TargetNode = ImGuiTreeNodeFlags.OpenOnArrow | ImGuiTreeNodeFlags.SpanAvailWidth;
++    private const string SwitchPopup = "Switch playable destination";
++    private const string RenamePopup = "Rename independent Scene";
+     // EnTT's 32-bit entity: the low 20 bits are the index, the rest the version.
+     private const uint IndexMask = 0xFFFFF;
+     private enum SceneKind { Unchosen, Scope, Independent }
+     private string NewSceneName = "";
+     private SceneKind NewSceneKind;
+     private SceneDimension NewSceneDimension;
+-    private ulong? ListedScope;
+-    private readonly Dictionary<ulong, ulong?> EditScopeFilters = [];
+-    private ulong ListedDestination;
+-    private bool ListingPlay;
+-    private long ListedPlayRevision;
+     private (EngineSession.Destination Target, PixieSceneEditToken Token)? PendingDestination;
+     private ulong RenamingDestination;
+     private string DestinationName = "";
+ 
+     public void Draw()
+     {
+-        if (ImGui.Begin("Entities"))
++        if (ImGui.Begin(WindowTitle)) DrawHierarchy();
++        ImGui.End();
++    }
++
++    private void DrawHierarchy()
++    {
++        var scenes = session.ProjectFolder != null ? authoring.Scenes : null;
++        var destinations = session.Destinations();
++        var activeId = session.ActiveDestinationId;
++        var active = destinations.Single(destination => destination.Id == activeId);
++        EngineSession.Destination? requested = null;
++        var rename = false;
++        ImGui.BeginDisabled(activeId != 0 && scenes is not { CanSwitchDestination: true, HasPending: false });
++        if (ImGui.Selectable(activeId == 0 ? "World properties" : "Open World", activeId == 0 && selection.IsWorld))
+         {
+-            RefreshListedScope();
+-            DrawScenes();
+-            DrawDestinations();
+-            var entities = ListedEntities(out var sceneName);
+-            var parenting = session.HasParenting;
+-            var selectedRoots = new HashSet<uint>();
+-            if (parenting)
+-            {
+-                var links = session.ParentLinks(entities);
+-                selectedRoots.UnionWith(selection.Items.Select(entity => Authoring.HierarchyRoot(entity, links)));
+-                entities = entities.Where(entity => !links.ContainsKey(entity)).ToArray();
+-            }
+-            if (ImGui.Button("+ Create")) ImGui.OpenPopup("entity-presets");
+-            if (ImGui.BeginPopup("entity-presets"))
++            if (activeId == 0 && scenes != null) scenes.SelectWorld();
++            else if (activeId == 0) selection.SetWorld();
++            else requested = destinations[0];
++        }
++        ImGui.EndDisabled();
++        var scopes = scenes != null && session.SceneFormatVersion == 2 ? session.SceneScopes() : [];
++        var entities = session.Entities();
++        var scoped = scopes.Length > 0 ? entities.ToLookup(session.EntityScope) : null;
++        var direct = scoped?[0].ToArray() ?? entities;
++        if (ImGui.TreeNodeEx("Scenes", ImGuiTreeNodeFlags.DefaultOpen))
++        {
++            if (scenes != null) DrawSceneCommands(scenes);
++            foreach (var destination in destinations.AsSpan(1))
+             {
+-                ImGui.TextDisabled("CREATE ENTITY");
+-                var allows2D = session.AllowsWorld2D;
+-                if (ImGui.MenuItem(allows2D ? "Basic shape" : "Empty entity") && authoring.CreateEntity() != null) ListedScope = null;
+-                if (allows2D && session.TypeIndex("RenderMaterial2D") >= 0 && session.TypeIndex("PhysicsMaterial2D") >= 0)
++                var label = $"{destination.Name}###destination-{destination.Id:x16}";
++                if (destination.Id != activeId)
+                 {
+-                    if (ImGui.MenuItem("Glass material") && authoring.CreateGlassMaterial() != null) ListedScope = null;
+-                    if (ImGui.IsItemHovered()) ImGui.SetTooltip("Creates reusable render and physics materials for sprites and colliders.");
++                    ImGui.BeginDisabled(scenes is not { CanSwitchDestination: true, HasPending: false });
++                    if (ImGui.Selectable(label)) requested = destination;
++                    if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip(destination.Label);
++                    ImGui.EndDisabled();
++                    continue;
+                 }
+-                if (allows2D && session.TypeIndex("Collider2D") >= 0)
+-                {
+-                    ImGui.Separator(); ImGui.TextDisabled("PHYSICS PRESETS");
+-                    foreach (var (kind, label) in Authoring.PhysicsPresets)
+-                    {
+-                        if (kind == PhysicsPreset.World) { ImGui.Separator(); ImGui.TextDisabled("SETTINGS"); }
+-                        if (ImGui.MenuItem(label) && authoring.CreatePhysicsEntity(kind) != null) ListedScope = null;
+-                        if (ImGui.IsItemHovered()) ImGui.SetTooltip(Description(kind));
+-                    }
+-                }
+-                ImGui.EndPopup();
++                var sceneOpen = ImGui.TreeNodeEx(label, TargetNode | ImGuiTreeNodeFlags.DefaultOpen |
++                    (selection.IsWorld ? ImGuiTreeNodeFlags.Selected : 0));
++                if (ImGui.IsItemHovered()) ImGui.SetTooltip(destination.Label);
++                if (ImGui.IsItemClicked() && !ImGui.IsItemToggledOpen()) scenes?.SelectWorld();
++                if (!sceneOpen) continue;
++                if (session.Editing && ImGui.SmallButton("Rename Scene...")) rename = true;
++                if (scoped != null) DrawScopes(scenes!, scopes, scoped);
++                DrawEntities(direct, canCreate: true);
++                ImGui.TreePop();
+             }
+-            ImGui.SameLine();
+-            ImGui.TextDisabled(sceneName != null ? $"{entities.Length} in {sceneName}"
+-                : parenting ? $"{entities.Length} roots" : $"{entities.Length} total");
+-            if (selection.Items.Count > 0) ImGui.TextDisabled($"{selection.Items.Count} selected");
+-            ImGui.Separator();
++            if (activeId == 0 && scoped != null) DrawScopes(scenes!, scopes, scoped);
++            ImGui.TreePop();
++        }
++        if (activeId == 0) DrawEntities(direct, canCreate: true);
++        if (scenes == null) return;
++        if (requested is { } target) OpenDestination(scenes, target);
++        if (rename)
++        {
++            RenamingDestination = active.Id;
++            DestinationName = active.Name;
++            ImGui.OpenPopup(RenamePopup);
++        }
++        DrawDestinationDialogs(scenes, active);
++    }
+ 
+-            if (ImGui.BeginChild("##list"))
++    private void DrawScopes(SceneAuthoring scenes, PixieSceneScope[] scopes, ILookup<ulong, uint> entities)
++    {
++        foreach (var scope in scopes)
++        {
++            var flags = TargetNode;
++            if (selection.Scope == scope.Id) flags |= ImGuiTreeNodeFlags.Selected | ImGuiTreeNodeFlags.DefaultOpen;
++            var label = $"{scope.Name}###scope-{scope.Id:x16}";
++            var open = ImGui.TreeNodeEx(label, flags);
++            if (ImGui.IsItemClicked() && !ImGui.IsItemToggledOpen())
+             {
+-                var line = ImGui.GetTextLineHeightWithSpacing();
+-                var first = Math.Clamp((int)(ImGui.GetScrollY() / line), 0, entities.Length);
+-                var last = Math.Min(entities.Length, first + (int)(ImGui.GetWindowHeight() / line) + 2);
++                scenes.Select(scope.Id);
++                if (!open) ImGuiP.TreeNodeSetOpen(ImGui.GetID(label), true);
++            }
++            if (!open) continue;
++            DrawEntities(entities[scope.Id], canCreate: false);
++            ImGui.TreePop();
++        }
++    }
++
++    private void DrawEntities(IEnumerable<uint> members, bool canCreate)
++    {
++        if (!ImGui.TreeNodeEx("Entities", ImGuiTreeNodeFlags.DefaultOpen)) return;
++        if (canCreate) DrawEntityPresets();
+ 
+-                ImGui.Dummy(new System.Numerics.Vector2(1, first * line));
+-                for (var i = first; i < last; i++)
++        var entities = members as uint[] ?? members.ToArray();
++        var parenting = session.HasParenting;
++        var selectedRoots = new HashSet<uint>();
++        if (parenting)
++        {
++            var links = session.ParentLinks(entities);
++            selectedRoots.UnionWith(selection.Items.Select(entity => Authoring.HierarchyRoot(entity, links)));
++            entities = entities.Where(entity => !links.ContainsKey(entity)).ToArray();
++        }
++        if (entities.Length == 0) ImGui.TextDisabled("No entities");
++        var clipper = ImGui.ImGuiListClipper();
++        try
++        {
++            ImGui.Begin(clipper, entities.Length, ImGui.GetTextLineHeightWithSpacing());
++            while (ImGui.Step(clipper))
++                for (var i = clipper.DisplayStart; i < clipper.DisplayEnd; i++)
+                 {
+                     var id = entities[i];
+                     var name = session.EntityName(id);
+@@ -85,73 +133,46 @@ internal sealed class EntitiesPanel(EngineSession session, Selection selection,
+                     if (ImGui.Selectable(label, parenting ? selectedRoots.Contains(id) : selection.Contains(id)))
+                         Click(entities, id);
+                 }
+-
+-                ImGui.Dummy(new System.Numerics.Vector2(1, (entities.Length - last) * line));
+-            }
+-
+-            ImGui.EndChild();
+         }
+-
+-        ImGui.End();
++        finally { ImGui.Destroy(clipper); }
++        ImGui.TreePop();
+     }
+ 
+-    internal uint[] ListedEntities(out string? sceneName)
++    private void DrawEntityPresets()
+     {
+-        RefreshListedScope();
+-        if (selection.IsWorld || session.ProjectFolder == null)
+-            ListedScope = null;
+-        else if (selection.Scope is { } inspectedScope)
+-            ListedScope = inspectedScope;
+-
+-        sceneName = null;
+-        var entities = session.Entities();
+-        if (ListedScope is not { } scopeId) return entities;
+-
+-        var scope = session.SceneScopes().FirstOrDefault(entry => entry.Id == scopeId);
+-        if (scope.Id == 0)
++        if (ImGui.Button("+ Create")) ImGui.OpenPopup("entity-presets");
++        if (!ImGui.BeginPopup("entity-presets")) return;
++        ImGui.TextDisabled("CREATE ENTITY");
++        var allows2D = session.AllowsWorld2D;
++        if (ImGui.MenuItem(allows2D ? "Basic shape" : "Empty entity")) authoring.CreateEntity();
++        if (allows2D && session.TypeIndex("RenderMaterial2D") >= 0 && session.TypeIndex("PhysicsMaterial2D") >= 0)
+         {
+-            ListedScope = null;
+-            return entities;
++            if (ImGui.MenuItem("Glass material")) authoring.CreateGlassMaterial();
++            if (ImGui.IsItemHovered()) ImGui.SetTooltip("Creates reusable render and physics materials for sprites and colliders.");
+         }
+-
+-        sceneName = scope.Name;
+-        return Array.FindAll(entities, entity => session.EntityScope(entity) == scopeId);
+-    }
+-
+-    private void RefreshListedScope()
+-    {
+-        if (session.DestinationCount <= 1) return;
+-        var id = session.ActiveDestinationId;
+-        var playing = !session.Editing;
+-        var revision = session.BindingRevision;
+-        if (id == ListedDestination && playing == ListingPlay && (!playing || revision == ListedPlayRevision)) return;
+-        if (!ListingPlay) EditScopeFilters[ListedDestination] = ListedScope;
+-        ListedScope = playing ? null : EditScopeFilters.GetValueOrDefault(id);
+-        ListedDestination = id;
+-        ListingPlay = playing;
+-        ListedPlayRevision = revision;
++        if (allows2D && session.TypeIndex("Collider2D") >= 0)
++        {
++            ImGui.Separator(); ImGui.TextDisabled("PHYSICS PRESETS");
++            foreach (var (kind, label) in Authoring.PhysicsPresets)
++            {
++                if (kind == PhysicsPreset.World) { ImGui.Separator(); ImGui.TextDisabled("SETTINGS"); }
++                if (ImGui.MenuItem(label)) authoring.CreatePhysicsEntity(kind);
++                if (ImGui.IsItemHovered()) ImGui.SetTooltip(Description(kind));
++            }
++        }
++        ImGui.EndPopup();
+     }
+ 
+-    private void DrawScenes()
++    private void DrawSceneCommands(SceneAuthoring scenes)
+     {
+-        if (authoring.Scenes is not { } scenes || session.ProjectFolder == null) return;
+         var hasScopes = session.SceneFormatVersion != 3;
+         if (!hasScopes && !session.SupportsIndependentScenes) return;
+-        if (!ImGui.CollapsingHeader("Scenes", ImGuiTreeNodeFlags.DefaultOpen)) return;
+-        if (hasScopes)
+-        {
+-            var defaults = session.ActiveDestinationId == 0 ? "World properties" : "Scene properties";
+-            if (ImGui.Selectable($"{defaults}##world", selection.IsWorld)) selection.SetWorld();
+-            foreach (var scope in session.SceneScopes())
+-                if (ImGui.Selectable($"{scope.Name}##scope-{scope.Id:x16}",
+-                    !selection.IsWorld && (selection.Scope ?? ListedScope) == scope.Id)) scenes.Select(scope.Id);
+-        }
+         var problem = hasScopes ? scenes.UnavailableReason : null;
+-        if (problem != null) ImGui.TextWrapped(problem);
+         if (scenes.NeedsConversion)
+         {
+             ImGui.BeginDisabled(problem != null || scenes.HasPending);
+             if (ImGui.Button("Convert to v2...")) ImGui.OpenPopup("Convert scene format");
++            if (problem != null && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip(problem);
+             ImGui.EndDisabled();
+             if (ImGui.BeginPopupModal("Convert scene format", ImGuiWindowFlags.AlwaysAutoResize))
+             {
+@@ -173,6 +194,8 @@ internal sealed class EntitiesPanel(EngineSession session, Selection selection,
+             NewSceneDimension = session.WorldDimension == SceneDimension.ThreeD ? SceneDimension.ThreeD : SceneDimension.TwoD;
+             ImGui.OpenPopup(newScenePopup);
+         }
++        if (!canCreateDestination && problem != null && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
++            ImGui.SetTooltip(problem);
+         ImGui.EndDisabled();
+         if (ImGui.BeginPopupModal(newScenePopup, ImGuiWindowFlags.AlwaysAutoResize))
+         {
+@@ -184,6 +207,7 @@ internal sealed class EntitiesPanel(EngineSession session, Selection selection,
+             {
+                 ImGui.BeginDisabled(!canCreateScope);
+                 if (ImGui.RadioButton("Legacy scope (shared World)", NewSceneKind == SceneKind.Scope)) NewSceneKind = SceneKind.Scope;
++                if (problem != null && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip(problem);
+                 ImGui.EndDisabled();
+                 ImGui.BeginDisabled(!canCreateDestination);
+                 if (ImGui.RadioButton("Independent Scene (separate playable destination)", NewSceneKind == SceneKind.Independent))
+@@ -219,51 +243,21 @@ internal sealed class EntitiesPanel(EngineSession session, Selection selection,
+             ImGui.EndPopup();
+         }
+         if (scenes.HasPending) ImGui.TextDisabled("Waiting for the current gesture to finish...");
+-        ImGui.Separator();
+     }
+ 
+-    private void DrawDestinations()
++    private void OpenDestination(SceneAuthoring scenes, EngineSession.Destination target)
+     {
+-        if (authoring.Scenes is not { } scenes || !session.Editing || session.DestinationCount <= 1) return;
+-        var destinations = session.Destinations();
+-        var activeId = session.ActiveDestinationId;
+-        var active = destinations.Single(destination => destination.Id == activeId);
+-        const string switchPopup = "Switch playable destination";
+-        const string renamePopup = "Rename independent Scene";
+-        EngineSession.Destination? requested = null;
+-        ImGui.TextDisabled("Authoring destination");
+-        ImGui.BeginDisabled(!scenes.CanSwitchDestination || scenes.HasPending);
+-        try
+-        {
+-            ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
+-            if (ImGui.BeginCombo("##authoring-destination", active.Label))
+-            {
+-                foreach (var destination in destinations)
+-                {
+-                    if (ImGui.Selectable($"{destination.Label}###destination-{destination.Id:x16}", destination.Id == active.Id)
+-                        && destination.Id != active.Id)
+-                        requested = destination;
+-                }
+-                ImGui.EndCombo();
+-            }
+-        }
+-        finally { ImGui.EndDisabled(); }
+-        if (requested is { } target)
++        if (session.Unsaved)
+         {
+-            if (session.Unsaved)
+-            {
+-                PendingDestination = (target, session.ProjectRevision());
+-                ImGui.OpenPopup(switchPopup);
+-            }
+-            else scenes.Queue("select-destination", target.Id);
++            PendingDestination = (target, session.ProjectRevision());
++            ImGui.OpenPopup(SwitchPopup);
+         }
+-        if (active.Id != 0 && ImGui.Button("Rename independent Scene..."))
+-        {
+-            RenamingDestination = active.Id;
+-            DestinationName = active.Name;
+-            ImGui.OpenPopup(renamePopup);
+-        }
+-        if (ImGui.BeginPopupModal(switchPopup, ImGuiWindowFlags.AlwaysAutoResize))
++        else scenes.Queue("select-destination", target.Id);
++    }
++
++    private void DrawDestinationDialogs(SceneAuthoring scenes, EngineSession.Destination active)
++    {
++        if (ImGui.BeginPopupModal(SwitchPopup, ImGuiWindowFlags.AlwaysAutoResize))
+         {
+             if (PendingDestination is { } pending)
+             {
+@@ -284,7 +278,7 @@ internal sealed class EntitiesPanel(EngineSession session, Selection selection,
+             }
+             ImGui.EndPopup();
+         }
+-        if (ImGui.BeginPopupModal(renamePopup, ImGuiWindowFlags.AlwaysAutoResize))
++        if (ImGui.BeginPopupModal(RenamePopup, ImGuiWindowFlags.AlwaysAutoResize))
+         {
+             if (ImGui.IsWindowAppearing()) ImGui.SetKeyboardFocusHere();
+             var enter = ImGui.InputTextWithHint("##destination-name", "Scene name", ref DestinationName, 257,
+@@ -302,7 +296,6 @@ internal sealed class EntitiesPanel(EngineSession session, Selection selection,
+             }
+             ImGui.EndPopup();
+         }
+-        ImGui.Separator();
+     }
+ 
+     private static string Description(PhysicsPreset preset) => preset switch
+diff --git a/src/Ui/InspectorPanel.Scene.cs b/src/Ui/InspectorPanel.Scene.cs
+index 8f327cea28494998c97e5daf224892eb8386f066..519562a193fb37cafcfb6f95ee1456d99c980fe8 100644
+--- a/src/Ui/InspectorPanel.Scene.cs
++++ b/src/Ui/InspectorPanel.Scene.cs
+@@ -37,7 +37,7 @@ internal sealed partial class InspectorPanel
+         {
+             ImGui.TextUnformatted("Scene properties");
+             ImGui.TextDisabled($"ID {id:x16}");
+-            ImGui.TextWrapped("Logical membership within World. Inspecting this Scene does not change the viewport Environment.");
++            ImGui.TextWrapped("Entities in this Scene share the active World.");
+             var scenes = authoring.Scenes;
+             var problem = scenes?.UnavailableReason;
+             ImGui.BeginDisabled(problem != null || scenes == null);
+diff --git a/src/Ui/ProjectWorkspace.cs b/src/Ui/ProjectWorkspace.cs
+new file mode 100644
+index 0000000000000000000000000000000000000000..42f5029a5c19dabc54d55789c2e3ef765a21014b
+--- /dev/null
++++ b/src/Ui/ProjectWorkspace.cs
+@@ -0,0 +1,66 @@
++using Hexa.NET.ImGui;
++using PixieEditor.Editing;
++using PixieEditor.Native;
++
++namespace PixieEditor.Ui;
++
++// The panels share the selection and authoring state of an already admitted session.
++internal sealed class ProjectWorkspace : IDisposable
++{
++    public AssetChooser Files { get; }
++    public AssetManagerPanel Assets { get; }
++    public CodeBuildPanel CodeBuild { get; }
++    public InspectorPanel Inspector { get; }
++    public ViewportPanel Viewport { get; }
++    public EntitiesPanel Entities { get; }
++    public EditRecorder Recorder { get; }
++    public SceneAuthoring Scenes { get; }
++
++    public ProjectWorkspace(EngineSession session, Selection selection, History history, Authoring authoring)
++    {
++        Recorder = new EditRecorder(session, history, () => authoring.Recording);
++        Files = new AssetChooser(session.ProjectFolder);
++        Assets = new AssetManagerPanel(session, Files, selection, authoring);
++        CodeBuild = new CodeBuildPanel();
++        Inspector = new InspectorPanel(session, authoring, Recorder, Files)
++        {
++            OpenAtlasFrame = Assets.OpenFrame,
++            CodeBuildPending = () => CodeBuild.Pending
++        };
++        try
++        {
++            Viewport = new ViewportPanel(session, selection, authoring, Files).Started();
++            Viewport.Recorder = Recorder;
++            Entities = new EntitiesPanel(session, selection, authoring);
++
++            var sceneEditor = new SceneDocumentEditor(session, selection, history, Recorder,
++                () => false, () => Inspector.Rebind(selection));
++            authoring.SceneEditor = sceneEditor;
++            Scenes = new SceneAuthoring(session, selection, history, sceneEditor)
++            {
++                DestinationSwitchBlocked = () => CodeBuild.Pending,
++                DestinationChanged = Viewport.OnDestinationChanged,
++                SceneViewChanged = Viewport.ShowScene
++            };
++            authoring.Scenes = Scenes;
++            session.Edits.GestureActive = () => Recorder.HasPendingEdits || Inspector.HasActiveAuthoringGesture ||
++                Viewport.HasActiveAuthoringGesture || ImGui.IsAnyItemActive();
++        }
++        catch
++        {
++            Dispose();
++            throw;
++        }
++    }
++
++    public void Dispose()
++    {
++        Viewport?.CloseSceneView();
++        try { Inspector.Dispose(); }
++        finally
++        {
++            try { CodeBuild.Dispose(); }
++            finally { Assets.Dispose(); }
++        }
++    }
++}
+diff --git a/src/Ui/SceneViewport.cs b/src/Ui/SceneViewport.cs
+new file mode 100644
+index 0000000000000000000000000000000000000000..d3f76d8ea2f64bbe86ac9100792a8272deebf416
+--- /dev/null
++++ b/src/Ui/SceneViewport.cs
+@@ -0,0 +1,153 @@
++using System.Text.Json.Nodes;
++using System.Globalization;
++using PixieEditor.Native;
++
++namespace PixieEditor.Ui;
++
++// The SDK renders a projection of the authored document. Picks and edits resolve back to the
++// project session by stable Scene ID. Only that session owns history, saving and gameplay.
++internal sealed class SceneViewport(EngineSession project) : IDisposable
++{
++    private static readonly string[] SharedSettings =
++        ["RenderMaterial2D", "PhysicsMaterial2D", "CollisionLayers2D", "LightLayers2D", "LightingSettings2D", "PhysicsSettings2D"];
++
++    private EngineSession? Preview;
++    private PixieSceneEditToken? Revision;
++    private ulong? PresentedScope;
++    private ulong? Destination;
++    private readonly HashSet<ulong> HiddenModels = [];
++    private bool Reframe;
++
++    internal ulong? Scope { get; private set; }
++    internal string? Name { get; private set; }
++    internal EngineSession? LiveView => PresentedScope == Scope && project.Editing ? Preview : null;
++
++    internal void Show(ulong scope)
++    {
++        if (Scope != scope) HiddenModels.Clear();
++        Scope = scope;
++        Destination = project.ActiveDestinationId;
++    }
++
++    internal bool HasHiddenModels => HiddenModels.Count != 0;
++    internal bool IsModelHidden(ulong id) => HiddenModels.Contains(id);
++
++    internal void ToggleModel(ulong id)
++    {
++        if (!HiddenModels.Add(id)) HiddenModels.Remove(id);
++        Revision = null;
++        Reframe = true;
++    }
++
++    internal void RevealModels()
++    {
++        HiddenModels.Clear();
++        Revision = null;
++        Reframe = true;
++    }
++
++    internal void Update(int width, int height)
++    {
++        if (Scope is not { } scope || !project.Editing) return;
++        if (Destination != project.ActiveDestinationId)
++        {
++            Dispose();
++            return;
++        }
++        var current = project.ProjectRevision();
++        if (PresentedScope == scope && Revision is { } previous && previous.Equals(current)) return;
++
++        var document = JsonNode.Parse(project.ProjectSnapshot())!.AsObject();
++        var key = scope.ToString("x16");
++        var definition = (document["sceneScopes"] as JsonArray)?.FirstOrDefault(entry =>
++            string.Equals((string?)entry?["id"], key, StringComparison.OrdinalIgnoreCase));
++        if (definition == null)
++        {
++            Dispose();
++            return;
++        }
++
++        var members = new JsonArray();
++        foreach (var entry in document["entities"]!.AsArray())
++        {
++            if (string.Equals((string?)entry!["sceneScope"], key, StringComparison.OrdinalIgnoreCase))
++            {
++                var member = entry.DeepClone();
++                if (HiddenModels.Count != 0 && member["components"]?["StaticModel3D"] is JsonObject model &&
++                    ulong.TryParse((string?)member["id"], NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var id) &&
++                    HiddenModels.Contains(id)) model["visible"] = false;
++                members.Add(member);
++                continue;
++            }
++            if (entry["components"] is not JsonObject components) continue;
++            var settings = new JsonObject();
++            foreach (var name in SharedSettings)
++                if (components[name] is { } component) settings[name] = component.DeepClone();
++            if (settings.Count == 0) continue;
++            var shared = entry.DeepClone();
++            shared["components"] = settings;
++            members.Add(shared);
++        }
++        document["entities"] = members;
++
++        Preview ??= EngineSession.OpenSceneViewport(width, height, project.ProjectFolder!);
++        Preview.ProjectRestore(document.ToJsonString());
++        if (PresentedScope != scope || Revision is { } older && older.SessionIdentity != current.SessionIdentity)
++        {
++            Preview.SelectViewportEnvironment(PixieEnvironmentSelectionKind.Scene, scope);
++            if (Preview.AllowsWorld2D) Preview.SelectViewportCamera(1, scene: scope);
++            Reframe = true;
++        }
++        if (Reframe && Preview.CanFrameStaticModels) Preview.FrameStaticModels();
++        Reframe = false;
++        Name = (string?)definition["name"];
++        PresentedScope = scope;
++        Revision = current;
++    }
++
++    internal uint? ToProject(uint entity)
++    {
++        if (LiveView is not { } view) return entity;
++        if (view.EntityScope(entity) != Scope || view.SceneId(entity) is not { } id) return null;
++        return project.Find(id);
++    }
++
++    internal uint? ToViewport(uint entity)
++    {
++        if (LiveView is not { } view) return entity;
++        if (project.EntityScope(entity) != Scope || project.SceneId(entity) is not { } id) return null;
++        return view.Find(id);
++    }
++
++    internal void Frame2D(int width, int height)
++    {
++        if (LiveView is not { } view) return;
++        var type = view.TypeIndex("Transform2D");
++        if (type < 0) return;
++        var field = view.FieldIndex(type, "position");
++        if (field < 0) return;
++        var positions = view.Entities().Where(entity => view.EntityScope(entity) == Scope && view.Has(entity, type))
++            .Select(entity => view.Get(entity, type, field)).ToArray();
++        if (positions.Length == 0) return;
++        var minX = positions.Min(point => point.X);
++        var maxX = positions.Max(point => point.X);
++        var minY = positions.Min(point => point.Y);
++        var maxY = positions.Max(point => point.Y);
++        view.SelectViewportCamera(0);
++        var zoom = Math.Min(width / (maxX - minX + 96), height / (maxY - minY + 96));
++        view.FreeCamera = ((minX + maxX) / 2, (minY + maxY) / 2, Math.Clamp(zoom, 0.0001, 10000));
++    }
++
++    public void Dispose()
++    {
++        Preview?.Dispose();
++        Preview = null;
++        Scope = null;
++        PresentedScope = null;
++        Revision = null;
++        Destination = null;
++        Name = null;
++        HiddenModels.Clear();
++        Reframe = false;
++    }
++}
+diff --git a/src/Ui/SessionPanel.cs b/src/Ui/SessionPanel.cs
+index c9347c9d6b17dd430bd9b3150832bb2fc746ee06..314d2f6d64fcee63e2fbffc5c193688ace4e2f97 100644
+--- a/src/Ui/SessionPanel.cs
++++ b/src/Ui/SessionPanel.cs
+@@ -4,7 +4,7 @@ using PixieEditor.Native;
+ 
+ namespace PixieEditor.Ui;
+ 
+-// Session state, reset, collapsible diagnostics and project details. Playback lives in the viewport.
++// Session state, reset, collapsible diagnostics and project details. Playback lives in the editor toolbar.
+ // Other games built next to this one can each be opened in a new editor.
+ internal sealed class SessionPanel(EngineSession session, string game)
+ {
+diff --git a/src/Ui/StartScreen.cs b/src/Ui/StartScreen.cs
+index c119d4c796e64ed203fdbda82da6b413b557cb02..a44005eb290d3d7a62c37d9e6fdf5fbef8eaada9 100644
+--- a/src/Ui/StartScreen.cs
++++ b/src/Ui/StartScreen.cs
+@@ -44,13 +44,16 @@ internal sealed class StartScreen(EditorSettings settings, EngineSdk? sdk = null
+ 
+     internal EngineSdk? SdkFor(ProjectChoice choice)
+     {
+-        if (SelectedSdk is { } selected)
++        var selected = SelectedSdk;
++        if (!choice.Create && !choice.AdoptSdk && profile == null && configuration == null &&
++            (selected == null || selected.Origin == "settings"))
++            return settings.ResolveProjectSdk(choice.Folder, () => selected);
++
++        if (selected != null)
+         {
+             if (!choice.Create) _ = SdkRequirements.Validate(choice.Folder, selected);
+-            return selected;
+         }
+-        return choice.Create || choice.AdoptSdk || profile != null || configuration != null
+-            ? null : settings.FindProjectSdk(choice.Folder)?.Load(choice.Folder);
++        return selected;
+     }
+ 
+     internal void RequestProject(ProjectChoice choice)
+@@ -63,6 +66,25 @@ internal sealed class StartScreen(EditorSettings settings, EngineSdk? sdk = null
+     {
+         Showing = Page.Sdk;
+         var start = settings.SdkRoot ?? Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
++        if (PendingChoice is { Create: false, AdoptSdk: false } pending && !OverrideLocked)
++        {
++            // A stale saved binding is still a useful starting point for a deliberate repair.
++            try
++            {
++                if (settings.FindProjectSdk(pending.Folder) is { } binding)
++                {
++                    if (Directory.Exists(binding.Root)) start = binding.Root;
++#if PIXIE_DEVELOPMENT
++                    if (profile == null) SelectedProfile = binding.Profile;
++#endif
++                    if (configuration == null) SelectedConfiguration = binding.Configuration;
++                }
++            }
++            catch (EngineException)
++            {
++                // Keep the original failure visible and allow the user to browse manually.
++            }
++        }
+         var sdkDirectory = settings.SdkRoot is { } root ? Path.GetDirectoryName(root) : null;
+         SdkBrowser = new(new FolderBrowser(start, places: sdkDirectory == null ? null : [new("SDK installations", sdkDirectory)]));
+         Error = null;
+diff --git a/src/Ui/Toolbar.cs b/src/Ui/Toolbar.cs
+index 7164573260839dbfff02f1a92499910fee533bd3..4b495a56e8b6f9be6dcf6fca7b14893a1bd08aac 100644
+--- a/src/Ui/Toolbar.cs
++++ b/src/Ui/Toolbar.cs
+@@ -4,7 +4,7 @@ using PixieEditor.Native;
+ 
+ namespace PixieEditor.Ui;
+ 
+-// Global menus and viewport-local playback/tools. Input modes and simulation state remain separate.
++// The menu and playback strip belong to the editor. Viewport tools sit next to the rendered image.
+ internal sealed class Toolbar(EngineSession session, ViewportPanel viewport, Authoring authoring, Selection selection)
+ {
+     private static readonly double[] Scales = [0.1, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0];
+@@ -25,7 +25,7 @@ internal sealed class Toolbar(EngineSession session, ViewportPanel viewport, Aut
+     public Action ShowAssets { get; init; } = () => { };
+     public Action? Export { get; init; }
+ 
+-    public void Draw()
++    public void DrawMenu()
+     {
+         if (!ImGui.BeginMainMenuBar())
+             return;
+@@ -94,14 +94,16 @@ internal sealed class Toolbar(EngineSession session, ViewportPanel viewport, Aut
+         ImGui.EndMainMenuBar();
+     }
+ 
+-    // Drawn inside the viewport before its image, so all pointer conversions use the image's origin.
+-    public void DrawViewportControls()
++    public void DrawPlayback()
+     {
+-        ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, new Vector2(10, 7));
+-        ImGui.PushStyleColor(ImGuiCol.ChildBg, new Vector4(0.075f, 0.085f, 0.105f, 1));
+-        if (ImGui.BeginChild("##viewport-controls", Vector2.Zero,
+-                ImGuiChildFlags.AutoResizeY | ImGuiChildFlags.AlwaysUseWindowPadding,
+-                ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse))
++        var main = ImGui.GetMainViewport();
++        var padding = new Vector2(10, 6);
++        var rows = main.Size.X < 430 ? 2 : 1;
++        var height = rows * ImGui.GetFrameHeightWithSpacing() - ImGui.GetStyle().ItemSpacing.Y + padding.Y * 2;
++        ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, padding);
++        ImGui.PushStyleColor(ImGuiCol.WindowBg, new Vector4(0.10f, 0.12f, 0.15f, 1));
++        if (ImGuiP.BeginViewportSideBar("##editor-playback", main, ImGuiDir.Up, height,
++                ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse | ImGuiWindowFlags.NoSavedSettings))
+         {
+             var editing = session.ProjectFolder != null && session.Editing;
+             var stats = session.Stats;
+@@ -135,57 +137,63 @@ internal sealed class Toolbar(EngineSession session, ViewportPanel viewport, Aut
+             Place(ImGui.CalcTextSize(state).X);
+             ImGui.TextColored(editing ? new Vector4(0.65f, 0.72f, 0.8f, 1) : PlayingText, state);
+             if (!editing && ImGui.IsItemHovered()) ImGui.SetTooltip("Runtime changes are discarded when Play stops.");
++        }
++        ImGui.End();
++        ImGui.PopStyleColor();
++        ImGui.PopStyleVar();
++    }
+ 
+-            ImGui.Separator(); RowHasItem = false;
+-            Place(0); ImGui.TextDisabled("Input");
+-            foreach (var mode in Enum.GetValues<ViewportMode>().Reverse())
+-            {
+-                var label = mode == ViewportMode.Game ? "Game input" : "Select";
+-                var active = viewport.Mode == mode;
+-                Place(ImGui.CalcTextSize(label).X + ImGui.GetStyle().FramePadding.X * 2);
+-                ImGui.BeginDisabled(editing && mode == ViewportMode.Game);
+-                if (active) ImGui.PushStyleColor(ImGuiCol.Button, ImGui.GetColorU32(ImGuiCol.ButtonActive));
+-                if (ImGui.Button(label)) viewport.Mode = mode;
+-                if (active) ImGui.PopStyleColor();
+-                ImGui.EndDisabled();
+-                if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+-                    ImGui.SetTooltip(mode == ViewportMode.Select ? "Select entities and use editor tools in the viewport."
+-                        : editing ? "Enter Play to send viewport input to the game." : "Send viewport input to the game.");
+-            }
+-            if (session.AllowsWorld2D)
++    public void DrawViewportTools()
++    {
++        var editing = session.ProjectFolder != null && session.Editing;
++        RowHasItem = false;
++        Place(0); ImGui.TextDisabled("Input");
++        foreach (var mode in Enum.GetValues<ViewportMode>().Reverse())
++        {
++            var label = mode == ViewportMode.Game ? "Game" : "Select";
++            var active = viewport.Mode == mode;
++            Place(ImGui.CalcTextSize(label).X + ImGui.GetStyle().FramePadding.X * 2);
++            ImGui.BeginDisabled(editing && mode == ViewportMode.Game);
++            if (active) ImGui.PushStyleColor(ImGuiCol.Button, ImGui.GetColorU32(ImGuiCol.ButtonActive));
++            if (ImGui.Button(label)) viewport.Mode = mode;
++            if (active) ImGui.PopStyleColor();
++            ImGui.EndDisabled();
++            if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
++                ImGui.SetTooltip(mode == ViewportMode.Select ? "Select entities and use editor tools in the viewport."
++                    : editing ? "Enter Play to send viewport input to the game." : "Send viewport input to the game.");
++        }
++        if (session.AllowsWorld2D)
++        {
++            ImGui.BeginDisabled(!editing);
++            var handles = viewport.ColliderTools;
++            Place(145); if (ImGui.Checkbox("Collider handles", ref handles)) viewport.ColliderTools = handles;
++            if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip("Edit collider geometry; drawables stay unchanged. Escape cancels a drag.");
++            if (handles && selection.Items.Count == 1 && session.TypeIndex("CompoundCollider2D") is var compound and >= 0 && session.Has(selection.Items[0], compound))
+             {
+-                ImGui.BeginDisabled(!editing);
+-                var handles = viewport.ColliderTools;
+-                Place(145); if (ImGui.Checkbox("Collider handles", ref handles)) viewport.ColliderTools = handles;
+-                if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip("Edit collider geometry; drawables stay unchanged. Escape cancels a drag.");
+-                if (handles && selection.Items.Count == 1 && session.TypeIndex("CompoundCollider2D") is var compound and >= 0 && session.Has(selection.Items[0], compound))
++                var (_, count) = session.RecordInfo(selection.Items[0], compound, session.FieldIndex(compound, "shapes"));
++                if (count > 0)
+                 {
+-                    var (_, count) = session.RecordInfo(selection.Items[0], compound, session.FieldIndex(compound, "shapes"));
+-                    if (count > 0)
++                    viewport.ColliderShape = Math.Clamp(viewport.ColliderShape, 0, count - 1);
++                    Place(90); ImGui.SetNextItemWidth(90);
++                    if (ImGui.BeginCombo("##collider-shape", $"Shape {viewport.ColliderShape + 1}"))
+                     {
+-                        viewport.ColliderShape = Math.Clamp(viewport.ColliderShape, 0, count - 1);
+-                        Place(90); ImGui.SetNextItemWidth(90);
+-                        if (ImGui.BeginCombo("##collider-shape", $"Shape {viewport.ColliderShape + 1}"))
+-                        {
+-                            for (var i = 0; i < count; ++i) if (ImGui.Selectable($"Shape {i + 1}", i == viewport.ColliderShape)) viewport.ColliderShape = i;
+-                            ImGui.EndCombo();
+-                        }
++                        for (var i = 0; i < count; ++i) if (ImGui.Selectable($"Shape {i + 1}", i == viewport.ColliderShape)) viewport.ColliderShape = i;
++                        ImGui.EndCombo();
+                     }
+                 }
+-                ImGui.EndDisabled();
+-                var snap = viewport.Snap;
+-                Place(55); if (ImGui.Checkbox("Snap", ref snap)) viewport.Snap = snap;
+-                if (ImGui.IsItemHovered()) ImGui.SetTooltip("Snap entity movement to a grid in world units.");
+-                Place(58); ImGui.SetNextItemWidth(58);
+-                if (ImGui.BeginCombo("##grid", viewport.Grid.ToString(System.Globalization.CultureInfo.InvariantCulture)))
+-                {
+-                    foreach (var grid in ViewportPanel.Grids)
+-                        if (ImGui.Selectable(grid.ToString(System.Globalization.CultureInfo.InvariantCulture), grid == viewport.Grid)) viewport.Grid = grid;
+-                    ImGui.EndCombo();
+-                }
++            }
++            ImGui.EndDisabled();
++            var snap = viewport.Snap;
++            Place(55); if (ImGui.Checkbox("Snap", ref snap)) viewport.Snap = snap;
++            if (ImGui.IsItemHovered()) ImGui.SetTooltip("Snap entity movement to a grid in world units.");
++            Place(58); ImGui.SetNextItemWidth(58);
++            if (ImGui.BeginCombo("##grid", viewport.Grid.ToString(System.Globalization.CultureInfo.InvariantCulture)))
++            {
++                foreach (var grid in ViewportPanel.Grids)
++                    if (ImGui.Selectable(grid.ToString(System.Globalization.CultureInfo.InvariantCulture), grid == viewport.Grid)) viewport.Grid = grid;
++                ImGui.EndCombo();
+             }
+         }
+-        ImGui.EndChild(); ImGui.PopStyleColor(); ImGui.PopStyleVar();
+     }
+ 
+     private bool RowHasItem;
+diff --git a/src/Ui/ViewportPanel.Authoring.cs b/src/Ui/ViewportPanel.Authoring.cs
+index b4f310c67102e9b345fe636a1dc556e497cff460..f7b5851bac212be8e85b8c847e756035577001fe 100644
+--- a/src/Ui/ViewportPanel.Authoring.cs
++++ b/src/Ui/ViewportPanel.Authoring.cs
+@@ -24,7 +24,7 @@ internal sealed unsafe partial class ViewportPanel
+             PreviousCircle = null;
+             CircleAtGestureStart = null;
+         }
+-        var guide = entity is { } id ? session.CircleGuide(id) : null;
++        var guide = entity is { } id && SceneView.ToViewport(id) != null ? session.CircleGuide(id) : null;
+         if (guide == null)
+         {
+             PreviousCircle = null;
+@@ -79,7 +79,7 @@ internal sealed unsafe partial class ViewportPanel
+ 
+     private Vector2 ProjectPoint(double x, double y)
+     {
+-        var pixel = session.WorldToView(x, y);
++        var pixel = ViewSession.WorldToView(x, y);
+         return ImageOrigin + new Vector2((float)pixel.X, (float)pixel.Y) / Scale;
+     }
+ 
+diff --git a/src/Ui/ViewportPanel.Colliders.cs b/src/Ui/ViewportPanel.Colliders.cs
+index f591631054ff12311a5908858b2d895b24ab53b4..bc9984628428e9191e814914b7a46ed36fecc7dc 100644
+--- a/src/Ui/ViewportPanel.Colliders.cs
++++ b/src/Ui/ViewportPanel.Colliders.cs
+@@ -24,6 +24,7 @@ internal sealed unsafe partial class ViewportPanel
+         if (!ColliderTools || !session.Editing || Mode != ViewportMode.Select || selection.Items.Count != 1)
+             return null;
+         var entity = selection.Items[0];
++        if (SceneView.ToViewport(entity) == null) return null;
+         var compound = session.TypeIndex("CompoundCollider2D");
+         var shape = compound >= 0 && session.Has(entity, compound) ? ColliderShape : -1;
+         return session.ColliderHandles2D(entity, shape) is { } handles ? (entity, shape, handles) : null;
+@@ -31,7 +32,7 @@ internal sealed unsafe partial class ViewportPanel
+ 
+     private Vector2 HandleScreen(double x, double y)
+     {
+-        var p = session.WorldToView(x, y);
++        var p = ViewSession.WorldToView(x, y);
+         return ImageOrigin + new Vector2((float)p.X, (float)p.Y) / Scale;
+     }
+ 
+@@ -56,7 +57,7 @@ internal sealed unsafe partial class ViewportPanel
+             else
+             {
+                 var view = MouseInView();
+-                var at = session.ViewToWorld(view.X, view.Y);
++                var at = ViewSession.ViewToWorld(view.X, view.Y);
+                 authoring.UpdateColliderDrag(gesture, at.X, at.Y, ImGui.GetIO().KeyShift);
+             }
+             return true;
+diff --git a/src/Ui/ViewportPanel.Lights.cs b/src/Ui/ViewportPanel.Lights.cs
+index 747a72ac1afb3ed533288f025e6251fb1cd0e14f..28d03dfbce455d6c3648b887defb71a4aa5915bb 100644
+--- a/src/Ui/ViewportPanel.Lights.cs
++++ b/src/Ui/ViewportPanel.Lights.cs
+@@ -28,6 +28,7 @@ internal sealed unsafe partial class ViewportPanel
+         var light = session.TypeIndex("Light2D");
+         var transform = session.TypeIndex("Transform2D");
+         var entity = selection.Items[0];
++        if (SceneView.ToViewport(entity) == null) return null;
+         if (light < 0 || transform < 0 || !session.Has(entity, light) || !session.Has(entity, transform)) return null;
+         var position = session.Get(entity, transform, session.FieldIndex(transform, "position"));
+         return new LightTarget(entity, light, transform, (int)session.Get(entity, light, session.FieldIndex(light, "type")).X,
+@@ -38,8 +39,8 @@ internal sealed unsafe partial class ViewportPanel
+     // World units that span `pixels` on screen.
+     private double WorldPerPixels(float pixels)
+     {
+-        var a = session.ViewToWorld(0, 0);
+-        var b = session.ViewToWorld(pixels * Scale.X, 0);
++        var a = ViewSession.ViewToWorld(0, 0);
++        var b = ViewSession.ViewToWorld(pixels * Scale.X, 0);
+         return Math.Abs(b.X - a.X);
+     }
+ 
+@@ -69,7 +70,7 @@ internal sealed unsafe partial class ViewportPanel
+             else
+             {
+                 var view = MouseInView();
+-                var at = session.ViewToWorld(view.X, view.Y);
++                var at = ViewSession.ViewToWorld(view.X, view.Y);
+                 UpdateLightDrag(dragged, gesture.Handle, at.X, at.Y, ImGui.GetIO().KeyShift);
+             }
+             return true;
+diff --git a/src/Ui/ViewportPanel.Scene.cs b/src/Ui/ViewportPanel.Scene.cs
+new file mode 100644
+index 0000000000000000000000000000000000000000..1324af02353ffc8eaa877466761f2b24d96168d1
+--- /dev/null
++++ b/src/Ui/ViewportPanel.Scene.cs
+@@ -0,0 +1,95 @@
++using PixieEditor.Native;
++using Hexa.NET.ImGui;
++
++namespace PixieEditor.Ui;
++
++internal sealed partial class ViewportPanel
++{
++    private EngineSession ViewSession => SceneView.LiveView ?? session;
++
++    internal void ShowScene(ulong? scope)
++    {
++        if (scope == SceneView.Scope) return;
++        if (HasActiveAuthoringGesture)
++        {
++            Status.Show("Finish the viewport gesture before changing the scene view.", error: true);
++            return;
++        }
++        if (scope != null && !GameLibrary.SupportsSceneViewport)
++        {
++            Status.Show("This Engine SDK cannot show a separate scene view for a code project.", error: true);
++            return;
++        }
++        ViewSession.InputEvent(new() { Kind = 4 });
++        Array.Clear(KeysSent);
++        Array.Clear(ButtonsSent);
++        CursorInside = false;
++        CloseDestinationMenu = true;
++        if (scope is { } id)
++        {
++            SceneView.Show(id);
++            Mode = ViewportMode.Select;
++        }
++        else SceneView.Dispose();
++    }
++
++    internal void CloseSceneView() => SceneView.Dispose();
++
++    private void UpdateSceneView()
++    {
++        try { SceneView.Update(Math.Max(1, Width), Math.Max(1, Height)); }
++        catch (EngineException error)
++        {
++            SceneView.Dispose();
++            Status.Show($"Could not show Scene: {error.Message}", error: true);
++        }
++    }
++
++    private void DrawSceneViewTools()
++    {
++        if (SceneView.LiveView is not { } preview) return;
++        ImGui.TextUnformatted($"Scene: {SceneView.Name}");
++        if (SceneButton("Show World"))
++        {
++            ShowScene(null);
++            return;
++        }
++        if (preview.ViewportDimensions.Resolved != ViewportDimension.ThreeD)
++        {
++            if (SceneButton("Frame Scene")) SceneView.Frame2D(Math.Max(1, Width), Math.Max(1, Height));
++            return;
++        }
++        ImGui.SetNextItemWidth(Math.Min(260, ImGui.GetContentRegionAvail().X));
++        uint? chosen = selection.Anchor is { } selected && SceneView.ToViewport(selected) != null ? selected : null;
++        var current = chosen is { } entityId ? Describe(entityId) : "Select entity";
++        if (ImGui.BeginCombo("##scene-entity", current))
++        {
++            foreach (var entity in preview.Entities())
++            {
++                if (SceneView.ToProject(entity) is not { } original) continue;
++                var hidden = preview.SceneId(entity) is { } id && SceneView.IsModelHidden(id) ? " (hidden)" : "";
++                if (ImGui.Selectable($"{Describe(original)}{hidden}##scene-entity-{original}", selection.Contains(original)))
++                    selection.Set(original);
++            }
++            ImGui.EndCombo();
++        }
++        var type = session.TypeIndex("StaticModel3D");
++        if (chosen is { } model && type >= 0 && session.Has(model, type) && session.SceneId(model) is { } modelId)
++        {
++            if (SceneButton(SceneView.IsModelHidden(modelId) ? "Reveal model" : "Hide model")) SceneView.ToggleModel(modelId);
++            if (ImGui.IsItemHovered()) ImGui.SetTooltip("Change visibility in this viewport.");
++        }
++        if (SceneView.HasHiddenModels && SceneButton("Reveal all")) SceneView.RevealModels();
++    }
++
++    private static bool SceneButton(string label)
++    {
++        ImGui.SameLine();
++        var width = ImGui.CalcTextSize(label).X + ImGui.GetStyle().FramePadding.X * 2;
++        if (ImGui.GetContentRegionAvail().X < width) ImGui.NewLine();
++        return ImGui.SmallButton(label);
++    }
++
++    private uint? Pick(double x, double y, double tolerance) =>
++        ViewSession.Pick(x, y, tolerance) is { } hit ? SceneView.ToProject(hit) : null;
++}
+diff --git a/src/Ui/ViewportPanel.cs b/src/Ui/ViewportPanel.cs
+index 59f5a6e6f90d999cd8c6ad9db2b8c90daf90ed88..862607f35c38919da6fd47b7afb0a9babd31f096 100644
+--- a/src/Ui/ViewportPanel.cs
++++ b/src/Ui/ViewportPanel.cs
+@@ -33,7 +33,8 @@ internal sealed unsafe partial class ViewportPanel(EngineSession session, Select
+     // Whether a move rounds the dragged entity's position to the grid, and the grid's size.
+     public bool Snap { get; set; }
+     public double Grid { get; set; } = 16;
+-    public Action? DrawControls { get; set; }
++    public Action? DrawTools { get; set; }
++    private readonly SceneViewport SceneView = new(session);
+ 
+     private const int LastKey = 348;
+     private const int RightButton = 1;
+@@ -93,6 +94,7 @@ internal sealed unsafe partial class ViewportPanel(EngineSession session, Select
+ 
+     internal void OnCodeReload()
+     {
++        SceneView.Dispose();
+         KeyEvents.Pending.Clear();
+         Array.Clear(KeysSent);
+         Array.Clear(ButtonsSent);
+@@ -145,6 +147,8 @@ internal sealed unsafe partial class ViewportPanel(EngineSession session, Select
+ 
+     internal void StartPlaying()
+     {
++        if (HasActiveAuthoringGesture && SceneView.Scope != null)
++            throw new EngineException("Finish the viewport gesture before starting Play.");
+         if (session.Editing && session.DestinationCount > 1)
+         {
+             if (HasActiveAuthoringGesture) throw new EngineException("Finish the viewport gesture before starting Play.");
+@@ -155,6 +159,7 @@ internal sealed unsafe partial class ViewportPanel(EngineSession session, Select
+             OnRuntimeWorldReplaced();
+         }
+         else selection.PreserveThrough(session, session.Play);
++        ShowScene(null);
+         Mode = ViewportMode.Game;
+     }
+ 
+@@ -207,22 +212,19 @@ internal sealed unsafe partial class ViewportPanel(EngineSession session, Select
+ #if PIXIE_DEVELOPMENT
+             ChannelVisible = true;
+ #endif
+-            DrawControls?.Invoke();
+             Navigating3D = false;
++            UpdateSceneView();
+             var allows2D = session.AllowsWorld2D;
+-            if (session.ProjectFolder != null)
+-            {
+-                if (allows2D) DrawEnvironmentChoice();
+-                DrawCameraControls();
+-            }
++            DrawToolStrip(allows2D);
+             var guide = allows2D ? ReadCircleGuide() : default;
+-            var size = ImGui.GetContentRegionAvail();
++            var size = Vector2.Max(ImGui.GetContentRegionAvail(), Vector2.One);
+             Scale = ImGui.GetIO().DisplayFramebufferScale;
+             var width = Math.Max(1, (int)(size.X * Scale.X));
+             var height = Math.Max(1, (int)(size.Y * Scale.Y));
+             if (width != Width || height != Height)
+             {
+                 session.Resize(width, height);
++                SceneView.LiveView?.Resize(width, height);
+                 Width = width;
+                 Height = height;
+             }
+@@ -249,7 +251,8 @@ internal sealed unsafe partial class ViewportPanel(EngineSession session, Select
+ #if PIXIE_DEVELOPMENT
+                 if (AgentDriven) continue;
+ #endif
+-                Drop(dropped, Hovered ? MouseInView() : null);
++                if (SceneView.LiveView == null) Drop(dropped, Hovered ? MouseInView() : null);
++                else Status.Show("Show World before placing assets from files.");
+             }
+ #if PIXIE_DEVELOPMENT
+             if (!AgentDriven)
+@@ -260,6 +263,7 @@ internal sealed unsafe partial class ViewportPanel(EngineSession session, Select
+ #else
+             AdvancePlayback(frameDelta);
+ #endif
++            SceneView.LiveView?.Advance(frameDelta);
+             SetPointerCapture(window, Focused && Mode == ViewportMode.Game && session.CapturesPointer
+ #if PIXIE_DEVELOPMENT
+                 && !AgentDriven && Capture == null
+@@ -272,7 +276,7 @@ internal sealed unsafe partial class ViewportPanel(EngineSession session, Select
+             if (texture != 0)
+             {
+                 ImGui.Image(new ImTextureRef(null, new ImTextureID(texture)), size, new Vector2(0, 1), new Vector2(1, 0));
+-                if (session.Editing && Mode == ViewportMode.Select
++                if (session.Editing && Mode == ViewportMode.Select && SceneView.LiveView == null
+ #if PIXIE_DEVELOPMENT
+                     && !AgentDriven
+ #endif
+@@ -324,18 +328,39 @@ internal sealed unsafe partial class ViewportPanel(EngineSession session, Select
+         ImGui.PopStyleVar();
+     }
+ 
++    private void DrawToolStrip(bool allows2D)
++    {
++        ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, new Vector2(10, 6));
++        ImGui.PushStyleColor(ImGuiCol.ChildBg, new Vector4(0.075f, 0.085f, 0.105f, 1));
++        if (ImGui.BeginChild("##viewport-tools", Vector2.Zero,
++                ImGuiChildFlags.AutoResizeY | ImGuiChildFlags.AlwaysUseWindowPadding,
++                ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse))
++        {
++            DrawTools?.Invoke();
++            if (session.ProjectFolder != null)
++            {
++                DrawSceneViewTools();
++                if (allows2D && SceneView.LiveView == null) DrawEnvironmentChoice();
++                DrawCameraControls();
++            }
++        }
++        ImGui.EndChild();
++        ImGui.PopStyleColor();
++        ImGui.PopStyleVar();
++    }
++
+     private void DrawCameraControls()
+     {
+         if (session.Editing && GameLibrary.SupportsViewportDimension)
+         {
+-            var dimension = session.ViewportDimensions.Resolved;
++            var dimension = ViewSession.ViewportDimensions.Resolved;
+             if (session.WorldDimension == SceneDimension.Legacy)
+             {
+                 if (ImGui.RadioButton("2D", dimension == ViewportDimension.TwoD))
+-                    session.SelectViewportDimension(dimension = ViewportDimension.TwoD);
++                    ViewSession.SelectViewportDimension(dimension = ViewportDimension.TwoD);
+                 ImGui.SameLine();
+                 if (ImGui.RadioButton("3D", dimension == ViewportDimension.ThreeD))
+-                    session.SelectViewportDimension(dimension = ViewportDimension.ThreeD);
++                    ViewSession.SelectViewportDimension(dimension = ViewportDimension.ThreeD);
+             }
+             else ImGui.TextDisabled(dimension == ViewportDimension.ThreeD ? "3D world" : "2D world");
+             if (ImGui.IsItemHovered())
+@@ -343,15 +368,16 @@ internal sealed unsafe partial class ViewportPanel(EngineSession session, Select
+             Navigating3D = dimension == ViewportDimension.ThreeD;
+             if (Navigating3D)
+             {
+-                if (session.CanFrameStaticModels)
++                if (ViewSession.CanFrameStaticModels)
+                 {
+                     ImGui.SameLine();
+-                    if (ImGui.SmallButton("Frame 3D models")) session.FrameStaticModels();
++                    if (ImGui.SmallButton(SceneView.LiveView == null ? "Frame 3D models" : "Frame Scene"))
++                        ViewSession.FrameStaticModels();
+                 }
+                 return;
+             }
+         }
+-        if (session.AllowsWorld2D) DrawCameraChoice();
++        if (session.AllowsWorld2D && SceneView.LiveView == null) DrawCameraChoice();
+     }
+ 
+     private void DrawCameraChoice()
+@@ -419,11 +445,11 @@ internal sealed unsafe partial class ViewportPanel(EngineSession session, Select
+ #if PIXIE_DEVELOPMENT
+         if (AgentRenderFailure is { } report)
+         {
+-            try { return session.Render(); }
++            try { return ViewSession.Render(); }
+             catch (EngineException error) { report(error); return 0; }
+         }
+ #endif
+-        return session.Render();
++        return ViewSession.Render();
+     }
+ 
+     // The mouse in view pixels.
+@@ -490,7 +516,7 @@ internal sealed unsafe partial class ViewportPanel(EngineSession session, Select
+             else input.Modifiers = InputModifiers;
+             if (input.Kind == 4)
+             {
+-                session.InputEvent(input);
++                ViewSession.InputEvent(input);
+                 Array.Clear(KeysSent); Array.Clear(ButtonsSent); InputModifiers = 0;
+                 continue;
+             }
+@@ -498,7 +524,7 @@ internal sealed unsafe partial class ViewportPanel(EngineSession session, Select
+             {
+                 if (input.Code < 0 || input.Code > LastKey) continue;
+                 if (input.Action == 0 ? !KeysSent[input.Code] : !Focused || (input.Action == 2 && !KeysSent[input.Code])) continue;
+-                session.InputEvent(input);
++                ViewSession.InputEvent(input);
+                 KeysSent[input.Code] = input.Action != 0;
+                 continue;
+             }
+@@ -514,46 +540,46 @@ internal sealed unsafe partial class ViewportPanel(EngineSession session, Select
+                         (!PointerCaptured && (!Hovered || mouse.X < 0 || mouse.Y < 0 || mouse.X >= Width || mouse.Y >= Height))) continue;
+                     // A button carries its event-time pointer position even if the cursor moved
+                     // elsewhere before this UI frame. This does not invent a world coordinate.
+-                    session.InputEvent(new() { Kind = 2, X = mouse.X, Y = mouse.Y, Modifiers = input.Modifiers });
+-                    session.InputEvent(input);
++                    ViewSession.InputEvent(new() { Kind = 2, X = mouse.X, Y = mouse.Y, Modifiers = input.Modifiers });
++                    ViewSession.InputEvent(input);
+                     ButtonsSent[input.Code] = input.Action != 0;
+                     CursorInside = true;
+                 }
+                 else if (PointerCaptured || captured || (Mode == ViewportMode.Game && Hovered))
+                 {
+                     input.X = mouse.X; input.Y = mouse.Y;
+-                    session.InputEvent(input); CursorInside = true;
++                    ViewSession.InputEvent(input); CursorInside = true;
+                 }
+             }
+             else if (input.Kind == 3 && Hovered)
+             {
+                 var mouse = (LastHostCursor - ImageOrigin) * Scale;
+-                session.InputEvent(new() { Kind = 2, X = mouse.X, Y = mouse.Y, Modifiers = input.Modifiers });
+-                session.InputEvent(input); CursorInside = true;
++                ViewSession.InputEvent(new() { Kind = 2, X = mouse.X, Y = mouse.Y, Modifiers = input.Modifiers });
++                ViewSession.InputEvent(input); CursorInside = true;
+             }
+         }
+         if (!PointerCaptured && Mode == ViewportMode.Game && (Hovered || ButtonsSent.Any(value => value)))
+         {
+             var mouse = MouseInView();
+-            session.InputEvent(new() { Kind = 2, X = mouse.X, Y = mouse.Y, Modifiers = InputModifiers });
++            ViewSession.InputEvent(new() { Kind = 2, X = mouse.X, Y = mouse.Y, Modifiers = InputModifiers });
+             CursorInside = true;
+         }
+         for (var button = 0; button < ButtonsSent.Length; ++button)
+             if (ButtonsSent[button] && !GoesToGame(button))
+             {
+-                session.InputEvent(new() { Kind = 1, Code = button, Action = 0, Modifiers = InputModifiers });
++                ViewSession.InputEvent(new() { Kind = 1, Code = button, Action = 0, Modifiers = InputModifiers });
+                 ButtonsSent[button] = false;
+             }
+         if (!Focused)
+             for (var key = 0; key <= LastKey; ++key)
+                 if (KeysSent[key])
+                 {
+-                    session.InputEvent(new() { Kind = 0, Code = key, Action = 0 });
++                    ViewSession.InputEvent(new() { Kind = 0, Code = key, Action = 0 });
+                     KeysSent[key] = false;
+                 }
+         if (!PointerCaptured && CursorInside && !Hovered && !ButtonsSent.Any(value => value))
+         {
+-            session.InputEvent(new() { Kind = 2, X = -1, Y = -1, Modifiers = InputModifiers });
++            ViewSession.InputEvent(new() { Kind = 2, X = -1, Y = -1, Modifiers = InputModifiers });
+             CursorInside = false;
+         }
+     }
+@@ -569,7 +595,7 @@ internal sealed unsafe partial class ViewportPanel(EngineSession session, Select
+             PressedAt = mouse;
+             PressShift = io.KeyShift;
+             Boxing = false;
+-            PressedOn = session.Pick(mouse.X, mouse.Y, PickTolerance * Scale.X);
++            PressedOn = Pick(mouse.X, mouse.Y, PickTolerance * Scale.X);
+         }
+ 
+         if (Hovered && !Navigating3D && ImGui.IsMouseClicked(ImGuiMouseButton.Right))
+@@ -598,7 +624,7 @@ internal sealed unsafe partial class ViewportPanel(EngineSession session, Select
+ 
+         if (Boxing)
+         {
+-            var boxed = session.PickBox(start.X, start.Y, mouse.X, mouse.Y);
++            var boxed = ViewSession.PickBox(start.X, start.Y, mouse.X, mouse.Y).Select(SceneView.ToProject).OfType<uint>().ToArray();
+             if (PressShift)
+                 selection.Add(boxed);
+             else
+@@ -607,7 +633,7 @@ internal sealed unsafe partial class ViewportPanel(EngineSession session, Select
+             return;
+         }
+ 
+-        if (session.Pick(start.X, start.Y, PickTolerance * Scale.X) is { } picked)
++        if (Pick(start.X, start.Y, PickTolerance * Scale.X) is { } picked)
+         {
+             if (PressShift)
+                 selection.Toggle(picked);
+@@ -639,15 +665,15 @@ internal sealed unsafe partial class ViewportPanel(EngineSession session, Select
+                 selection.Set(target);
+         }
+ 
+-        Moving = authoring.BeginMove([.. selection.Items], target);
+-        MoveFrom = session.ViewToWorld(start.X, start.Y);
++        Moving = authoring.BeginMove(selection.Items.Where(entity => SceneView.ToViewport(entity) != null).ToArray(), target);
++        MoveFrom = ViewSession.ViewToWorld(start.X, start.Y);
+         if (Moving == null)
+             Boxing = true;
+     }
+ 
+     private void DragTo(Vector2 mouse, bool oneAxis)
+     {
+-        var at = session.ViewToWorld(mouse.X, mouse.Y);
++        var at = ViewSession.ViewToWorld(mouse.X, mouse.Y);
+         var dx = at.X - MoveFrom.X;
+         var dy = at.Y - MoveFrom.Y;
+         if (oneAxis)
+@@ -678,7 +704,8 @@ internal sealed unsafe partial class ViewportPanel(EngineSession session, Select
+     private void OpenMenu(Vector2 at)
+     {
+         MenuAt = at;
+-        MenuTarget = session.Pick(at.X, at.Y, PickTolerance * Scale.X);
++        MenuTarget = Pick(at.X, at.Y, PickTolerance * Scale.X);
++        if (MenuTarget == null && SceneView.LiveView != null) return;
+         if (MenuTarget is { } target && !selection.Contains(target))
+             selection.Set(target);
+         var particleSystem = session.TypeIndex("ParticleSystem");
+@@ -715,7 +742,7 @@ internal sealed unsafe partial class ViewportPanel(EngineSession session, Select
+     {
+         if (MenuTarget != null)
+         {
+-            var chosen = selection.Items.ToArray();
++            var chosen = selection.Items.Where(entity => SceneView.ToViewport(entity) != null).ToArray();
+             if (chosen.Length == 0)
+             {
+                 // What the menu was for is gone.
+@@ -783,18 +810,19 @@ internal sealed unsafe partial class ViewportPanel(EngineSession session, Select
+     private void DrawSelection()
+     {
+         var draw = ImGui.GetWindowDrawList();
+-        foreach (var entity in selection.Items)
++        foreach (var selected in selection.Items)
+         {
++            if (SceneView.ToViewport(selected) is not { } entity) continue;
+             // A sprite is outlined by its rectangle, and a text by its block, turned as they are drawn; a
+             // path along its line; anything else by a circle.
+-            if (session.ViewQuad(entity) is { } quad)
++            if (ViewSession.ViewQuad(entity) is { } quad)
+             {
+                 var corners = quad.Select(c => ImageOrigin + new Vector2((float)c.X, (float)c.Y) / Scale).ToArray();
+                 draw.AddQuad(corners[0], corners[1], corners[2], corners[3], OutlineColor, 1.5f);
+                 continue;
+             }
+ 
+-            if (session.ViewPath(entity) is { Length: > 1 } line)
++            if (ViewSession.ViewPath(entity) is { Length: > 1 } line)
+             {
+                 var points = line.Select(c => ImageOrigin + new Vector2((float)c.X, (float)c.Y) / Scale).ToArray();
+                 for (var i = 1; i < points.Length; i++)
+@@ -804,7 +832,7 @@ internal sealed unsafe partial class ViewportPanel(EngineSession session, Select
+                 continue;
+             }
+ 
+-            if (session.ViewBounds(entity) is not { } bounds)
++            if (ViewSession.ViewBounds(entity) is not { } bounds)
+                 continue;
+             var center = ImageOrigin + new Vector2((float)bounds.X, (float)bounds.Y) / Scale;
+             draw.AddCircle(center, (float)bounds.Radius / Scale.X + 4f, OutlineColor, 0, 1.5f);
+diff --git a/tests/code-components/EnvironmentViewportTests.cs b/tests/code-components/EnvironmentViewportTests.cs
+index 44ab02c519eee75c9c6b18f238fd962396379af4..378b347e0e0dcaf18a9f99fa94ae43a1798f07d3 100644
+--- a/tests/code-components/EnvironmentViewportTests.cs
++++ b/tests/code-components/EnvironmentViewportTests.cs
+@@ -58,7 +58,7 @@ internal static class EnvironmentViewportTests
+             viewport.Mode = ViewportMode.Select;
+             var toolbar = new Toolbar(session, viewport, authoring, selection);
+             Vector2 environmentOrigin = default;
+-            viewport.DrawControls = () => { toolbar.DrawViewportControls(); environmentOrigin = ImGui.GetCursorScreenPos(); };
++            viewport.DrawTools = () => { toolbar.DrawViewportTools(); environmentOrigin = ImGui.GetCursorScreenPos(); };
+             var viewportSize = new Vector2(940, 820);
+             var showWorldInspector = false;
+             var recorder = new EditRecorder(session, history, () => authoring.Recording);
+@@ -82,7 +82,7 @@ internal static class EnvironmentViewportTests
+             void Frame(Action? input = null)
+             {
+                 GLFW.PollEvents(); ImGuiImplOpenGL3.NewFrame(); ImGuiImplGLFW.NewFrame();
+-                input?.Invoke(); ImGui.NewFrame(); toolbar.Draw();
++                input?.Invoke(); ImGui.NewFrame(); toolbar.DrawMenu();
+                 ImGui.SetNextWindowPos(new Vector2(0, 22)); ImGui.SetNextWindowSize(new Vector2(270, 390)); sessionPanel.Draw();
+                 ImGui.SetNextWindowPos(new Vector2(0, 415)); ImGui.SetNextWindowSize(new Vector2(270, 420)); entitiesPanel.Draw();
+                 ImGui.SetNextWindowPos(new Vector2(280, 22)); ImGui.SetNextWindowSize(viewportSize);
+@@ -90,7 +90,7 @@ internal static class EnvironmentViewportTests
+                 {
+                     // Measure and drive the actual production widget in isolation. World has no
+                     // trailing diagnostic, so its last-item rectangle is the combo itself.
+-                    ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, Vector2.Zero);
++                    ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, new Vector2(10, 6));
+                     ImGui.Begin("Environment input fixture", ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse);
+                     popupPaddingY = ImGui.GetStyle().WindowPadding.Y;
+                     probeOrigin = ImGui.GetCursorScreenPos();
+diff --git a/tests/code-components/ModuleReloadTests.cs b/tests/code-components/ModuleReloadTests.cs
+index 8d0f78b4f1a1ff785bf3d9420247af5ed9ca50c8..9ae4f52520ddd6b440bf0a568b923bf4c1828c76 100644
+--- a/tests/code-components/ModuleReloadTests.cs
++++ b/tests/code-components/ModuleReloadTests.cs
+@@ -100,6 +100,8 @@ internal static class ModuleReloadTests
+             var activeIdentity = session.ProjectRevision().SessionIdentity;
+             using var prepared = session.OpenReloadCandidate(640, 480, oldModule);
+             using var writer = EngineSession.OpenProject(640, 480, project);
++            Check(writer.ReadTriggerActionSources().Any(source => source.Id == action.Id && source.Action == "ReloadAction"),
++                "reopening uses the project module published by the reload");
+             writer.SetName(writer.Entities().Single(), "Saved elsewhere");
+             writer.Save();
+             var saved = writer.RequireSceneOrigin();
+diff --git a/tests/code-components/PresentationVisualTests.cs b/tests/code-components/PresentationVisualTests.cs
+index ca01b2eec77296671a895deb9e82239361e52e4f..49b0f3bc7a5f4f48b94558fa88320498fdda65c3 100644
+--- a/tests/code-components/PresentationVisualTests.cs
++++ b/tests/code-components/PresentationVisualTests.cs
+@@ -62,7 +62,7 @@ internal static class PresentationVisualTests
+             var files = new AssetChooser(folder);
+             using var inspector = new InspectorPanel(session, authoring, recorder, files);
+             var viewport = new ViewportPanel(session, selection, authoring, files).Started(); viewport.Mode = ViewportMode.Select;
+-            var toolbar = new Toolbar(session, viewport, authoring, selection); viewport.DrawControls = toolbar.DrawViewportControls;
++            var toolbar = new Toolbar(session, viewport, authoring, selection); viewport.DrawTools = toolbar.DrawViewportTools;
+             var coordinator = new SceneDocumentEditor(session, selection, history, recorder, () => false, () => inspector.Rebind(selection));
+             var scenes = new SceneAuthoring(session, selection, history, coordinator);
+             authoring.SceneEditor = coordinator; authoring.Scenes = scenes;
+@@ -142,9 +142,9 @@ internal static class PresentationVisualTests
+             void ProbeCamera()
+             {
+                 ImGui.SetNextWindowPos(viewportPosition); ImGui.SetNextWindowSize(new Vector2(viewportWidth, 960));
+-                ImGui.PushStyleVar(ImGuiStyleVar.Alpha, 0.01f); ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, Vector2.Zero);
++                ImGui.PushStyleVar(ImGuiStyleVar.Alpha, 0.01f); ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, new Vector2(10, 6));
+                 ImGui.Begin("Camera geometry only", ImGuiWindowFlags.NoInputs | ImGuiWindowFlags.NoSavedSettings);
+-                toolbar.DrawViewportControls();
++                toolbar.DrawViewportTools();
+                 var flags = BindingFlags.Instance | BindingFlags.NonPublic;
+                 typeof(ViewportPanel).GetMethod("DrawEnvironmentChoice", flags)!.Invoke(viewport, null);
+                 typeof(ViewportPanel).GetMethod("DrawCameraControls", flags)!.Invoke(viewport, null);
+diff --git a/tests/code-components/SceneAuthoringTests.cs b/tests/code-components/SceneAuthoringTests.cs
+index 212807ea3f8a008776447bf14e7c5ad7b55569ad..d46813b4bae46da0f33bfd63a6506dfd6e90b53e 100644
+--- a/tests/code-components/SceneAuthoringTests.cs
++++ b/tests/code-components/SceneAuthoringTests.cs
+@@ -57,8 +57,9 @@ internal static class SceneAuthoringTests
+             var entitiesPanel = new EntitiesPanel(session, selection, authoring);
+             var viewport = new ViewportPanel(session, selection, authoring, new AssetChooser(folder)).Started();
+             viewport.Mode = ViewportMode.Select;
++            scenes.SceneViewChanged = viewport.ShowScene;
+             var toolbar = new Toolbar(session, viewport, authoring, selection);
+-            viewport.DrawControls = toolbar.DrawViewportControls;
++            viewport.DrawTools = toolbar.DrawViewportTools;
+             var inspectorWidth = 410f;
+             void Frame(string? capture = null, Action? input = null)
+             {
+@@ -198,7 +199,9 @@ internal static class SceneAuthoringTests
+             Frame(input: () => io.AddInputCharactersUTF8(" via"));
+             Frame(input: () => io.AddInputCharactersUTF8(" UI"));
+             Check(scenes.HasPending && history.UndoCount == beforeTyping, "real-scene-name-input-coalesces-without-publishing-during-typing");
+-            Click(new Vector2(80, 77)); // The rendered World-properties row, outside the Inspector input.
++            var worldY = 20 + ImGui.GetFrameHeight() + ImGui.GetStyle().WindowPadding.Y + ImGui.GetTextLineHeight() / 2;
++            var rowHeight = ImGui.GetTextLineHeightWithSpacing();
++            Click(new Vector2(58, worldY));
+             Check(selection.IsWorld && session.SceneScopes().First(s => s.Id == inspectedScope).Name.EndsWith(" via UI") &&
+                 history.UndoCount == beforeTyping + 1, "real-target-navigation-commits-typed-scene-name-once-by-stable-id");
+             scenes.Select(inspectedScope); Frame(); Frame();
+@@ -215,7 +218,7 @@ internal static class SceneAuthoringTests
+             Check(session.SceneScopes().First(s => s.Id == inspectedScope).Name == cancelName && history.UndoCount == cancelHistory,
+                 "escape-cancels-scene-name-without-a-noop-history-entry");
+             var priorUiCount = session.SceneScopes().Length; var priorEnvironment = session.ViewportEnvironmentSelection;
+-            var newSceneButton = new Vector2(52, 149);
++            var newSceneButton = new Vector2(68, worldY + 2 * rowHeight);
+             Click(newSceneButton);
+             Frame(input: () => io.AddInputCharactersUTF8("Cancelled Scene"));
+             Check(session.SceneScopes().Length == priorUiCount && !scenes.HasPending && history.UndoCount == cancelHistory,
+@@ -344,19 +347,90 @@ internal static class SceneAuthoringTests
+             var firstEntity = session.Find(firstId)!.Value;
+             var secondEntity = session.Find(copiedId)!.Value;
+             var environmentBeforeFilter = session.ViewportEnvironmentSelection;
+-            scenes.Select(firstRoom);
+-            Check(entitiesPanel.ListedEntities(out var roomName).SequenceEqual([firstEntity]) &&
+-                roomName == "Room 1", "entities-list-shows-only-first-scene-members");
+-            selection.Set(firstEntity);
+-            Check(entitiesPanel.ListedEntities(out _).SequenceEqual([firstEntity]),
+-                "entities-list-retains-scene-while-inspecting-a-member");
+-            scenes.Select(secondRoom);
+-            Check(entitiesPanel.ListedEntities(out roomName).SequenceEqual([secondEntity]) &&
+-                roomName == "Room 2", "entities-list-switches-to-second-scene-members");
+             selection.SetWorld();
+-            Check(entitiesPanel.ListedEntities(out roomName).SequenceEqual(session.Entities()) &&
+-                roomName == null && session.ViewportEnvironmentSelection == environmentBeforeFilter,
+-                "world-properties-shows-all-entities-without-changing-viewport-environment");
++            fixed (ImGuiStorage* storage = &ImGuiP.FindWindowByName(EntitiesPanel.WindowTitle).StateStorage)
++                ImGui.Clear(new ImGuiStoragePtr(storage));
++            var firstRoomY = newSceneButton.Y + ImGui.GetFrameHeightWithSpacing();
++            var beforeNavigation = session.ProjectRevision();
++            Click(new Vector2(99, firstRoomY));
++            Check(selection.Scope == firstRoom, "hierarchy-scene-row-opens-scope-in-inspector");
++            Click(new Vector2(124, firstRoomY + 2 * rowHeight));
++            Check(selection.Items.SequenceEqual([firstEntity]), "hierarchy-first-scene-entities-select-the-first-room-member");
++            Click(new Vector2(99, firstRoomY + 3 * rowHeight));
++            Check(selection.Scope == secondRoom, "hierarchy-second-scene-row-opens-with-the-first-branch-expanded");
++            Click(new Vector2(124, firstRoomY + 5 * rowHeight));
++            Check(selection.Items.SequenceEqual([secondEntity]), "hierarchy-second-scene-entities-select-the-second-room-member");
++            Click(new Vector2(58, worldY));
++            Check(selection.IsWorld && session.ViewportEnvironmentSelection == environmentBeforeFilter &&
++                session.ProjectRevision().Equals(beforeNavigation), "hierarchy-world-selection-preserves-authorship-and-viewport-environment");
++            Frame("world-scenes-entities");
++            var beforeScopedView = session.ProjectRevision();
++            using (var scoped = new SceneViewport(session))
++            {
++                scoped.Show(firstRoom);
++                scoped.Update(480, 320);
++                var firstView = scoped.LiveView!;
++                var firstPlacement = firstView.Find(firstId)!.Value;
++                Check(firstView.Render() != 0 && firstView.Find(copiedId) == null && scoped.ToProject(firstPlacement) == firstEntity,
++                    "scoped-viewport-renders-only-the-chosen-room-and-resolves-its-project-entity");
++                Check(session.ProjectRevision().Equals(beforeScopedView), "scoped-viewport-render-does-not-edit-the-project");
++                var previousName = session.EntityName(firstEntity);
++                authoring.Rename(firstEntity, "Edited from the scene view");
++                scoped.Update(480, 320);
++                Check(firstView.EntityName(firstView.Find(firstId)!.Value) == "Edited from the scene view",
++                    "scoped-viewport-refreshes-after-a-project-edit");
++                authoring.Undo();
++                scoped.Update(480, 320);
++                Check(firstView.EntityName(firstView.Find(firstId)!.Value) == previousName,
++                    "scoped-viewport-refreshes-after-undo");
++                var model = session.TypeIndex("StaticModel3D");
++                if (model >= 0 && session.AllowsWorld3D)
++                {
++                    var modelEntity = session.Find(firstId)!.Value;
++                    session.AddComponent(modelEntity, model);
++                    var mainVisible = session.FieldIndex(model, "visible");
++                    var viewModel = firstView.TypeIndex("StaticModel3D");
++                    var viewVisible = firstView.FieldIndex(viewModel, "visible");
++                    var sourceToken = session.ProjectRevision();
++                    scoped.ToggleModel(firstId);
++                    scoped.Update(480, 320);
++                    Check(firstView.Get(firstView.Find(firstId)!.Value, viewModel, viewVisible).X == 0 &&
++                        session.Get(modelEntity, model, mainVisible).X == 1 && session.ProjectRevision().Equals(sourceToken),
++                        "hide-model-changes-only-the-scene-viewport");
++                    scoped.RevealModels();
++                    scoped.Update(480, 320);
++                    Check(firstView.Get(firstView.Find(firstId)!.Value, viewModel, viewVisible).X == 1,
++                        "reveal-models-restores-authored-visibility");
++                    session.RemoveComponent(modelEntity, model);
++                }
++                scoped.Show(secondRoom);
++                scoped.Update(480, 320);
++                Check(scoped.LiveView == firstView && firstView.Find(firstId) == null && firstView.Find(copiedId) != null,
++                    "another-scene-reuses-the-sdk-viewport-with-its-own-members");
++            }
++            if (session.SupportsIndependentScenes)
++            {
++                session.Save();
++                scenes.Queue("create-destination", name: "Independent room", dimension: SceneDimension.TwoD);
++                Frame();
++                var independent = session.Destinations().Single(destination => destination.Name == "Independent room");
++                Check(session.ActiveDestinationId == independent.Id, "new-independent-scene-opens-in-the-hierarchy");
++                Click(new Vector2(58, worldY));
++                Check(session.ActiveDestinationId == 0, "hierarchy-world-row-returns-to-the-starting-destination");
++                authoring.Rename(session.Find(firstId)!.Value, "Unsaved in World");
++                var independentRow = new Vector2(99, firstRoomY);
++                Click(independentRow);
++                Check(session.ActiveDestinationId == 0 && session.Unsaved &&
++                    ImGui.IsPopupOpen((byte*)null, ImGuiPopupFlags.AnyPopupId | ImGuiPopupFlags.AnyPopupLevel),
++                    "hierarchy-independent-scene-switch-prompts-before-saving");
++                Frame(input: () => io.AddKeyEvent(ImGuiKey.Escape, true));
++                Frame(input: () => io.AddKeyEvent(ImGuiKey.Escape, false));
++                Check(session.ActiveDestinationId == 0 && session.Unsaved, "hierarchy-cancel-keeps-the-current-unsaved-world");
++                session.Save();
++                Click(independentRow);
++                Check(session.ActiveDestinationId == independent.Id && session.Find(firstId) == null,
++                    "hierarchy-independent-scene-row-opens-its-own-destination");
++            }
+             File.WriteAllText(Path.Combine(work, "results.json"), JsonSerializer.Serialize(new { passed = checks.Count, checks, privateChannelExecuted,
+                 limitations = "Hidden GL/ImGui frames. Presentation acceptance remains with the owner. No worker or code-project candidate activation." }, new JsonSerializerOptions { WriteIndented = true }));
+             return 0;
+diff --git a/tests/code-components/SdkSelectionTests.cs b/tests/code-components/SdkSelectionTests.cs
+index 256f2b92a464fc79bb3754893bc3f30e6e75f197..5bb3e853fe0fc8bffe6599a3563f4246e231f002 100644
+--- a/tests/code-components/SdkSelectionTests.cs
++++ b/tests/code-components/SdkSelectionTests.cs
+@@ -329,7 +329,10 @@ internal static class SdkSelectionTests
+         var reopen = new StartScreen(reopenedSettings, reopenedSettings.RecallSdk());
+         var noSelection = new StartScreen(reopenedSettings);
+         Check(noSelection.SdkFor(projectChoice)?.Id == sdk.Id, "project-binding-restored-when-no-sdk-is-selected");
+-        Refuses(() => reopen.SdkFor(projectChoice), "incompatible-displayed-sdk-does-not-fall-back-to-saved-binding", sdkB.Summary);
++        Check(reopen.SdkFor(projectChoice)?.Id == sdk.Id && reopen.SelectedSdk?.Id == sdkB.Id,
++            "project-binding-wins-over-global-default-without-replacing-it");
++        var explicitChoice = new StartScreen(reopenedSettings, sdkB);
++        Refuses(() => explicitChoice.SdkFor(projectChoice), "explicit-sdk-choice-does-not-fall-back-to-project-binding", sdkB.Summary);
+         reopen.ResolveProjectSdk(projectChoice, "Choose the project SDK.");
+         Refuses(() => reopen.ConfirmSdk(b.Root), "project-picker-rejects-the-wrong-pin-before-confirmation");
+         var resolved = reopen.ConfirmSdk(successor.Root);
+@@ -339,6 +342,17 @@ internal static class SdkSelectionTests
+         home.ConfirmSdk(successor.Root);
+         Check(home.SdkFor(projectChoice)?.Id == compatibleSdk.Id && reopenedSettings.FindProjectSdk(project)?.Load(project).Id == sdk.Id &&
+             EngineSdk.HashFile(requirement) == requirementHash, "home-sdk-choice-wins-over-older-project-binding");
++        var stale = new EditorSettings { StoragePath = Path.Combine(work, "stale-user/settings.json") };
++        stale.RememberProjectSdk(project, sdk);
++        var bindingPath = Path.Combine(work, "stale-user/project-sdks.json");
++        var bindings = JsonNode.Parse(File.ReadAllText(bindingPath))!.AsObject();
++        bindings[project]!["Root"] = Path.Combine(work, "missing-project-sdk");
++        File.WriteAllText(bindingPath, bindings.ToJsonString());
++        Check(stale.ResolveProjectSdk(project, () => compatibleSdk)?.Id == compatibleSdk.Id,
++            "stale-project-binding-can-fall-back-to-a-validated-default");
++        Refuses(() => stale.ResolveProjectSdk(project, () => sdkB), "stale-project-binding-never-falls-back-to-an-incompatible-default",
++            "Saved project SDK");
++        Check(EngineSdk.HashFile(requirement) == requirementHash, "project-sdk-resolution-preserves-portable-requirements");
+         restored.SdkManifestSha256 = new string('0', 64);
+         Refuses(() => restored.RecallSdk(), "recalled-sdk-refuses-replaced-catalog");
+         restored.SdkRoot = Path.Combine(work, "missing-saved-sdk");
+diff --git a/tests/code-components/VisualLayoutTests.cs b/tests/code-components/VisualLayoutTests.cs
+index 126d6da289da3960cdd99bf47041901a80cfe853..7db8834117779b8bbf395413ff638b6808f5b586 100644
+--- a/tests/code-components/VisualLayoutTests.cs
++++ b/tests/code-components/VisualLayoutTests.cs
+@@ -23,6 +23,17 @@ internal static class VisualLayoutTests
+         Check(!PixieEditor.EditorSettings.HasProjectLayout(layout), "start-screen-only layout needs default project panels");
+         File.AppendAllText(layout, "[Window][Viewport]\nPos=60,60\n");
+         Check(PixieEditor.EditorSettings.HasProjectLayout(layout), "existing project layout is preserved");
++        var newTab = ImGuiP.ImHashStr(EntitiesPanel.WindowTitle);
++        foreach (var previous in new[] { "Hierarchy", "Entities" })
++        {
++            var oldTab = ImGuiP.ImHashStr(previous);
++            var previousLayout = $"[Window][Viewport]\nPos=50,50\n\n[Window][{previous}]\nDockId=0x00000006,0\n\n" +
++                $"[Docking][Data]\nDockNode ID=0x00000006 Selected=0x{oldTab:X8}\n";
++            var migrated = EditorWindow.MigrateWorldLayout(previousLayout);
++            Check(migrated == previousLayout.Replace($"[Window][{previous}]", "[Window][World]")
++                .Replace($"Selected=0x{oldTab:X8}", $"Selected=0x{newTab:X8}") &&
++                EditorWindow.MigrateWorldLayout(migrated!) == null, $"world-retains-the-saved-{previous}-dock-and-tab-selection");
++        }
+         Check(!SessionPanel.IsProjectModule("pixie.dll") && !SessionPanel.IsProjectModule("libpixie.so"), "built-in-engine-is-not-presented-as-loaded-project-code");
+         Check(SessionPanel.IsProjectModule("Game-module.dll") && SessionPanel.IsProjectModule("libGame-module.so"), "project-module-status-recognizes-module-names");
+         if (GLFW.Init() == 0) return 3;
+@@ -50,7 +61,7 @@ internal static class VisualLayoutTests
+             var toolbar = new Toolbar(session, viewport, authoring, selection);
+             var sessionPanel = new SessionPanel(session, "scene"); var entitiesPanel = new EntitiesPanel(session, selection, authoring);
+             Vector2 controlsStart = default, controlsEnd = default;
+-            viewport.DrawControls = () => { controlsStart = ImGui.GetCursorScreenPos(); toolbar.DrawViewportControls(); controlsEnd = ImGui.GetCursorScreenPos(); };
++            viewport.DrawTools = () => { controlsStart = ImGui.GetCursorScreenPos(); toolbar.DrawViewportTools(); controlsEnd = ImGui.GetCursorScreenPos(); };
+             var viewportSize = new Vector2(940, 820);
+             var framebufferScale = Vector2.One;
+             T Read<T>(string field) => (T)typeof(ViewportPanel).GetField(field, BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(viewport)!;
+@@ -58,10 +69,11 @@ internal static class VisualLayoutTests
+             {
+                 GLFW.PollEvents(); ImGuiImplOpenGL3.NewFrame(); ImGuiImplGLFW.NewFrame();
+                 io.DisplayFramebufferScale = framebufferScale; input?.Invoke(); ImGui.NewFrame();
+-                toolbar.Draw();
+-                ImGui.SetNextWindowPos(new Vector2(0, 22)); ImGui.SetNextWindowSize(new Vector2(270, 390)); sessionPanel.Draw();
++                toolbar.DrawMenu();
++                toolbar.DrawPlayback();
++                ImGui.SetNextWindowPos(new Vector2(0, 52)); ImGui.SetNextWindowSize(new Vector2(270, 360)); sessionPanel.Draw();
+                 ImGui.SetNextWindowPos(new Vector2(0, 415)); ImGui.SetNextWindowSize(new Vector2(270, 420)); entitiesPanel.Draw();
+-                ImGui.SetNextWindowPos(new Vector2(280, 22)); ImGui.SetNextWindowSize(viewportSize); viewport.Draw(0.016, window);
++                ImGui.SetNextWindowPos(new Vector2(280, 52)); ImGui.SetNextWindowSize(viewportSize); viewport.Draw(0.016, window);
+                 ImGui.Render(); clear(0x00004000); ImGuiImplOpenGL3.RenderDrawData(ImGui.GetDrawData());
+             }
+             void Click(Vector2 point)
+@@ -72,7 +84,7 @@ internal static class VisualLayoutTests
+             }
+             Frame(); Frame(); Frame();
+             var wideHeight = controlsEnd.Y - controlsStart.Y;
+-            Check(wideHeight > ImGui.GetFrameHeight() * 2 && Read<Vector2>("ImageOrigin").Y >= controlsEnd.Y, "viewport-toolbar-reserves-space-before-image-and-input-origin");
++            Check(wideHeight >= ImGui.GetFrameHeight() && Read<Vector2>("ImageOrigin").Y >= controlsEnd.Y, "viewport-toolbar-reserves-space-before-image-and-input-origin");
+             Check(Read<int>("Height") > 600 && Read<int>("Width") > 850, "image-retains-usable-native-render-size");
+             var camera = session.ViewToWorld(0, 0); var snapshot = session.Snapshot(session.Entities());
+             Click(controlsStart + new Vector2(viewportSize.X - 20, 10));
+@@ -90,16 +102,16 @@ internal static class VisualLayoutTests
+             Check(selection.Items.Count == 1 && session.SceneId(selection.Items[0]) == id, "synthetic-two-times-framebuffer-picking-respects-image-origin-and-scale");
+             framebufferScale = Vector2.One; Frame(); Frame();
+             var playWidth = ImGui.CalcTextSize("  Play  ").X + ImGui.GetStyle().FramePadding.X * 2;
+-            Vector2 Button(float x) => controlsStart + new Vector2(10 + x, 7 + ImGui.GetFrameHeight() / 2);
++            Vector2 Button(float x) => new(10 + x, 6 + ImGui.GetFrameHeight() * 1.5f);
+             Click(Button(playWidth / 2));
+-            Check(!session.Editing && viewport.Mode == ViewportMode.Game && session.SceneId(selection.Items[0]) == id, "viewport-play-preserves-selection-and-enters-game-input");
++            Check(!session.Editing && viewport.Mode == ViewportMode.Game && session.SceneId(selection.Items[0]) == id, "toolbar-play-preserves-selection-and-enters-game-input");
+             Click(Button(playWidth + ImGui.GetStyle().ItemSpacing.X + 35));
+-            Check(session.Paused, "viewport-pause-routes-to-current-session");
++            Check(session.Paused, "toolbar-pause-routes-to-current-session");
+             var steps = session.Stats.Steps;
+             Click(Button(playWidth + 70 + ImGui.GetStyle().ItemSpacing.X * 2 + 20));
+-            Check(session.Stats.Steps == steps + 1, "viewport-step-advances-one-paused-fixed-step");
++            Check(session.Stats.Steps == steps + 1, "toolbar-step-advances-one-paused-fixed-step");
+             Click(Button(playWidth / 2));
+-            Check(session.Editing && viewport.Mode == ViewportMode.Select && session.SceneId(selection.Items[0]) == id, "viewport-stop-restores-edit-mode-and-selected-scene-id");
++            Check(session.Editing && viewport.Mode == ViewportMode.Select && session.SceneId(selection.Items[0]) == id, "toolbar-stop-restores-edit-mode-and-selected-scene-id");
+             viewportSize.X = 320; Frame(); Frame(); Frame();
+             Check(controlsEnd.Y - controlsStart.Y > wideHeight && Read<Vector2>("ImageOrigin").Y >= controlsEnd.Y, "narrow-viewport-wraps-controls-without-covering-image");
+             Check(Read<int>("Width") > 280 && Read<int>("Height") > 500, "narrow-viewport-remains-renderable");
+@@ -107,7 +119,9 @@ internal static class VisualLayoutTests
+             Screenshot.Save(Path.Combine(work, "narrow.png"), 1280, 900);
+             viewportSize.X = 940; Frame(); Frame(); Frame();
+             Check(Math.Abs(controlsEnd.Y - controlsStart.Y - wideHeight) < 2, "widening-viewport-recovers-compact-toolbar-height");
+-            Click(new Vector2(48, 460));
++            var createY = 415 + ImGui.GetFrameHeight() * 1.5f + ImGui.GetStyle().WindowPadding.Y +
++                3 * ImGui.GetTextLineHeightWithSpacing();
++            Click(new Vector2(60, createY));
+             Check(ImGui.IsPopupOpen((byte*)null, ImGuiPopupFlags.AnyPopupId | ImGuiPopupFlags.AnyPopupLevel), "entities-create-opens-one-explicit-preset-menu");
+             Screenshot.Save(Path.Combine(work, "presets.png"), 1280, 900);
+             Frame(() => io.AddKeyEvent(ImGuiKey.Escape, true)); Frame(() => io.AddKeyEvent(ImGuiKey.Escape, false));

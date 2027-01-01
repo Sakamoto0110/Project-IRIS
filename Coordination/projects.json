@@ -5,7 +5,7 @@
     "owner": "Project owner",
     "operator": "Codex in the active conversation",
     "execution": "On demand. The owner sets scope and resources. Codex resolves inputs, routes work, checks results and reports gaps. No background agent or cross-project credentials are installed.",
-    "governance": "VAW coordinates member projects within their checkouts. Iris has a separate private repository. Operational state stays local."
+    "governance": "VAW coordinates member projects within their checkouts. IRIS has a separate repository. Operational state stays local."
   },
   "workspaces": {
     "catgirls-workspace": {

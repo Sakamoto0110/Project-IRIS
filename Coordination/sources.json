@@ -1,0 +1,43 @@
+{
+  "schema": "iris.sources/1",
+  "roots": {
+    "CatgirlsWorkspace": {
+      "commit": "5d2eb6872d4b829349e7c461cc2f17389d6fe82e",
+      "members": {
+        "CatgirlsEngine": "4082b5934c36126c22f2384446750b039bd86e97",
+        "CatgirlsCLI": "cdb645ee32c56ceb151e6fd63ab8cec9e839ad36",
+        "CatgirlsStudio": "c1b5c87fc0838e56957a6dee2f65dfd908a1f5f3",
+        "CatgirlsCalibrator": "3be368f97659af42683aa10cbb4e1f9260e12d48"
+      }
+    },
+    "PixieEngineWorkspace": {
+      "commit": "ad37dc08a29bde1d0d48ecc157f36d174b04b4c5",
+      "members": {
+        "PixieLib": "738be5f1132ea8b63ceb669d373b1571ac039a51",
+        "PixieInspector": "73a8224887460c8e87b1c0570e95949f87c20410",
+        "PixieEngine": "131d4ed4227323b6b5ebcdf511f97d00efa9e794",
+        "PixieEditor": "827b924e2e713cb830aed9a4f64549fe356eaa1d"
+      }
+    },
+    "Lumen": {
+      "commit": "65123c7041097f5fd2ddb96c1025f6a2d8fc09d1"
+    },
+    "NekoLib": {
+      "commit": "7ce7f6d5b043b8379ac3ce46dc5e9eb942747de4"
+    }
+  },
+  "changes": {
+    "PixieEngine": {
+      "base": "131d4ed4227323b6b5ebcdf511f97d00efa9e794",
+      "tree": "584c98810b0068cf15a75b54a3fa0794ebcf395e",
+      "sha256": "d046edcd19dbb952949efb7163f06722bc100a1e7400a4727da1514b087748cc",
+      "files": 51
+    },
+    "PixieEditor": {
+      "base": "827b924e2e713cb830aed9a4f64549fe356eaa1d",
+      "tree": "75e2ca278da62ceffc220c7d839ed4b6a7711277",
+      "sha256": "0e2465ba866b4c813825a52b95792cda2e04e14f26c6ff315e1ef156be1a9df1",
+      "files": 27
+    }
+  }
+}
