@@ -55,7 +55,7 @@ The first solution run passed 2,367 of 2,369 tests with zero skips. Preserve the
 | Watchdog, `net481` | `WatchdogAttachTests.Start_ValidInitialPid_AttachesWithoutLaunchingSecondProcess` failed while reading the initial process module name. | The individual test passed, then the whole target passed 146 of 146. |
 | Devices, `net9.0` | `DevicesF1Tests.SendAsync_DefaultOff_LateReplyIsDeliveredToTheNextOperation` saw an unexpected true value. | The whole target passed 50 of 50. |
 
-Keep the initial logs when rerunning. Record the framework, elapsed time, concurrent processes and first exception. A passing retry does not explain the original cause. Do not change a timeout, remove an assertion or update a baseline solely to obtain a green run.
+A second complete solution run on the same Release binaries passed **2,369 of 2,369 tests across 26 target runs**, with zero skips. Keep the initial logs when rerunning. Record the framework, elapsed time, concurrent processes and first exception. A passing retry does not explain the original cause. Do not change a timeout, remove an assertion or update a baseline solely to obtain a green run.
 
 ## Locate the owning code
 
