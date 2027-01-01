@@ -1,0 +1,17 @@
+<!doctype html><html lang="pt-BR"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iris · Teste de roupa 01</title>
+<style>
+*{box-sizing:border-box}body{background:#15131e;color:#f8f6fb;font:15px/1.4 system-ui,sans-serif;margin:0;padding:24px 3% 40px}main{max-width:1570px;margin:auto}
+header,figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+b,a{color:#ffc2d3;text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,p{margin:0}h1{font-size:24px;font-weight:550}h1 b{letter-spacing:2px;margin-right:10px}h2{font-size:17px;font-weight:550}small,p{color:#c4bbd1}p{margin:8px 0 21px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(430px,100%),1fr));gap:16px}
+article{background:#231f2f;border-radius:12px;overflow:hidden;border:1px solid #42374e}article header{padding:14px 15px;min-height:76px}
+em,span{font-style:normal;font-size:12px;border-radius:6px;padding:5px 8px;background:#171320cc}
+em.ok{color:#93ecc4}em.warn{color:#ffca9b}section{display:grid;grid-template-columns:1fr 1fr;gap:1px}
+figure{margin:0;background:#201b28}figure>a{position:relative;display:block}figure.failed{display:grid;place-items:center}
+span{position:absolute;left:6px;top:6px;color:#fff}img{width:100%;height:auto;display:block;background:#e9e4ee}figcaption{padding:11px 9px;justify-content:center;gap:12px;font-size:12px}
+</style>
+<main><header><h1><b>IRIS</b>Teste de roupa 01</h1><a href="index.html">Galeria do primeiro lote</a></header>
+<p>__COUNT__ de 5 com o conjunto branco. Mesmas seleções, novas gerações independentes. A descrição de roupa e clima mudou. Clique na imagem para abrir em 2×.</p>
+<div class="grid">__CARDS__</div></main></html>

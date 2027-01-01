@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>Iris · Contato com as mãos</title>
+<link rel="stylesheet" href="../Actor/actor.css"><link rel="stylesheet" href="contact.css">
+</head>
+<body>
+<header><strong>Iris <i>•</i> Duas mãos</strong><div><span>Experimento de contato</span><a href="../index.html">Voltar à galeria</a></div></header>
+<main>
+<section id="frame">
+ <canvas id="avatar" width="1024" height="1152" aria-label="Iris segura um gatinho. Arraste para mover ou use os controles ao lado."></canvas>
+ <div class="toolbar"><button id="fit">Corpo inteiro</button><button id="back">Fundo liso</button><button id="pause">Pausar</button></div>
+ <div id="preload">Carregando a Iris…</div>
+</section>
+<aside>
+ <h1>Um gatinho no colo</h1>
+ <p>Arraste o gatinho. A Iris ajusta os dois braços e acompanha o movimento com os olhos. Os pés continuam no chão.</p>
+ <div class="row"><select id="wardrobe" aria-label="Figurino"><option value="base">Camiseta · A09</option><option value="sage">Moletom sálvia</option><option value="pajamas">Pijama azul</option></select>
+ <label><input type="checkbox" id="follow" checked> Seguir olhar</label></div>
+ <h2>Movimentos</h2>
+ <div id="reactions"></div>
+ <div class="row"><h2>Posição do gatinho</h2><button id="center">Centralizar</button></div>
+ <div id="axes">
+ <label>Horizontal <input type="range" id="x" min="408" max="606" value="507" step="1"></label>
+ <label>Altura <input type="range" id="y" min="488" max="648" value="559" step="1"></label>
+ <label>Inclinação <input type="range" id="a" min="-11" max="11" step=".25" value="0"></label>
+ <label>Curvar os dedos <input type="range" id="grip" min="0" max="1" step=".01" value=".49"></label>
+ </div>
+ <div class="row"><label><input type="checkbox" id="markers"> Ver articulações</label><output id="drift">Contato</output></div>
+ <div class="row lower"><button class="accent" id="savePng">PNG transparente</button><button id="save">Salvar pose</button></div>
+ <div class="row"><button id="restore">Abrir pose</button><input id="file" type="file" hidden accept=".json"><span id="details" role="status">O PNG inclui o gatinho. O editor abre só a pose da Iris.</span></div>
+</aside>
+</main>
+<script src="../Iris/assets/bundle.js"></script><script src="../Iris/lib/kinematics.js"></script>
+<script src="../Iris/lib/anchors.js"></script><script src="../Iris/lib/hands.js"></script><script src="../Iris/lib/face.js"></script>
+<script src="../Iris/lib/turn.js"></script><script src="../Iris/lib/rig.js"></script>
+<script src="kitten.js"></script><script src="contact.js"></script><script src="app.js"></script>
+</body>
+</html>

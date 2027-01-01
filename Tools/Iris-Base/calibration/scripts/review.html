@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iris · Calibração dos pilotos</title>
+<style>
+:root{font:15px/1.45 "Segoe UI",sans-serif;color:#ece9f4;background:#15131b;color-scheme:dark;--quiet:#b4aec4;--edge:#403b4a;--accent:#c3aff9}
+*{box-sizing:border-box}body{max-width:1320px;margin:auto;padding:20px 26px 32px}header,nav,.row,footer,.files,.sub,.views{display:flex;align-items:center;gap:10px}header,footer,.row,nav{justify-content:space-between}header{padding-bottom:18px}h1,h2,p{margin:0}h1{font-size:24px;letter-spacing:-.8px;font-weight:580}h2{font-size:20px;font-weight:550;letter-spacing:-.4px}
+small,.muted,footer{font-size:13px;color:var(--quiet)}header small{letter-spacing:2.5px;font-size:11px;color:var(--accent);font-weight:650}.symbol{width:42px;height:42px;color:var(--accent)}
+button,a,select{font:inherit;color:inherit;text-decoration:none;cursor:pointer}button,select,.files a,.link{border-radius:8px;padding:7px 14px;border:1px solid var(--edge);background:#24212d;font-size:14px}button:hover,a:hover,select:hover{border-color:#d5c3ff;color:white}a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #efbf94}
+nav{border-block:1px solid #332e3d;padding:12px 0;margin-bottom:16px;flex-wrap:wrap}.views{flex-wrap:wrap;gap:3px}nav button{background:transparent;border-color:transparent;color:#c4bed2;font-weight:500}
+button[aria-pressed=true]{color:#f3edff;background:#423750;border-color:#69577f}.views button[aria-pressed=true]{color:#221b30;background:#d2bfff;border-color:transparent}
+main{display:grid;grid-template-columns:1fr 1fr;gap:18px}article,details{background:#211e2a;border:1px solid #383341;border-radius:16px;overflow:hidden}article .row{padding:12px 18px}article .row:first-child small{font-variant-numeric:tabular-nums}
+.stage{height:clamp(380px,calc(100vh - 335px),870px);position:relative;background:radial-gradient(ellipse at 50% 43%,#f6f3f4,#dad6e0);display:flex;justify-content:center;overflow:hidden}.stage a{display:flex;flex:1;min-width:0;height:100%;align-items:center;justify-content:center;position:relative}.stage img{height:100%;width:100%;object-fit:contain;display:block}.stage .ref{display:none;border-right:1px solid #c9c4d2}.compare .stage .ref{display:flex}.stage a{container-type:size}.stage .ref img{width:min(100cqw,66.666667cqh);height:min(100cqh,150cqw)}.overlay .stage .ref{display:flex;position:absolute;inset:0;z-index:2;pointer-events:none;opacity:var(--alpha,.5)}.layer{display:flex;gap:5px;align-items:center}.layer input{width:84px;accent-color:#d2bfff}.layer input[hidden]{display:none}.compare .stage a:after{position:absolute;left:10px;bottom:9px;content:attr(data-label);background:#312c3cda;color:#fff;font-size:12px;padding:3px 8px;border-radius:6px}.compare .stage{height:clamp(320px,32vw,700px)}
+.files{gap:8px}.files a{font-weight:530}.files a:first-child{background:var(--accent);color:#251a38;border-color:transparent}.files a:first-child:hover{background:#deceff}
+.tag{font-size:12px;letter-spacing:.8px;font-weight:650;color:#dccbff;background:#383143;border-radius:7px;padding:4px 8px}
+footer{padding:12px 2px;gap:16px;flex-wrap:wrap}footer a{text-decoration:underline;text-underline-offset:3px}
+details{margin-top:10px;border-radius:12px}summary{cursor:pointer;padding:14px 18px;font-weight:550}details[open] summary{border-bottom:1px solid var(--edge)}.info{padding:18px}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}th,td{padding:8px;border-bottom:1px solid var(--edge)}th:first-child,td:first-child{text-align:left}th{font-size:13px;color:var(--quiet);font-weight:500} .info p{margin-top:12px;max-width:93ch;color:var(--quiet)}.fields{display:flex;flex-wrap:wrap;gap:12px}.fields label{display:grid;gap:5px;color:#cbc5d8;font-size:13px}.fields select{color:white;max-width:100%}
+.study{display:grid;grid-template-columns:minmax(170px,26%) 1fr;gap:24px;margin-top:14px}.study img{background:#e1dce6;width:100%;height:320px;object-fit:contain;border-radius:9px;padding:8px}.study code{display:inline-block;padding:9px 12px;border-radius:7px;background:#14121b;color:#d1bdf7;overflow-wrap:anywhere}.study h2{margin-top:6px}#measurements{overflow:auto}.hint{font-size:13px}
+@media(max-width:940px){body{padding:16px}.row{flex-wrap:wrap}article .row{padding:10px 12px}article .row:last-child small{display:none}.files a{font-size:13px;padding:7px 10px}.stage{height:min(55vw,590px)}.compare{grid-template-columns:1fr}.compare .stage{height:60vw}h2{font-size:18px}}
+@media(max-width:650px){main{grid-template-columns:1fr}.stage{height:min(123vw,70vh)}.compare .stage{height:71vw}.study{grid-template-columns:1fr}.symbol,header .muted{display:none}.views button{padding:7px 9px}h1{font-size:21px}nav{gap:8px}footer{font-size:12px}}
+</style>
+<header><div class="sub"><svg class="symbol" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="21" cy="21" r="18"/><path d="M21 3Q24 18 39 21Q24 24 21 39Q18 24 3 21Q18 18 21 3Z"/><circle cx="21" cy="21" r="3" fill="currentColor"/></svg><div><small>IRIS &nbsp; / &nbsp; BASE</small><h1>Calibração dos pilotos</h1></div></div><div class="sub"><span class="muted">322 referências locais</span><a class="link" href="#studies">Variações de corpo ↘</a></div></header>
+<nav><div class="views" aria-label="Ângulo e pose"></div><div class="layer"><button id="compare" aria-pressed="false">Comparar referência</button><button id="overlay" aria-pressed="false">Sobrepor</button><input type="range" id="alpha" hidden min="0" max="100" value="50" aria-label="Opacidade da referência" title="Opacidade da referência"></div></nav>
+<main></main>
+<footer><span id="notice">Ajustes de corpo no Blender em <b>pelvis → Bone Properties → Custom Properties</b>.</span><div class="sub"><a href="README.md">Guia</a><a href="evidence/validation.json">Validação</a><a href="artifacts/measurements.json">Medições</a></div></footer>
+<details id="measurements"><summary>Desvio das seis larguras frontais</summary><div class="info"><table></table>
+<p>O desvio compara o render de frente com a mediana das imagens em que o corpo permaneceu fixo. A regata e as outras peças entram no contorno visível. A escala de 1,706 m serve para comparar os pilotos. Profundidade e costas são estimadas.</p>
+<p>Os dois arquivos Blender têm sete controles corporais e uma ação de 292 quadros. O GLB inclui a animação e as expressões com o corpo na calibração inicial.</p></div></details>
+<details id="studies"><summary>105 opções de corpo · 42 femininas e 63 masculinas</summary><div class="info">
+<div class="fields"><label>Piloto<select id="sex"><option value="female">Feminino</option><option value="male">Masculino</option></select></label><label>Campo<select id="group"></select></label><label>Opção<select id="option"></select></label></div>
+<div class="study"><a id="original"><img alt="Imagem do estudo selecionado"></a><div><h2 id="name"></h2><p id="changes"></p><p>Este é o estudo 2D original. Os valores indicam os ajustes propostos para gerar a variante 3D, em unidades de projeção A09. Cada opção parte da mesma base.</p><p><code id="command"></code></p><p class="hint">83 ajustes distintos. As 21 opções sem especificação e a largura média dos ombros masculinos mantêm a base.</p></div></div></div></details>
+<script>
+const pilots=__PILOTS__;
+const $=s=>document.querySelector(s);
+const views={front:'Frente',turn:'¾',side:'Perfil',back:'Costas',face:'Rosto',wave:'Aceno'};
+const keys={shoulders:'Ombros',chest:'Tórax',waist:'Cintura',hips:'Quadril',thigh:'Coxa',arm:'Braço',chinY:'Altura do queixo',shoulderY:'Altura dos ombros',chestY:'Altura do tórax',waistY:'Altura da cintura',hipY:'Altura do quadril',crotchY:'Início das pernas',kneeY:'Altura dos joelhos'};
+const names={female:'Feminino',male:'Masculino'};
+let current='front',compare=false,overlay=false;
+const idle=$('#notice').innerHTML;
+for (const [key,text] of Object.entries(views)){
+ const button=document.createElement('button');button.textContent=text;button.dataset.key=key;
+ button.onclick=()=>{current=key;compare=overlay=false;sync()};$('.views').append(button);
+}
+for (const [sex,p] of Object.entries(pilots)){
+ const base='artifacts/'+sex+'/';
+ const card=document.createElement('article');card.id=sex;
+ card.innerHTML='<div class="row"><div class="sub"><span class="tag">'+(sex==='female'?'01':'02')+'</span><h2>'+names[sex]+'</h2></div><small>'+p.controls+' amostras · '+p.triangles.toLocaleString('pt-BR')+' triângulos</small></div>'+
+ '<div class="stage"><a class="ref" data-label="Referência" href="'+p.source+'"><img src="'+p.source+'" alt="Referência frontal"></a><a class="model" data-label="Modelo 3D"><img alt="Piloto '+names[sex].toLowerCase()+'"></a></div>'+
+ '<div class="row"><div class="files"><a href="'+base+'pose.html">Estúdio 3D ↗</a><a href="'+base+'pose.blend">Blender</a><a href="'+base+'actor.glb">GLB</a></div><small>62 juntas</small></div>';
+ const [x,y,scale]=p.align;
+ card.querySelector('.ref img').style.transform='translate('+x+'%,'+y+'%) scale('+scale+')';
+ $('main').append(card);
+}
+function sync(){
+ $('main').classList.toggle('compare',compare);$('#compare').setAttribute('aria-pressed',compare);
+ $('#compare').textContent=compare?'Ocultar referência':'Comparar referência';
+ $('main').classList.toggle('overlay',overlay);$('#overlay').setAttribute('aria-pressed',overlay);$('#alpha').hidden=!overlay;
+ $('#notice').innerHTML=overlay?'Arraste o controle para variar a opacidade da referência. Alinhamento pela linha dos pés e escala pelo topo estimado da cabeça.':compare?'Amostra feminina 001 com rosto oval e piloto masculino 001. As proporções vêm das medianas de cada grupo.':idle;
+ for(const b of document.querySelectorAll('.views button'))b.setAttribute('aria-pressed',b.dataset.key===current);
+ for(const sex of Object.keys(pilots)){
+  const link=$('#'+sex+' .model');link.href='artifacts/'+sex+'/views/'+current+'.png';link.firstElementChild.src=link.href;
+ }
+}
+$('#compare').onclick=()=>{overlay=false;compare=!compare;current='front';sync()};
+$('#overlay').onclick=()=>{compare=false;overlay=!overlay;current='front';sync()};
+$('#alpha').oninput=e=>$('main').style.setProperty('--alpha',e.target.value/100);
+sync();
+const signed=(v,n=2)=>(v>0?'+':'')+v.toLocaleString('pt-BR',{maximumFractionDigits:n,minimumFractionDigits:n});
+$('table').innerHTML='<tr><th>Contorno</th>'+Object.keys(pilots.female.widths).map(k=>'<th>'+keys[k]+'</th>').join('')+'</tr>'+
+ Object.entries(pilots).map(([s,p])=>'<tr><td>'+names[s]+'</td>'+Object.values(p.widths).map(v=>'<td>'+signed(v)+'%</td>').join('')+'</tr>').join('');
+function setOptions(el,options){el.replaceChildren(...options.map(([value,title])=>new Option(title,value)))}
+function studies(){
+ const all=pilots[$('#sex').value].options;
+ setOptions($('#group'),[...new Set(all.map(p=>p.group))].map(x=>[x,x]));groups();
+}
+function groups(){
+ const options=pilots[$('#sex').value].options.filter(p=>p.group===$('#group').value);
+ setOptions($('#option'),options.map(p=>[p.option,p.title]));
+ $('#option').value=(options.find(p=>Object.keys(p.change).length)||options[0]).option;show();
+}
+function show(){
+ const study=pilots[$('#sex').value].options.find(p=>p.option===$('#option').value);
+ $('#original').href=study.reference;$('#original img').src=study.reference;
+ $('#name').textContent=study.group+' · '+study.title;
+ $('#changes').textContent=Object.entries(study.change).map(([k,v])=>keys[k]+' '+signed(v,3)).join('   /   ')||'Sem alteração na base.';
+ $('#command').textContent='--option '+study.option;
+}
+$('#sex').onchange=studies;$('#group').onchange=groups;$('#option').onchange=show;studies();
+$('a[href="#studies"]').onclick=()=>{$('#studies').open=true};
+if(location.hash==='#studies'||location.hash==='#measurements')$(location.hash).open=true;
+</script></html>

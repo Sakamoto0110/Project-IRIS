@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Iris · Estudo de personagem</title>
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+<header>
+  <div class="logo"><span class="eye" aria-hidden="true">✳</span> Iris <b>NPC</b></div>
+  <span class="edition">Laboratório 2.8</span>
+  <nav><a href="Actor/index.html">Reações ao vivo</a><a href="Iris/index.html" class="main">Abrir editor ↗</a></nav>
+</header>
+<main>
+ <section class="stage">
+  <div id="viewer">
+    <div id="plate"></div>
+    <img id="hero" alt="Iris em movimento">
+    <img id="edge" alt="" hidden>
+    <div id="wipe" hidden></div>
+    <div id="labels" hidden><span>Com fundo</span><span>Recorte</span></div>
+  </div>
+  <div class="under">
+    <div id="surface"><button data-material="check">Alfa</button><button data-material="light">Claro</button><button data-material="dark">Escuro</button><button data-material="stage">Estúdio</button></div>
+    <label id="splitbar" hidden>Comparar <input aria-label="Divisão de imagens" type="range" min="0" max="100" id="split" value="50"></label>
+    <a href="#" id="openImage" target="_blank" rel="noopener">Ver PNG ↗</a>
+  </div>
+ </section>
+ <section class="panel">
+  <div id="tabs"><button data-id="motion">Movimentos</button><button data-id="poses">Figurinos</button><button data-id="compare">Comparar</button><button data-id="blender">Blender</button></div>
+  <div class="pane">
+   <div class="overline" id="overline"></div>
+   <h1 id="title"></h1>
+   <p id="intro"></p>
+   <div id="content"></div>
+   <div id="actions"></div>
+   <hr>
+   <h2>Materiais da bateria</h2>
+   <div class="links">
+     <a href="hands/02-palma.png">Mãos e dedos</a>
+     <a href="face/expressions.png">Expressões</a>
+     <a href="face/speech.png">Formas da boca</a>
+     <a href="HeadTurn/turns.png">Giro do rosto</a>
+     <a href="reports/Proofs/Wardrobe.png">42 poses</a>
+     <a href="reports/Proofs/Matched.png">12 pares locais</a>
+     <a href="reports/Wardrobe/Faces.png">Rosto e figurinos</a>
+     <a href="Contact/index.html">Gatinho no colo</a>
+     <a href="Depth/index.html">Editor 3D</a>
+     <a href="reports/Independent/VisualVerdicts.md">Avaliação da API</a>
+     <a href="reports/IndependentLocal/Review.md">Avaliação local</a>
+     <a href="reports/Findings.md">Relatório técnico</a>
+   </div>
+   <div id="foot">A09 · Real-ESRGAN 2× com TTA · Reprodução local sem chamadas à API</div>
+  </div>
+ </section>
+</main>
+<script src="gallery.js"></script>
+</body>
+</html>

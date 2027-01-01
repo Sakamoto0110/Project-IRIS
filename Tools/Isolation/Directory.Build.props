@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <Studio Condition="'$(Studio)' == ''">$(IRIS_STUDIO)</Studio>
+    <Studio Condition="'$(Studio)' == ''">$(USERPROFILE)\dev\CatgirlsWorkspace\CatgirlsStudio</Studio>
+    <StudioEngine Condition="'$(StudioEngine)' == ''">$(Studio)\src\CatgirlsStudio.Engine\bin\Release\net10.0</StudioEngine>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+</Project>

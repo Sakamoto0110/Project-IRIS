@@ -1,0 +1,20 @@
+<script>
+const check=(x,name)=>{if(!x)throw new Error(name)};
+try{
+ check(rows.length===182 && data.groups.length===22 && list.length===24,'counts');
+ check(document.querySelectorAll('#cards article').length===19,'build');
+ for(const g of groups){location.hash=g.key;show();check(document.querySelectorAll('#cards article').length===g.rows.length,g.key)}
+ location.hash="build";show();$('face').click();
+ check(document.querySelector('#cards.face'),'zoom');$('full').click();
+ document.querySelector('#cards article:nth-child(2) .links button').click();
+ check($('compare').open && $('variation').value==='2','compare');
+ $('next').click();check($('variation').value==='3','next');$('prev').click();
+ $('ruler').click();$('area').click();check($('pair').matches('.ruler.face'),'ruler');$('area').click();
+ $('variation').value="17";$('variation').dispatchEvent(new Event('change'));
+ check($('right').getAttribute('src').includes('017-build-'),'individual comparison');
+ $('close').click();check(!$('compare').open,'close');
+ location.hash="__PAGE__";show();
+ if(__PAIR__)showPair(17);
+ addEventListener('load',()=>{document.title=($('left').naturalWidth&&$('right').naturalWidth?'PASSED':'FAILED')+'-'+ready});
+}catch(e){document.title='FAILED-'+e.message}
+</script></html>

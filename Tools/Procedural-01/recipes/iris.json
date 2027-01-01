@@ -1,0 +1,19 @@
+{
+  "id": "iris",
+  "seed": 0,
+  "hairStyle": "bob",
+  "outfit": "casual",
+  "heightCm": 170.625,
+  "build": 1,
+  "faceWidth": 1,
+  "eyeSize": 1,
+  "earSize": 1,
+  "tailLength": 1,
+  "hair": "#a65940",
+  "eyes": "#3f8f65",
+  "skin": "#f9c8ab",
+  "fur": "#9b8c90",
+  "top": "#3b7a80",
+  "bottom": "#3b3e5b",
+  "accent": "#ffd79f"
+}

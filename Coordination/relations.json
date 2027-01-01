@@ -1,0 +1,180 @@
+{
+  "schema": "iris.relations/1",
+  "relations": [
+    {
+      "from": "vaw",
+      "to": "catgirls-workspace",
+      "delivers": "Workspace profiles for the four members. Repository-owned work stays with each member.",
+      "proof": "dev/CatgirlsWorkspace/.governance/README.md",
+      "state": "observed"
+    },
+    {
+      "from": "vaw",
+      "to": "void-workplace",
+      "delivers": "Local Pixie project profiles and workspace policy. Keep the workspace's blocked operations in force.",
+      "proof": "dev/PixieEngineWorkspace/workplace.json",
+      "state": "observed"
+    },
+    {
+      "from": "vaw",
+      "to": "lumen",
+      "delivers": "Independent game profile and setup.",
+      "proof": "dev/Lumen/.governance/profile.json",
+      "state": "observed"
+    },
+    {
+      "from": "catgirls-engine",
+      "to": "catgirls-cli",
+      "delivers": "CatgirlEngine C ABI and graph SDK.",
+      "proof": "dev/CatgirlsWorkspace/composition.json",
+      "state": "observed"
+    },
+    {
+      "from": "catgirls-engine",
+      "to": "catgirls-calibrator",
+      "delivers": "CatgirlEngine C ABI and graph SDK.",
+      "proof": "dev/CatgirlsWorkspace/composition.json",
+      "state": "observed"
+    },
+    {
+      "from": "catgirls-engine",
+      "to": "catgirls-studio",
+      "delivers": "CatgirlEngine ABI and scene catalog.",
+      "proof": "dev/CatgirlsWorkspace/composition.json",
+      "state": "observed"
+    },
+    {
+      "from": "catgirls-cli",
+      "to": "catgirls-calibrator",
+      "delivers": "Staged executable built for the selected graph SDK.",
+      "proof": "dev/CatgirlsWorkspace/CatgirlsCalibrator/README.md",
+      "state": "observed"
+    },
+    {
+      "from": "catgirls-studio",
+      "to": "catgirls-calibrator",
+      "delivers": "Character catalog data for graph inspection.",
+      "proof": "dev/CatgirlsWorkspace/CatgirlsCalibrator/README.md",
+      "state": "observed"
+    },
+    {
+      "from": "pixieengine",
+      "to": "catgirls-calibrator",
+      "delivers": "Pixie SDK used by the local Explorer for visualization.",
+      "proof": "dev/CatgirlsWorkspace/CatgirlsCalibrator/config/baseline.json",
+      "state": "observed"
+    },
+    {
+      "from": "catgirls-studio",
+      "to": "npc-lab",
+      "delivers": "Original image runner reused Studio image and pricing sources.",
+      "proof": "iris/Tools/NPC-2.8-20261229/Lab/Runner/Runner.csproj",
+      "state": "historical"
+    },
+    {
+      "from": "catgirls-studio",
+      "to": "workshop",
+      "delivers": "Selected character catalog rows from 2.75 and 2.5, separate from scene data.",
+      "proof": "iris/Tools/Procedural-01/catalog.py",
+      "state": "observed"
+    },
+    {
+      "from": "catgirls-studio",
+      "to": "body-fit",
+      "delivers": "Selected original PNGs and matching Studio manifests from the two isolation batches.",
+      "proof": "iris/Tools/Iris-Base/calibration/scripts/measure.py",
+      "state": "observed"
+    },
+    {
+      "from": "workshop",
+      "to": "body-fit",
+      "delivers": "Local generator modules, rig and viewer templates.",
+      "proof": "iris/Tools/Iris-Base/calibration/scripts/compile.py",
+      "state": "observed"
+    },
+    {
+      "from": "lumen",
+      "to": "workshop",
+      "delivers": "Motion routines adapted from tools/iris. The workshop maintains a separate copy. Review changes before resyncing.",
+      "proof": "iris/Tools/Procedural-01/pixie/motion.py",
+      "state": "derived"
+    },
+    {
+      "from": "workshop",
+      "to": "lumen",
+      "delivers": "Gameplay GLB and iris-pixie/1 mapping. ZIP is transport only. Installation and casting are distinct.",
+      "proof": "dev/Lumen/cmake/IrisActors.cmake",
+      "state": "observed"
+    },
+    {
+      "from": "pixieengine",
+      "to": "pixielib",
+      "delivers": "Native build relationship recorded by the Pixie workspace.",
+      "proof": "dev/PixieEngineWorkspace/composition.json",
+      "state": "observed"
+    },
+    {
+      "from": "pixielib",
+      "to": "pixieinspector",
+      "delivers": "Managed PixieLib package through NuGet.",
+      "proof": "dev/PixieEngineWorkspace/PixieInspector/PixieInspector/PixieInspector.csproj",
+      "state": "observed"
+    },
+    {
+      "from": "pixieinspector",
+      "to": "pixieeditor",
+      "delivers": "Inspector and ImGui integration.",
+      "proof": "dev/PixieEngineWorkspace/composition.json",
+      "state": "observed"
+    },
+    {
+      "from": "pixieengine",
+      "to": "pixieeditor",
+      "delivers": "Public SDK selected in the workspace composition.",
+      "proof": "dev/PixieEngineWorkspace/composition.json",
+      "state": "observed"
+    },
+    {
+      "from": "pixieengine",
+      "to": "lumen",
+      "delivers": "Pinned local-development SDK for development. Resolve the public pair separately for shipping.",
+      "proof": "dev/Lumen/.pixie-code/sdk.json",
+      "state": "observed"
+    },
+    {
+      "from": "lumen",
+      "to": "pixieengine",
+      "delivers": "Gameplay acceptance feedback on the selected SDK. No automatic promotion.",
+      "proof": "dev/Lumen/tools/iris-acceptance/README.md",
+      "state": "review"
+    },
+    {
+      "from": "npc-lab",
+      "to": "lumen",
+      "delivers": "Illustrated expressions for selected dialogue shots. Delivery format and adoption remain open.",
+      "proof": "iris/CharacterPresentation.md",
+      "state": "proposed"
+    },
+    {
+      "from": "pixielib",
+      "to": "nekolib",
+      "delivers": "Historical .NET Framework compatibility reference. No current dependency verified.",
+      "proof": "dev/PixieEngineWorkspace/PixieLib/dotnet/PixieLib/PixieLib.csproj",
+      "state": "historical"
+    },
+    {
+      "from": "catgirls-studio",
+      "to": "isolation",
+      "delivers": "Catalog, graph API and image processing used by the cohort tools.",
+      "proof": "iris/Tools/Isolation/Studio.targets",
+      "state": "observed"
+    },
+    {
+      "from": "isolation",
+      "to": "body-fit",
+      "delivers": "Reviewed cohort tables and matching originals stored locally.",
+      "proof": "iris/Tools/Iris-Base/calibration/scripts/measure.py",
+      "state": "observed"
+    }
+  ]
+}

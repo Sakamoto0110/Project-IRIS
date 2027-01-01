@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iris A09 · Densidade do cabelo</title>
+<style>
+*{box-sizing:border-box}
+body{background:#10191c;color:#f2f7f6;font:15px/1.5 "Segoe UI",sans-serif;margin:0;--mint:#9ee8cf;--quiet:#acc1c2;--border:#36494e}
+main{max-width:1390px;margin:auto;padding:24px 3vw}
+header,nav,footer,.pair{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:20px}
+small,b{color:var(--mint);font-weight:650}
+h1{font-size:clamp(23px,3vw,32px);margin:2px 0;font-weight:600;letter-spacing:-.03em}
+p{margin:4px 0;color:var(--quiet)}
+a{color:var(--mint);text-underline-offset:4px}
+button,select{color:#f5fffa;background:#223437;border:1px solid #476365;border-radius:8px;font:inherit;padding:8px 14px;cursor:pointer}
+button:hover,select:hover{border-color:var(--mint)}
+button:focus-visible,select:focus-visible{outline:3px solid #ffe1ac}
+header a{font-size:14px}
+nav{gap:19px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px;align-items:start}
+aside{padding:18px 18px 14px;background:#18262a;border-radius:14px;border:1px solid var(--border)}
+h2{font-size:18px;margin:0 0 4px;font-weight:600}
+.stage{--pos:50%;background:linear-gradient(#f3f1eb,#dce7e0);border-radius:14px;position:relative;aspect-ratio:1.25;overflow:hidden}
+img{position:absolute;height:100%;width:100%;object-fit:cover;user-select:none;pointer-events:none}
+#right{clip-path:inset(0 0 0 var(--pos))}
+#left{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+#cut{position:absolute;left:var(--pos);inset-block:0;width:2px;background:white;box-shadow:0 0 5px #17282655;pointer-events:none}
+#cut:after{content:"↔";position:absolute;top:91%;left:0;transform:translate(-50%,-50%);border:2px solid white;background:#153831;color:white;border-radius:50%;font-size:22px;text-align:center;line-height:36px;width:36px;height:36px}
+input{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:ew-resize}
+.stage:focus-within{outline:3px solid var(--mint);outline-offset:2px}
+.pair{margin:14px 0;gap:8px}
+label{display:flex;align-items:center;gap:9px;flex:1}
+label:last-of-type{justify-content:end}
+select{min-width:0;width:100%;max-width:225px}
+table{width:100%;margin:16px 0 18px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:12px 5px;border-bottom:1px solid var(--border)}
+th{text-align:left;white-space:nowrap;font-weight:500}
+th:first-child{padding-left:0}
+thead th{font-size:12px;font-weight:500;color:var(--quiet);vertical-align:bottom}
+thead th:not(:first-child){text-align:right}
+td{font-size:14px}
+.mark{color:var(--mint);min-width:20px;display:inline-block}
+tr.selected{color:#c5ffea;background:#1d3835}
+aside p,footer,p.note{font-size:14px}
+#summary{padding:14px 0 0;color:var(--mint);font-variant-numeric:tabular-nums}
+footer{margin-top:20px;border-top:1px solid var(--border);padding-top:15px;color:var(--quiet)}
+@media(max-width:970px){.layout{grid-template-columns:1fr}main{max-width:745px}.stage{max-height:65vh;aspect-ratio:auto;height:min(74vw,550px)}img{object-fit:contain}}
+@media(max-width:600px){main{padding:17px 12px}nav{gap:14px}header{padding-bottom:13px}button,select{padding:7px;font-size:13px}label{gap:5px}.pair{gap:6px}label select{font-size:12px;padding-left:2px}#swap{font-size:0}#swap:before{content:"⇄";font-size:16px}.stage{aspect-ratio:1.04;height:auto;max-height:none}img{object-fit:cover}td,th{padding:10px 2px}td,th,.note{font-size:13px}aside{padding:12px}thead th{font-size:11px}}
+</style>
+<main>
+<header><div><small>IRIS  &nbsp; / &nbsp; A09</small><h1>Densidade do cabelo</h1><p>81 mechas principais · 22 guias · 44 articulações</p></div>
+<nav><a href="Iris-motion.mp4">Ver em movimento</a><a href="index.html">Abrir estúdio 3D ↗</a></nav></header>
+<div class="layout"><section>
+<div class="stage"><img id="left" alt=""><img id="right" alt=""><div id="cut"></div><input type="range" min="0" max="100" value="50" aria-label="Posição da divisão entre A e B"></div>
+<div class="pair"><label><b>A</b><select id="a" aria-label="Modelo à esquerda"></select></label>
+<button id="swap" aria-label="Trocar os lados">Inverter</button><label><b>B</b><select id="b" aria-label="Modelo à direita"></select></label></div>
+<p class="note">Arraste a divisão ou use as setas. Compare as pontas junto à nuca e as linhas finas da franja.</p>
+</section>
+<aside><h2>Custo de desenho</h2><p>Tempo de GPU da personagem inteira com contorno, em milissegundos.</p>
+<table><thead><tr><th>Modelo</th><th>Fios<br>extras</th><th>Triângulos<br>do cabelo</th><th>Mediana</th><th>P95</th></tr></thead><tbody></tbody></table>
+<p>WebGL 2 · RTX 5060 Ti · 1280 × 800<br>584 medições por modelo. Multidão usa uma malha simplificada e foi medida separadamente com a Base.</p>
+<p id="summary" aria-live="polite"></p>
+</aside></div>
+<footer><span>Capturas do mesmo enquadramento. O tempo de GPU cobre apenas o desenho.</span>
+<nav><a href="Performance/crowd-body.png">Corpo inteiro</a><a href="Performance/README.md">Medições</a></nav></footer>
+</main>
+<script>
+const rows=__DATA__,q=s=>document.querySelector(s),a=q('#a'),b=q('#b'),range=q('input');
+const n=(x,d=0)=>x.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+for(const x of rows)for(const side of [a,b])side.add(new Option(x.name+' · +'+n(x.threads),x.id));
+a.value='light';b.value='medium';
+function update(){
+ const l=rows.find(x=>x.id===a.value),r=rows.find(x=>x.id===b.value);
+ for(const [node,x] of [[q('#left'),l],[q('#right'),r]]){node.src=x.src;node.alt=x.name+' com '+x.threads+' fios extras';}
+ q('tbody').innerHTML=rows.map(x=>{
+  const mark=(l===x?'A':'')+(r===x?'B':'');
+  return '<tr class="'+(mark?'selected':'')+'"><th><span class="mark">'+mark+'</span>'+x.name+'</th><td>'+n(x.threads)+'</td><td>'+n(x.tris)+'</td><td>'+n(x.median,3)+'</td><td>'+n(x.tail,3)+'</td></tr>';
+ }).join('');
+ const delta=r.tris-l.tris;
+ q('#summary').textContent=delta===0?'Os dois lados mostram a mesma malha.':'B tem '+n(Math.abs(delta))+' triângulos '+(delta>0?'a mais':'a menos')+' no cabelo. A diferença entre as medianas é de '+n(Math.abs(l.median-r.median),3)+' ms.';
+}
+a.onchange=b.onchange=update;
+q('#swap').onclick=()=>{const old=a.value;a.value=b.value;b.value=old;update()};
+range.oninput=()=>q('.stage').style.setProperty('--pos',range.value+'%');
+update();
+</script>
+</html>

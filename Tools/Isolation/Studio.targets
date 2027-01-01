@@ -1,0 +1,23 @@
+<Project>
+  <PropertyGroup Condition="'$(UseImages)' == 'true' Or '$(UseUpscaler)' == 'true'">
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImageSource>$(Studio)\src\CatgirlsStudio.App\Studio</ImageSource>
+    <UpscalerDir>$(Studio)\tools\bin\realesrgan-ncnn-vulkan</UpscalerDir>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(UseImages)' != 'true' And '$(UseUpscaler)' != 'true'">
+    <Reference Include="CatgirlsStudio.Core" HintPath="$(StudioEngine)\CatgirlsStudio.Core.dll" />
+    <Reference Include="CatgirlsStudio.Engine" HintPath="$(StudioEngine)\CatgirlsStudio.Engine.dll" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UseImages)' == 'true' Or '$(UseUpscaler)' == 'true'">
+    <Compile Include="$(ImageSource)\Png.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UseImages)' == 'true'">
+    <Compile Include="$(ImageSource)\ImageApi.cs;$(ImageSource)\Pricing.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UseUpscaler)' == 'true'">
+    <Compile Include="$(ImageSource)\Upscaler.cs;$(Studio)\src\CatgirlsStudio.Core\ImageOps.cs" />
+    <Content Include="$(UpscalerDir)\*.dll;$(UpscalerDir)\realesrgan-ncnn-vulkan.exe" Link="realesrgan\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="$(UpscalerDir)\models\realesr-animevideov3-x2.*" Link="realesrgan\models\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

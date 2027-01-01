@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <UseImages>true</UseImages>
+    <UseUpscaler>true</UseUpscaler>
+  </PropertyGroup>
+  <Import Project="../../Studio.targets" />
+</Project>

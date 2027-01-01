@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; connect-src 'none'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>Iris · Laboratório NPC</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><path d="M6 21 Q2 11 5 5 Q12 6 16 11 Q20 10 24 11 Q29 6 35 5 Q38 11 34 21 C37 35 21 36 20 36 C8 35 4 28 6 21Z" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="M12 21 Q15 18 17 21 M23 21 Q26 18 29 21 M17 26 Q20 30 23 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div>Iris <span>NPC</span><small>Laboratório 2.8</small></div></div>
+  <div id="status"><i></i><span>Local</span></div>
+  <div class="end">
+    <button id="undo" title="Desfazer (Ctrl Z)" aria-label="Desfazer" class="symbol">↶</button>
+    <button id="redo" title="Refazer (Ctrl Y)" aria-label="Refazer" class="symbol">↷</button>
+    <button id="reset" title="Voltar à Iris original">Neutra</button>
+    <span class="rule"></span>
+    <input type="file" id="file" accept=".json" hidden>
+    <button id="load" title="Carregar sessão JSON">Abrir</button>
+    <button id="save" title="Guardar pose e sequência em JSON">Salvar sessão</button>
+    <button id="export" class="accent" title="Salvar o quadro inteiro, sem guias">↓ PNG 2×</button>
+  </div>
+</header>
+<main>
+  <section id="left">
+    <div class="pad">
+      <h2>Figurino</h2>
+      <select id="look" aria-label="Roupa"><option value="base">Camiseta · A09</option><option value="sage">Moletom sálvia</option><option value="pajamas">Pijama azul</option></select>
+      <div class="flex"><h2>Pontos de partida</h2><span class="count" id="nposes"></span></div>
+    </div>
+    <div id="poses" class="scroll"></div>
+    <label class="keep"><input id="keep" type="checkbox"> Manter rosto e mãos</label>
+  </section>
+  <section id="stage">
+    <div id="topbar" class="flex">
+      <div class="segments" id="backdrop"><button data-bg="arch">Estúdio</button><button data-bg="clear">Alfa</button><button data-bg="solid">Cor</button></div>
+      <input type="color" value="#2f474b" id="color" hidden title="Fundo liso">
+      <button class="flat" id="guides" title="Mostrar articulações (G)">Articulações</button>
+    </div>
+    <div id="viewport">
+      <div id="stageBox">
+        <canvas id="scene" width="1024" height="1536" aria-label="Iris, prévia interativa"></canvas>
+        <canvas id="overlay" width="1024" height="1536" tabindex="0" aria-label="Arraste punhos, tornozelos, cabeça, cotovelos, tórax, quadril ou cauda."></canvas>
+      </div>
+      <div id="countDown" role="status">Carregando a Iris…</div>
+    </div>
+    <div id="below">
+      <div id="camera" class="segments"><button data-camera="full">Inteira</button><button data-camera="face">Rosto</button><button data-camera="R">Mão D</button><button data-camera="L">Mão E</button></div>
+      <button class="flat" id="idle" title="Respiração, piscadas, orelhas e cauda">Respirar</button>
+    </div>
+    <div class="footerline"><span id="tip">Arraste os punhos e os tornozelos para guiar a pose.</span><span>2.048 × 3.072</span></div>
+  </section>
+  <section id="right">
+    <div id="tabs" class="tabs"><button data-tab="body">Corpo</button><button data-tab="face">Rosto</button><button data-tab="hand">Mãos</button><button data-tab="motion">Animação</button></div>
+    <div id="inspector" class="scroll"></div>
+  </section>
+</main>
+<div id="notice" role="status" hidden></div>
+<script src="assets/bundle.js"></script>
+<script src="lib/kinematics.js"></script>
+<script src="lib/anchors.js"></script>
+<script src="lib/hands.js"></script>
+<script src="lib/face.js"></script>
+<script src="lib/turn.js"></script>
+<script src="lib/rig.js"></script>
+<script src="lib/app.js"></script>
+</body>
+</html>

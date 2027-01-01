@@ -1,0 +1,19 @@
+{
+  "id": "sol",
+  "seed": 3501,
+  "hairStyle": "braids",
+  "outfit": "atelier",
+  "heightCm": 174,
+  "build": 1.09,
+  "faceWidth": 1.045,
+  "eyeSize": 0.96,
+  "earSize": 1.02,
+  "tailLength": 1.05,
+  "hair": "#513441",
+  "eyes": "#5ca595",
+  "skin": "#be805f",
+  "fur": "#633e45",
+  "top": "#85a599",
+  "bottom": "#433448",
+  "accent": "#e99e58"
+}

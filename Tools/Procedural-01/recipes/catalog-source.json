@@ -1,0 +1,335 @@
+{
+  "catalog": "2.75",
+  "rows": {
+    "lists.colors": {
+      "file": "2.5/modelo.json",
+      "items": {
+        "black": {
+          "en": "black",
+          "hex": "#1E1E24",
+          "id": "black",
+          "pt": "Preto"
+        },
+        "charcoal": {
+          "en": "charcoal gray",
+          "hex": "#4A4A52",
+          "id": "charcoal",
+          "pt": "Grafite"
+        },
+        "lavender": {
+          "en": "lavender",
+          "hex": "#C8B6E2",
+          "id": "lavender",
+          "pt": "Lavanda"
+        },
+        "lightgray": {
+          "en": "light gray",
+          "hex": "#C9C9CF",
+          "id": "lightgray",
+          "pt": "Cinza claro"
+        },
+        "purple": {
+          "en": "purple",
+          "hex": "#7A4BA3",
+          "id": "purple",
+          "pt": "Roxo"
+        },
+        "white": {
+          "en": "white",
+          "hex": "#FFFFFF",
+          "id": "white",
+          "pt": "Branco"
+        }
+      }
+    },
+    "slots.feet": {
+      "file": "2.75/roupa/both.json",
+      "items": {
+        "loafers": {
+          "en": "{color} loafers",
+          "id": "loafers",
+          "pt": "Mocassim"
+        }
+      }
+    },
+    "slots.full": {
+      "file": "2.75/roupa/female.json",
+      "items": {
+        "blazer": {
+          "en": "a school uniform: a {main} blazer with an emblem on the chest over a white collared shirt with a {accent} ribbon tie, a knee-length plaid pleated skirt",
+          "group": "Escola",
+          "id": "blazer",
+          "legs": true,
+          "pt": "Escola: blazer + saia xadrez"
+        }
+      }
+    },
+    "slots.legs": {
+      "file": "2.75/roupa/female.json",
+      "items": {
+        "thighstripe": {
+          "en": "black thigh-high socks with two thin white stripes around the top",
+          "id": "thighstripe",
+          "pt": "Meia 7/8 preta com listras brancas no topo"
+        },
+        "thighwhite": {
+          "en": "white thigh-high socks",
+          "id": "thighwhite",
+          "pt": "Meia 7/8 branca"
+        }
+      }
+    },
+    "vars.build": {
+      "file": "2.75/corpo/both.json",
+      "items": {
+        "average": {
+          "en": "She has an average build.",
+          "id": "average",
+          "pt": "Porte médio"
+        },
+        "slender": {
+          "en": "She has a slender, delicate build.",
+          "id": "slender",
+          "pt": "Porte esguio e delicado"
+        }
+      }
+    },
+    "vars.ears": {
+      "file": "2.75/personagem/both.json",
+      "items": {
+        "match": {
+          "en": "fluffy cat ears matching her hair color, with white inner fur",
+          "id": "match",
+          "pt": "Da cor do cabelo"
+        }
+      }
+    },
+    "vars.eyeColor": {
+      "file": "2.75/personagem/both.json",
+      "items": {
+        "amber": {
+          "en": "big golden amber",
+          "hex": "#E3A12F",
+          "id": "amber",
+          "pt": "Âmbar dourado"
+        },
+        "amethyst": {
+          "en": "big amethyst-purple",
+          "hex": "#9B59B6",
+          "id": "amethyst",
+          "pt": "Ametista"
+        },
+        "blue": {
+          "en": "big, bright blue",
+          "hex": "#3D8BEA",
+          "id": "blue",
+          "pt": "Azul vivo"
+        },
+        "emerald": {
+          "en": "big emerald green",
+          "hex": "#2E9E6B",
+          "id": "emerald",
+          "pt": "Verde esmeralda"
+        },
+        "gray": {
+          "en": "big silver-gray",
+          "hex": "#B5BAC4",
+          "id": "gray",
+          "pt": "Cinza"
+        },
+        "violet": {
+          "en": "big violet",
+          "hex": "#8A5CD6",
+          "id": "violet",
+          "pt": "Violeta"
+        }
+      }
+    },
+    "vars.faceMark": {
+      "file": "2.75/personagem/both.json",
+      "items": {
+        "notset": {
+          "en": "",
+          "id": "notset",
+          "pt": "Nenhuma"
+        }
+      }
+    },
+    "vars.hairAccessory": {
+      "file": "2.75/roupa/female.json",
+      "items": {
+        "starpins": {
+          "en": "Two small star-shaped hairpins hold the bangs to one side.",
+          "id": "starpins",
+          "pt": "Presilhas de estrelinha",
+          "slot": "bangs"
+        }
+      }
+    },
+    "vars.hairColor": {
+      "file": "2.75/personagem/both.json",
+      "items": {
+        "ash": {
+          "en": "ash gray",
+          "group": "Cinzas e brancos",
+          "hex": "#A9A9B0",
+          "id": "ash",
+          "pt": "Cinza (ash)"
+        },
+        "b275-graphite": {
+          "en": "graphite-gray",
+          "group": "Cinzas e brancos",
+          "hex": "#4C505C",
+          "id": "b275-graphite",
+          "pt": "Cinza grafite"
+        },
+        "black": {
+          "en": "glossy black",
+          "group": "Castanhos e pretos",
+          "hex": "#1C1C26",
+          "id": "black",
+          "pt": "Preto"
+        },
+        "chestnut": {
+          "en": "warm chestnut brown",
+          "group": "Castanhos e pretos",
+          "hex": "#8A5434",
+          "id": "chestnut",
+          "pt": "Castanho claro"
+        },
+        "ginger": {
+          "en": "ginger orange",
+          "group": "Ruivos",
+          "hex": "#E07A34",
+          "id": "ginger",
+          "pt": "Ruivo alaranjado"
+        },
+        "honey": {
+          "en": "soft honey blonde",
+          "group": "Loiros",
+          "hex": "#E2B66E",
+          "id": "honey",
+          "pt": "Loiro mel"
+        },
+        "lavender": {
+          "en": "lavender-silver",
+          "group": "Fantasia",
+          "hex": "#CBBEE3",
+          "id": "lavender",
+          "pt": "Lavanda prateado"
+        },
+        "navy": {
+          "en": "deep navy blue",
+          "group": "Fantasia",
+          "hex": "#24315E",
+          "id": "navy",
+          "pt": "Azul marinho"
+        },
+        "platinum": {
+          "en": "platinum blonde",
+          "group": "Loiros",
+          "hex": "#EFE6C8",
+          "id": "platinum",
+          "pt": "Loiro platinado"
+        },
+        "rosegold": {
+          "en": "rose gold",
+          "group": "Fantasia",
+          "hex": "#E3B1A1",
+          "id": "rosegold",
+          "pt": "Rosa dourado"
+        },
+        "silver": {
+          "en": "silver",
+          "group": "Cinzas e brancos",
+          "hex": "#D7DAE3",
+          "id": "silver",
+          "pt": "Prateado"
+        }
+      }
+    },
+    "vars.hairStyle": {
+      "file": "2.75/personagem/both.json",
+      "items": {
+        "bob": {
+          "en": "a short, soft bob",
+          "group": "Curtos",
+          "id": "bob",
+          "pt": "Chanel curto"
+        },
+        "braids": {
+          "en": "two loose braids",
+          "group": "Tranças",
+          "id": "braids",
+          "pt": "Duas tranças soltas"
+        },
+        "pixie": {
+          "en": "a soft pixie cut with wispy bangs",
+          "group": "Curtos",
+          "id": "pixie",
+          "pt": "Pixie com franja desfiada"
+        },
+        "ponytail": {
+          "en": "a high ponytail",
+          "group": "Presos",
+          "id": "ponytail",
+          "pt": "Rabo de cavalo alto"
+        }
+      }
+    },
+    "vars.height": {
+      "file": "2.75/corpo/both.json",
+      "items": {
+        "average": {
+          "en": "She is of average height.",
+          "id": "average",
+          "pt": "Média"
+        },
+        "petite": {
+          "en": "The figure is slightly shorter than average.",
+          "id": "petite",
+          "pt": "Abaixo da média"
+        },
+        "tall": {
+          "en": "The figure is tall with long limbs and an easy posture.",
+          "id": "tall",
+          "pt": "Acima da média"
+        }
+      }
+    },
+    "vars.species": {
+      "file": "2.75/personagem/both.json",
+      "items": {
+        "catgirl": {
+          "en": "cat-girl",
+          "id": "catgirl",
+          "pt": "Cat-girl",
+          "traits": "cat"
+        }
+      }
+    },
+    "vars.tail": {
+      "file": "2.75/personagem/both.json",
+      "items": {
+        "fluffy": {
+          "en": "a fluffy tail matching her ears that clearly comes out from her lower back and curls to one side",
+          "id": "fluffy",
+          "pt": "Grossa e peluda"
+        },
+        "thin": {
+          "en": "a thin, smooth tail matching her ears that clearly comes out from her lower back and curves up in a gentle S shape",
+          "id": "thin",
+          "pt": "Fina e lisa"
+        }
+      }
+    }
+  },
+  "selection": "female + both",
+  "sourceSHA256": {
+    "2.5/modelo.json": "c6f9a19b766d68bbb0af768ee6d2ae2707d9d1617cc577f0d16de806fb351418",
+    "2.75/corpo/both.json": "7bf870e5b45f7711dd8ea65bc409222e5bc265b2646ed50b4549e273e9ea542a",
+    "2.75/personagem/both.json": "5304ce60efa4e25668094abb4cfa8d1f1c9d4db405d87718411dd90d0b44c95c",
+    "2.75/roupa/both.json": "7044c78256e0f76abfd5eaf810f12fe42fee999f88ab97abf4e885d0bf8497c3",
+    "2.75/roupa/female.json": "2cc48297f402217b396709f4f0fe790cd5df953ff5d2465617ac81b44d1a9f64"
+  }
+}

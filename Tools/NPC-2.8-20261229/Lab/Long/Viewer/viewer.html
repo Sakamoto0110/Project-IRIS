@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data: blob:;connect-src 'none'">
+<title>Iris A09 · Cabelo longo em movimento</title>
+<style>__<!--STYLE-->__</style>
+</head>
+<body>
+<header>
+ <div class="brand">
+  <svg aria-hidden="true" viewBox="0 0 36 36"><path d="M5 19 3 5l10 6a15 15 0 0 1 10 0l10-6-2 14c0 7-6 13-13 13S5 26 5 19Z"/><path d="M10 19q3-3 6 0m4 0q3-3 6 0m-10 4 2 2 2-2"/></svg>
+  <strong>Iris</strong><small>A09</small>
+ </div>
+ <h1>Cabelo longo <span>· 1.536 fios extras</span></h1>
+ <nav>
+  <a href="Iris-long.mp4" title="Abrir demonstração de 30 segundos"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg>Vídeo</a>
+  <button id="save" title="Salvar a vista principal em PNG transparente, sem guias"><svg viewBox="0 0 24 24"><path d="M3 15v4a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-4M12 3v13m-5-5 5 5 5-5"/></svg><span>Salvar</span> PNG</button>
+ </nav>
+</header>
+<main>
+ <div class="tools">
+  <div id="views" class="tabs" aria-label="Câmera principal">
+   <button data-angle="front">Frente</button><button data-angle="quarter" aria-pressed="true">¾</button><button data-angle="side">Perfil</button><button data-angle="rear">Costas</button><button data-angle="shoulder">Ombro</button>
+  </div>
+  <div class="toggles">
+   <button id="trace" aria-pressed="false" title="Rastro de 0,6 s de um ponto por mecha guia"><svg viewBox="0 0 24 24"><path d="M3 7c6 10 7-3 16-2M3 12c6 10 7-3 16-2M3 17c6 10 7-3 16-2"/></svg>Rastro<span> das pontas</span></button>
+   <button id="detail" aria-pressed="true" title="Mostrar uma segunda câmera sincronizada"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M14 4v16"/></svg>Detalhe</button>
+  </div>
+ </div>
+ <div id="stage">
+  <section id="wide" aria-label="Câmera principal" tabindex="0">
+   <canvas class="model"></canvas><canvas class="overlay" hidden></canvas>
+   <div class="viewInfo"><span id="viewLabel">Vista principal</span></div>
+   <div class="zoom"><button data-zoom="out" aria-label="Afastar">−</button><button data-zoom="reset" title="Restaurar a câmera principal">100%</button><button data-zoom="in" aria-label="Aproximar">+</button></div>
+   <span class="hint">Arraste para girar · Roda para zoom · Shift + arraste para mover</span>
+  </section>
+  <section id="close" aria-label="Câmera de detalhe" tabindex="0">
+   <canvas class="model"></canvas><canvas class="overlay" hidden></canvas>
+   <div id="presets" class="tabs"><button data-angle="shoulder" aria-pressed="true">Ombro</button><button data-angle="back">Costas</button><button data-angle="tips">Pontas</button></div>
+   <button class="reset" title="Restaurar a segunda câmera" aria-label="Restaurar detalhe"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button>
+  </section>
+  <div id="load" role="status">Preparando os dois ângulos…</div>
+ </div>
+ <div class="transport">
+  <div class="row">
+   <div class="steppers">
+    <button id="play" class="accent" title="Reproduzir ou pausar (Espaço)"><svg viewBox="0 0 24 24"><path id="glyph" d="M6 4v16l13-8Z"/></svg><strong>Iniciar</strong></button>
+    <button id="prev" title="Quadro anterior (←)" aria-label="Quadro anterior"><svg viewBox="0 0 24 24"><path d="M5 5v14m13-14L8 12l10 7Z"/></svg></button>
+    <button id="next" title="Próximo quadro (→)" aria-label="Próximo quadro"><svg viewBox="0 0 24 24"><path d="M19 5v14M6 5l10 7L6 19Z"/></svg></button>
+   </div>
+   <div id="current"><b>00:00</b><span> / 00:30</span></div>
+   <span id="frameText">001 / 900</span>
+   <div id="wind" title="Intensidade do vento em relação à rajada mais forte do clipe"><svg viewBox="0 0 24 24"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h17a2.5 2.5 0 1 0-2.5-2.5M4 16h10a3 3 0 1 1-3 3"/></svg><span>Vento</span><i></i><strong>0%</strong></div>
+   <div class="options">
+    <button id="loop" aria-pressed="true" title="Repetir" aria-label="Repetir"><svg viewBox="0 0 24 24"><path d="m14 3 3 3-3 3M4 11V9a3 3 0 0 1 3-3h10M10 21l-3-3 3-3m10-2v2a3 3 0 0 1-3 3H7"/></svg></button>
+    <select id="rate" aria-label="Velocidade de reprodução" title="Velocidade de reprodução"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select>
+   </div>
+  </div>
+  <input type="range" id="frame" aria-label="Quadro" min="1" max="900" value="1" step="1">
+  <div id="chapters" aria-label="Ir para um trecho"></div>
+ </div>
+</main>
+<script type="application/octet-stream" id="file">__BINARY__</script>
+<script>'use strict';const takeInfo=__TAKE_INFO__;
+__SCRIPTS__
+</script>
+</body>
+</html>

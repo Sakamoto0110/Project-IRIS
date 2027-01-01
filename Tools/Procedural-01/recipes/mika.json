@@ -1,0 +1,19 @@
+{
+  "id": "mika",
+  "seed": 2406,
+  "hairStyle": "pixie",
+  "outfit": "varsity",
+  "heightCm": 161,
+  "build": 0.935,
+  "faceWidth": 1.035,
+  "eyeSize": 1.07,
+  "earSize": 0.9,
+  "tailLength": 0.82,
+  "hair": "#e8b478",
+  "eyes": "#6f58a4",
+  "skin": "#f9d0b8",
+  "fur": "#d0864e",
+  "top": "#b74551",
+  "bottom": "#262f48",
+  "accent": "#ffeaaf"
+}

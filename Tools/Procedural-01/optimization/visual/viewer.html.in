@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iris · Character mesh comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10171b;color:#f4f8f7;font:15px/1.45 'Segoe UI',system-ui,sans-serif}
+main{max-width:1470px;padding:24px clamp(14px,3.4vw,56px) 28px;margin:auto}
+header,.controls,.foot,.inputs,.switch,.frameControls{display:flex;align-items:center;gap:10px}
+header,.controls,.foot,.frameControls{justify-content:space-between}
+header{padding-bottom:19px;border-bottom:1px solid #334246}.brand{display:flex;gap:14px;align-items:center}
+h1{font-size:21px;letter-spacing:-.6px;line-height:1.2;margin:1px 0} .tag,.topic,.meta{font:11px/1.4 Consolas,monospace;text-transform:uppercase;letter-spacing:.1em;color:#97c9c1}
+.controls{padding:20px 0;flex-wrap:wrap}.switch{background:#1c272b;border-radius:8px;padding:4px;gap:1px}
+button,select{font:600 14px/1.3 'Segoe UI',sans-serif;color:#b8c9cd;cursor:pointer;border:0;border-radius:5px;background:transparent;padding:8px 15px;white-space:nowrap}
+button:hover,select:hover{color:white;background:#344248}button[aria-pressed=true]{background:#91e6d1;color:#0a3029}
+select{background:#233238;color:#fafafa;border:1px solid #43545d}
+.inputs{gap:9px;flex-wrap:wrap}.stage{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+figure{margin:0;position:relative;background:#dce1df;border-radius:10px;overflow:hidden}
+img{height:100%;width:100%;object-fit:contain;display:block}
+.large{height:clamp(410px,calc(100vh - 352px),870px);display:block;outline-offset:-4px;cursor:zoom-in}
+figcaption{background:#202e33;color:#e2eded;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 18px;font-size:14px;font-weight:600}
+figcaption strong{font:14px Consolas,monospace;color:#b1eee0}.delta{color:#95ead7;font-size:12px}
+.compare{display:none}.wipe .compare{display:block;max-width:880px;margin:auto}.wipe .stage{display:none}
+.stack{position:relative;cursor:ew-resize;touch-action:none;background:#dce1df}
+.stack>img{position:absolute;inset:0;pointer-events:none}.stack #over{clip-path:inset(0 0 0 var(--split))}
+#curtain{position:absolute;height:100%;top:0;left:var(--split);width:1px;background:#137565}
+#curtain:after{content:'↔';position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:34px;height:34px;background:#0b403a;color:#fff;text-align:center;line-height:31px;border-radius:50%;box-shadow:0 0 0 2px #9de4d1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;border-bottom:1px solid #354145;padding:17px 0}
+label,.label,.foot,.stats small{color:#b5c4c6;font-size:13px}.stats strong{display:block;font-size:24px;letter-spacing:-.6px;line-height:1.25;font-weight:550;font-variant-numeric:tabular-nums}
+.foot{align-items:flex-start;padding-top:15px;gap:28px}.foot p{max-width:760px;margin:0}.foot details{max-width:500px}.foot summary{cursor:pointer;color:#9fe3d4;white-space:nowrap}.foot details p{margin:8px 0}
+a{color:#aae9dd}.frameControls{margin-left:auto}.arrow{padding:8px 10px;background:#233238}.arrow:focus-visible,button:focus-visible,select:focus-visible,#swipe:focus-visible{outline:2px solid #9de4d1}
+@media(max-width:990px){.controls{gap:14px}.foot{display:block}.foot details{margin-top:14px}.large{height:clamp(380px,60vw,600px)}.frameControls{margin-left:0}.tag{display:none}}
+@media(max-width:680px){main{padding:16px 12px}header{padding-bottom:13px}h1{font-size:17px}.controls{padding:12px 0}.inputs{gap:5px}.switch button,select{padding:8px 9px;font-size:13px}.stage{gap:5px}figcaption{font-size:13px;padding:8px;align-items:flex-start;flex-wrap:wrap}figcaption strong{font-size:12px}.stats{grid-template-columns:1fr 1fr;gap:13px}.large{height:72vw}.stack{height:102vw}.stats strong{font-size:20px}.topic{display:none}.meta{font-size:10px}.brand{gap:9px}.brand svg{width:26px}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="#91e6d1" stroke-width="1.7" aria-hidden="true"><path d="M18 2 32 10 32 26 18 34 4 26 4 10zM18 2 13 15 4 26M18 34 13 15 32 10M4 10 13 15 32 26"/></svg>
+<div><div class="meta">Project Iris · Visual review</div><h1>Character mesh comparison</h1></div></div>
+<div class="switch" id="mode" aria-label="Layout"><button data-id="pair">Side by side</button><button data-id="wipe">Wipe</button></div></header>
+<div class="controls">
+<div class="inputs"><div class="switch" id="actor" aria-label="Character"><button data-id="violeta">Violeta</button><button data-id="iris">Iris</button></div>
+<div class="switch" id="profile" aria-label="Detail level"><button data-id="close">Close</button><button data-id="candidate">Game</button><button data-id="distance">Distance</button></div></div>
+<div class="frameControls"><label class="topic" for="view">Pose</label><button class="arrow" id="prev" aria-label="Previous pose">←</button><select id="view" aria-label="Pose"></select><button class="arrow" id="next" aria-label="Next pose">→</button></div>
+</div>
+<section class="stage">
+<figure><figcaption><span>Original</span><strong id="original"></strong></figcaption><a class="large" id="linkA" target="_blank" rel="noopener"><img id="a" alt="Original model"></a></figure>
+<figure><figcaption><span id="label"></span><strong id="reduced"></strong></figcaption><a class="large" id="linkB" target="_blank" rel="noopener"><img id="b" alt="Candidate model"></a></figure>
+</section>
+<figure class="compare"><figcaption><span>Original</span><span id="label2"></span></figcaption>
+<div class="stack large" id="swipe" tabindex="0" role="slider" aria-label="Original visible percentage" aria-valuemin="0" aria-valuemax="100" style="--split:50%"><img id="under" alt=""><img id="over" alt=""><div id="curtain"></div></div></figure>
+<section class="stats" aria-live="polite">
+<div><small>Triangles removed</small><strong id="saved"></strong></div>
+<div><small>Silhouette overlap</small><strong id="iou"></strong></div>
+<div><small>Mean RGB error / 255</small><strong id="mae"></strong></div>
+<div><small>Pixels above 8 levels</small><strong id="strong"></strong></div>
+</section>
+<div class="foot"><p id="note"></p>
+<details><summary>How to read this comparison</summary>
+<p>Each pair uses matching WebGL 2 settings, bone transforms, facial weights and camera. Click either image to see native pixels. In Wipe mode, drag the line or use the arrow keys.</p>
+<p>Metrics count the union of both character silhouettes. Mean RGB error uses a midgray backdrop wherever only one actor covers a pixel. The last metric counts pixels where any color channel changes by more than 8 levels. Silhouette overlap is intersection divided by union.</p>
+<p>These are workshop renders of the gameplay GLBs. Lighting and edge treatment can differ in the game. The distance profile is intentionally shown at the same magnification to expose small differences.</p>
+</details></div></main>
+<script>
+const data=/* REPORT */;
+const $=id=>document.getElementById(id);
+const names={front:'Front',face:'Face',blink:'Blink',wink:'Wink',profile:'Profile',wave:'Wave',squat:'Squat',seated:'Seated',walk:'Walk',turn:'Turn',back:'Back'};
+const state={actor:'violeta',profile:'candidate',mode:'pair'};
+const fmt=x=>x.toLocaleString('en-US');
+for(const [id,name] of Object.entries(names))$('view').add(new Option(name,id));
+function render(){
+ for(const k of Object.keys(state))for(const btn of $(k).children)btn.setAttribute('aria-pressed',btn.dataset.id===state[k]);
+ const {actor,profile,mode}=state, model=data[actor][profile], id=$('view').value;
+ const c=model.comparisons.find(s=>s.id===id), title=({candidate:'Game',close:'Close',distance:'Distance'})[profile];
+ const face=['face','blink','wink','profile'].includes(id);
+ document.body.classList.toggle('wipe',mode==='wipe');
+ $('label').textContent=title;$('label2').textContent=title+' · '+fmt(model.after)+' triangles';
+ $('original').textContent=fmt(model.before)+' triangles';$('reduced').textContent=fmt(model.after)+' triangles';
+ $('under').src=$('a').src=$('linkA').href=actor+'/reference/'+id+'.png';
+ $('over').src=$('b').src=$('linkB').href=actor+'/'+profile+'/'+id+'.png';
+ $('saved').textContent=(model.reduction*100).toFixed(2)+'%';$('iou').textContent=(c.silhouetteIoU*100).toFixed(3)+'%';
+ $('mae').textContent=c.meanAbsoluteError.toFixed(3);
+ $('strong').textContent=(c.above8/c.union*100).toFixed(3)+'%';
+ $('note').textContent=(face?'560 × 560':'640 × 960')+' px · '+fmt(c.union)+' character pixels. '+(c.changed?fmt(c.changed)+' pixels changed, including '+fmt(c.lost+c.gained)+' at the silhouette.':'The two captures match pixel for pixel.')+' '+(mode==='wipe'?'Drag the divider to compare.':'Click an image for its full resolution.');
+}
+for(const k of Object.keys(state))for(const btn of $(k).children)btn.onclick=()=>{state[k]=btn.dataset.id;render()};
+$('view').onchange=render;
+function step(d){const v=$('view');v.selectedIndex=(v.selectedIndex+d+v.length)%v.length;render()}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+const swipe=$('swipe');let fraction=50;
+function update(x){fraction=Math.max(0,Math.min(x,100));swipe.style.setProperty('--split',fraction+'%');swipe.setAttribute('aria-valuenow',Math.round(fraction))}
+function drag(e){const box=swipe.getBoundingClientRect();update(100*(e.clientX-box.left)/box.width)}
+swipe.onpointerdown=e=>{swipe.setPointerCapture(e.pointerId);drag(e)};
+swipe.onpointermove=e=>{if(swipe.hasPointerCapture(e.pointerId))drag(e)};
+swipe.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();update(fraction+(e.key==='ArrowRight'?4:-4))}};
+update(50);render();
+</script></body></html>

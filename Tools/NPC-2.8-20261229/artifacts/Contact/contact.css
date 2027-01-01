@@ -1,0 +1,11 @@
+#avatar{height:auto;max-height:100%;width:auto;max-width:100%;object-fit:contain;cursor:grab;touch-action:none}
+#avatar:active{cursor:grabbing}
+#axes label{justify-content:space-between;margin:.55em 0}
+#axes input{width:62%;accent-color:var(--mint)}#y{direction:rtl}
+#axes{padding:1px 0}#reactions button:last-child{grid-column:1/-1}
+aside{width:415px;max-width:47%;padding-top:19px}
+#center,#restore{font-size:12px;padding:6px 10px;white-space:nowrap}
+#drift{font-family:inherit}
+#reactions button{padding:8px 10px}.row{margin:11px 0}.lower{margin-bottom:12px}
+@media(max-width:700px){aside{width:auto;max-width:none}}
+@media(max-height:750px){aside{padding:12px 19px}#reactions button{padding:5px 10px}.row{margin:8px 0}#axes label{margin:.3em 0}.lower{padding-top:9px}}

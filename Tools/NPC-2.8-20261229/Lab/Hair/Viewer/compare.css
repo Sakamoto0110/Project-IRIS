@@ -1,0 +1,27 @@
+.hairToolbar,.hairSwitch{display:flex;align-items:center}
+.hairToolbar{gap:12px;white-space:nowrap}
+.hairToolbar>span:first-child{font-size:13px;color:var(--soft);font-weight:550}
+.hairSwitch{padding:3px;gap:3px;border:1px solid #43585a;border-radius:11px;background:#182527}
+.hairSwitch button{padding:8px 17px;border:none;border-radius:7px;min-width:80px;background:none;color:#bccac9;transition:background-color .1s, color .1s}
+.hairSwitch button:hover{color:#fff;background:#28423d}
+.hairSwitch button[aria-pressed=true]{color:#143a32;background:var(--mint);font-weight:660}
+.hairSwitch #before[aria-pressed=true]{color:#472f21;background:#f4c9a9}
+#save{min-width:134px}
+#save:disabled{background:#1b282c;color:#adbbbe;border:1px dashed #526366;cursor:default}
+.assist{height:1px;width:1px;position:absolute;white-space:nowrap;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:959px){.head .subtitle{display:none}.head>.spacer.fill{display:none}}
+@media(max-width:710px){.hairToolbar>span:first-child{display:none}.hairSwitch button{min-width:64px;padding:8px 9px}#save{min-width:120px}}
+@media(max-width:591px){
+ .head{height:auto;padding:8px 0 10px;display:grid;align-items:center;gap:8px;grid-template-columns:1fr auto auto}
+ .head .spacer{display:none}.head .brand{gap:5px}.head .brand span{display:none}
+ .hairToolbar{grid-row:2;grid-column:1/-1;gap:16px}
+ .hairToolbar>span:first-child{display:block;padding-left:6px}
+ .hairSwitch{flex:1}.hairSwitch button{flex:1;min-height:31px}
+ .head button{font-size:12px}
+ .topline{gap:4px;left:7px;right:7px}
+ #views button{padding:7px 5px}
+}
+@media(max-width:384px){
+ .head button:not(.hairSwitch button){padding:8px 5px}#save{min-width:111px}.head .brand svg{width:24px}
+ .group:not(.zoom) button,#views button{padding:7px 4px;font-size:11px}
+}

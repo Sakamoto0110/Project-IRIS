@@ -1,0 +1,19 @@
+.hairBox{background:linear-gradient(118deg,#20312e,#192427 80%)}
+.hairBox .labelrow{margin-bottom:9px}
+.hairRange{display:grid;grid-template-columns:77px minmax(0,1fr) 54px;align-items:center;gap:6px;padding:2px 0}
+.hairRange output{font-size:12px;white-space:nowrap}
+.hairRange input{min-width:0}
+.hairRange:has(input:disabled) label,.hairRange:has(input:disabled) output{color:var(--soft)}
+#hairActive{display:flex;align-items:center;gap:7px;background:transparent;color:var(--soft);border:0;font-size:12px;padding:5px 0}
+#hairActive .track{display:flex;height:17px;width:29px;background:#495e64;padding:3px;border-radius:10px}
+#hairActive .track:before{content:"";display:block;width:11px;height:11px;border-radius:50%;background:#fff}
+#hairActive[aria-pressed=true]{color:var(--mint)}
+#hairActive[aria-pressed=true] .track{background:var(--mint)}
+#hairActive[aria-pressed=true] .track:before{background:#14322d;transform:translateX(12px)}
+.hairDemo{display:flex;align-items:center;justify-content:space-between;margin-top:9px;gap:16px}
+#sway{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:7px 10px;border-color:#497f6f;background:#243e38;color:var(--mint);font-size:12.5px;flex:1}
+#sway:hover{color:#d4fff0;background:#305149}
+#sway:disabled{color:#a7cdc2}
+.hairBox button:disabled,.hairBox input:disabled{cursor:default}
+#hairReset:disabled{color:#87989a;text-decoration:none}
+@media(min-width:581px) and (max-width:789px){.hairBox{grid-column:1/-1}.hairBox .hairDemo{max-width:350px}}

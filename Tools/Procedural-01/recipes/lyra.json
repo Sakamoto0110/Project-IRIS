@@ -1,0 +1,19 @@
+{
+  "id": "lyra",
+  "seed": 1741,
+  "hairStyle": "ponytail",
+  "outfit": "flight",
+  "heightCm": 182,
+  "build": 1.035,
+  "faceWidth": 0.95,
+  "eyeSize": 0.93,
+  "earSize": 1.12,
+  "tailLength": 1.16,
+  "hair": "#254267",
+  "eyes": "#e2a44b",
+  "skin": "#ecb490",
+  "fur": "#253554",
+  "top": "#325477",
+  "bottom": "#222940",
+  "accent": "#f4b243"
+}

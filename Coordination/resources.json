@@ -1,0 +1,168 @@
+{
+  "schema": "iris.resources/1",
+  "providers": {
+    "openai": {
+      "availability": "unknown",
+      "availabilitySource": "No local observation.",
+      "use": "paused",
+      "useSource": "Default on a new checkout.",
+      "balance": null,
+      "reference": "https://platform.openai.com/settings/organization/billing/overview",
+      "scope": "The owner manages shared credit locally. Every paid operation needs a separate owner request."
+    }
+  },
+  "tools": {
+    "git": {
+      "label": "Git",
+      "command": "git",
+      "purpose": "Use the registered checkout for each repository. Remote publication is independent."
+    },
+    "powershell": {
+      "label": "PowerShell 7",
+      "command": "pwsh"
+    },
+    "dotnet": {
+      "label": ".NET SDK",
+      "command": "dotnet"
+    },
+    "python": {
+      "label": "Python 3",
+      "command": "python"
+    },
+    "pillow": {
+      "label": "Pillow",
+      "module": "PIL",
+      "purpose": "Read the transparent originals used in body fitting."
+    },
+    "node": {
+      "label": "Node.js",
+      "command": "node",
+      "purpose": "Preview and geometry checks where the tool is on PATH."
+    },
+    "browser": {
+      "label": "Local browser",
+      "manual": "Inspect the local gallery and confirm the selected study opens."
+    },
+    "webgl": {
+      "label": "WebGL 2",
+      "manual": "Check the browser and GPU when opening a model. The pilot pages loaded in the previous local review."
+    },
+    "blender": {
+      "label": "Blender 5.3",
+      "path": "programs/Blender Foundation/Blender 5.3/blender.exe"
+    },
+    "realesrgan": {
+      "label": "Real-ESRGAN NCNN Vulkan",
+      "path": "dev/CatgirlsWorkspace/CatgirlsStudio/tools/bin/realesrgan-ncnn-vulkan/realesrgan-ncnn-vulkan.exe",
+      "purpose": "Local enlargement. Preserve the original for measurements."
+    },
+    "meshoptimizer": {
+      "label": "meshoptimizer",
+      "path": "iris/Tools/Procedural-01/optimization/vendor/meshoptimizer/meshopt_simplifier.js",
+      "purpose": "Offline geometry profiles."
+    },
+    "cmake": {
+      "label": "Visual Studio CMake",
+      "path": "programs/Microsoft Visual Studio/18/Community/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe"
+    },
+    "msvc": {
+      "label": "Visual Studio C++ compiler",
+      "path": "programs/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe",
+      "purpose": "Presence is separate from activation of a compatible build environment."
+    },
+    "pixie-toolchain": {
+      "label": "Pixie MSVC 19.52.37029 with CMake and Ninja",
+      "paths": [
+        "dev/PixieEngineWorkspace/PixieEngine/.local/msvc-14.52.37029/pixie-msvc.cmake",
+        "dev/PixieEngineWorkspace/PixieEngine/.local/msvc-14.52.37029/tools/CMake/bin/cmake.exe",
+        "dev/PixieEngineWorkspace/PixieEngine/.local/msvc-14.52.37029/tools/Ninja/ninja.exe",
+        "dev/PixieEngineWorkspace/PixieEngine/.local/msvc-14.52.37029/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe"
+      ]
+    },
+    "graph-sdk": {
+      "label": "CatgirlEngine 0.2.0.0 ABI 1",
+      "path": "dev/CatgirlsWorkspace/SDKs/CatgirlEngine/0.2.0.0/manifest.json"
+    },
+    "scene-catalog": {
+      "label": "CatgirlEngine scene catalog 2.5.2",
+      "path": "dev/CatgirlsWorkspace/SDKs/CatgirlEngine/catalogs/2.5.2/manifest.json",
+      "purpose": "Distinct from Studio character catalogs."
+    },
+    "pixie-calibrator": {
+      "label": "Pixie SDK for CatgirlsCalibrator",
+      "path": "dev/CatgirlsWorkspace/SDKs/PixieEngine/0.6.0.0/4b08aa27-8388b311/sdk.json",
+      "selector": "dev/CatgirlsWorkspace/CatgirlsCalibrator/config/baseline.json"
+    },
+    "pixie-editor": {
+      "label": "Pixie SDK in the Editor workspace composition",
+      "path": "dev/PixieEngineWorkspace/SDKs/public/0.6.0.0/1db5853b-2024e298/sdk.json"
+    },
+    "pixie-lumen": {
+      "label": "Lumen local-development SDK",
+      "path": "dev/PixieEngineWorkspace/SDKs/internal/0.8.0.0/02eb730c-a13127e0/sdk.json",
+      "selector": "dev/Lumen/.pixie-code/sdk.json",
+      "purpose": "Private development only."
+    },
+    "pixie-shipping": {
+      "label": "Pixie public authoring SDK and matching exporter",
+      "manual": "Resolve the public SDK identity and its paired exporter for this release in an isolated copy. A private development SDK cannot serve as shipping evidence."
+    },
+    "vdr": {
+      "label": "Shared asset lookup",
+      "path": "dev/.resources/vdr.cmd",
+      "purpose": "Read dev/AGENTS.md for shared asset requests. Use aliases. Shared icons and logos remain in their own repository."
+    },
+    "openai-images": {
+      "label": "OpenAI Images generation and editing",
+      "provider": "openai",
+      "purpose": "Paid, external. A positive amount is only an observation. Follow the current owner instruction for dispatch."
+    }
+  },
+  "sharedTools": [
+    "vdr"
+  ],
+  "disabledTools": [],
+  "disabledByProject": {},
+  "artifacts": {
+    "female-originals": {
+      "path": "pictures/Catgirls/Iris/Iris-Base/isolation/resultados-revisados.csv",
+      "description": "Selected female images and manifests, including reviewed replacements."
+    },
+    "male-originals": {
+      "path": "pictures/Catgirls/Iris/Iris-Base/isolation-male/results.csv",
+      "description": "Selected male images and manifests."
+    },
+    "body-studies": {
+      "path": "pictures/Catgirls/Iris/Iris-Base/calibration/evidence/validation.json",
+      "description": "Offline pilot fit, shape controls and validation. Authoring only."
+    },
+    "2d-study": {
+      "path": "pictures/Catgirls/Iris/NPC-2.8-20261229/artifacts/Actor/index.html",
+      "description": "2D expression study. No Lumen portrait delivery confirmed."
+    },
+    "workshop-catalog": {
+      "path": "iris/Tools/Procedural-01/recipes/catalog-source.json",
+      "description": "Studio options used by the workshop."
+    },
+    "violeta-study": {
+      "path": "pictures/Catgirls/Iris/Procedural-01/artifacts/violeta-api/actor.glb",
+      "description": "Editable source has a separate study skeleton. Do not install this GLB as a gameplay export."
+    },
+    "violeta-package": {
+      "path": "pictures/Catgirls/Iris/Procedural-01/artifacts/violeta-api/violeta-api-pixie.zip",
+      "description": "Transport archive for the verified gameplay pair."
+    },
+    "lumen-player": {
+      "path": "dev/Lumen/assets/npcs/violeta-api/gameplay.json",
+      "description": "Runtime mapping and model digest for Violeta."
+    },
+    "lumen-companion": {
+      "path": "dev/Lumen/assets/npcs/iris-gameplay/Iris-gameplay.json",
+      "description": "Iris companion. Historical mapping follows its own naming convention."
+    },
+    "titan-source": {
+      "path": "dev/Lumen/gdd/Autoria/Intermediates/INDEX.md",
+      "description": "Lumen owns its design and ship authoring sources."
+    }
+  }
+}

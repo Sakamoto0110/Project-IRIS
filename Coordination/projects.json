@@ -1,0 +1,238 @@
+{
+  "schema": "iris.projects/1",
+  "reviewDate": "2026-12-30",
+  "coordinator": {
+    "owner": "Project owner",
+    "operator": "Codex in the active conversation",
+    "execution": "On demand. The owner sets scope and resources. Codex resolves inputs, routes work, checks results and reports gaps. No background agent or cross-project credentials are installed.",
+    "governance": "VAW coordinates member projects within their checkouts. Iris has a separate private repository. Operational state stays local."
+  },
+  "workspaces": {
+    "catgirls-workspace": {
+      "root": "dev/CatgirlsWorkspace",
+      "contract": "workplace.json",
+      "composition": "composition.json"
+    },
+    "void-workplace": {
+      "root": "dev/PixieEngineWorkspace",
+      "contract": "workplace.json",
+      "composition": "composition.json"
+    }
+  },
+  "projects": {
+    "vaw": {
+      "label": "Void Agent Workplace",
+      "root": "dev/VAW",
+      "role": "Private, reusable governance. Supplies project profiles and local agent tooling. Has no ownership of Iris documents.",
+      "anchor": "README.md",
+      "tools": [
+        "git",
+        "powershell",
+        "python"
+      ]
+    },
+    "catgirls-engine": {
+      "label": "CatgirlsEngine",
+      "root": "dev/CatgirlsWorkspace/CatgirlsEngine",
+      "role": "Produces the CatgirlEngine graph SDK, graph validation and scene selection.",
+      "anchor": "README.md",
+      "workspace": "catgirls-workspace",
+      "tools": [
+        "git",
+        "powershell",
+        "cmake",
+        "msvc",
+        "graph-sdk"
+      ]
+    },
+    "catgirls-cli": {
+      "label": "CatgirlsCLI",
+      "root": "dev/CatgirlsWorkspace/CatgirlsCLI",
+      "role": "Runs graph operations and supplies the CLI staged by Calibrator.",
+      "anchor": "README.md",
+      "workspace": "catgirls-workspace",
+      "tools": [
+        "git",
+        "powershell",
+        "cmake",
+        "msvc",
+        "graph-sdk"
+      ]
+    },
+    "catgirls-calibrator": {
+      "label": "CatgirlsCalibrator",
+      "root": "dev/CatgirlsWorkspace/CatgirlsCalibrator",
+      "role": "Explores graph and scene data against its own Pixie baseline. Iris body fitting lives separately.",
+      "anchor": "README.md",
+      "workspace": "catgirls-workspace",
+      "tools": [
+        "git",
+        "powershell",
+        "python",
+        "cmake",
+        "msvc",
+        "graph-sdk",
+        "pixie-calibrator"
+      ]
+    },
+    "catgirls-studio": {
+      "label": "CatgirlsStudio",
+      "root": "dev/CatgirlsWorkspace/CatgirlsStudio",
+      "role": "Owns character catalog choices, prompt construction, image generation, receipts and optional upscaling.",
+      "anchor": "README.md",
+      "workspace": "catgirls-workspace",
+      "tools": [
+        "git",
+        "powershell",
+        "dotnet",
+        "graph-sdk",
+        "scene-catalog",
+        "realesrgan",
+        "openai-images"
+      ]
+    },
+    "npc-lab": {
+      "label": "NPC 2.8 study",
+      "root": "iris/Tools/NPC-2.8-20261229",
+      "role": "Retains the A09 image study, 2D experiments and original rig research. Historical runner uses Studio sources.",
+      "anchor": "README.md",
+      "tools": [
+        "dotnet",
+        "python",
+        "blender",
+        "browser",
+        "realesrgan",
+        "openai-images"
+      ]
+    },
+    "workshop": {
+      "label": "Iris character workshop",
+      "root": "iris/Tools/Procedural-01",
+      "role": "Produces editable characters, offline previews, optimized geometry and the Pixie gameplay pair.",
+      "anchor": "generate.py",
+      "tools": [
+        "python",
+        "blender",
+        "node",
+        "webgl",
+        "meshoptimizer",
+        "powershell"
+      ]
+    },
+    "body-fit": {
+      "label": "Iris body calibration",
+      "root": "iris/Tools/Iris-Base",
+      "role": "Fits two body pilots to isolated originals and measures shape changes. Outputs remain authoring studies.",
+      "anchor": "calibration/scripts/measure.py",
+      "tools": [
+        "python",
+        "pillow",
+        "blender",
+        "webgl"
+      ]
+    },
+    "pixieengine": {
+      "label": "PixieEngine",
+      "root": "dev/PixieEngineWorkspace/PixieEngine",
+      "role": "Owns the runtime, SDK contracts, packaging tools and native model loading.",
+      "anchor": "README.md",
+      "workspace": "void-workplace",
+      "tools": [
+        "git",
+        "powershell",
+        "python",
+        "pixie-toolchain"
+      ]
+    },
+    "pixielib": {
+      "label": "PixieLib",
+      "root": "dev/PixieEngineWorkspace/PixieLib",
+      "role": "Provides native math and managed packages. The managed package is used by PixieInspector.",
+      "anchor": "README.md",
+      "workspace": "void-workplace",
+      "tools": [
+        "git",
+        "powershell",
+        "dotnet",
+        "cmake",
+        "msvc"
+      ]
+    },
+    "pixieinspector": {
+      "label": "PixieInspector",
+      "root": "dev/PixieEngineWorkspace/PixieInspector",
+      "role": "Provides .NET inspection and ImGui integration to the editor.",
+      "anchor": "README.md",
+      "workspace": "void-workplace",
+      "tools": [
+        "git",
+        "powershell",
+        "dotnet"
+      ]
+    },
+    "pixieeditor": {
+      "label": "PixieEditor",
+      "root": "dev/PixieEngineWorkspace/PixieEditor",
+      "role": "Owns authoring UX and editor integration with the selected engine SDK and inspector.",
+      "anchor": "README.md",
+      "workspace": "void-workplace",
+      "tools": [
+        "git",
+        "powershell",
+        "dotnet",
+        "pixie-editor"
+      ]
+    },
+    "lumen": {
+      "label": "Lumen",
+      "root": "dev/Lumen",
+      "role": "Owns the game, Titan assets, cast selection, controller, visual checks and exported-game acceptance.",
+      "anchor": "README.md",
+      "tools": [
+        "git",
+        "powershell",
+        "python",
+        "blender",
+        "pixie-toolchain",
+        "pixie-lumen",
+        "pixie-shipping"
+      ]
+    },
+    "nekolib": {
+      "label": "NekoLib",
+      "root": "dev/NekoLib",
+      "role": "Related .NET libraries. A historical PixieLib compatibility note is the only link recorded here. No current integration inferred.",
+      "anchor": "README.md",
+      "tools": [
+        "git",
+        "dotnet"
+      ],
+      "status": "context-only"
+    },
+    "isolation": {
+      "label": "Iris isolation tools",
+      "root": "iris/Tools/Isolation",
+      "role": "Plans single-variable cohorts, validates selections, and reviews the original studies. Submission and upscaling are separate operations.",
+      "anchor": "female/verify/Program.cs",
+      "tools": [
+        "dotnet",
+        "python",
+        "powershell",
+        "pillow",
+        "realesrgan",
+        "openai-images"
+      ]
+    },
+    "materials": {
+      "label": "Iris material workshop",
+      "root": "iris/Tools/Materials-01",
+      "role": "Bakes tileable material maps, checks exports and prepares local previews.",
+      "anchor": "generator/bake.py",
+      "tools": [
+        "python",
+        "blender",
+        "webgl"
+      ]
+    }
+  }
+}

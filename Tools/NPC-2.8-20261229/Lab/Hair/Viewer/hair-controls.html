@@ -1,0 +1,23 @@
+<section class="hairBox" aria-labelledby="hairLabel">
+  <div class="labelrow">
+   <h2 id="hairLabel">Cabelo</h2>
+   <button id="hairActive" type="button" aria-pressed="true" title="Ligar ou desligar a resposta do cabelo ao movimento"><span class="track" aria-hidden="true"></span><span>Ativo</span></button>
+  </div>
+  <div class="hairRange">
+   <label for="hairAmount">Movimento</label>
+   <input id="hairAmount" type="range" min="0" max="1.5" step="0.01" value="1" title="Ajuste a intensidade. Clique duas vezes para voltar a 100%.">
+   <output id="hairAmountValue" for="hairAmount">100%</output>
+  </div>
+  <div class="hairRange">
+   <label for="hairWind">Vento</label>
+   <input id="hairWind" type="range" min="-1" max="1" step="0.01" value="0" title="Mude o sentido e a força. Clique duas vezes para zerar.">
+   <output id="hairWindValue" for="hairWind">0%</output>
+  </div>
+  <div class="hairDemo">
+   <button id="sway" type="button" title="Girar e inclinar a cabeça brevemente sem alterar os ajustes">
+    <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12C3 5 13 2 18 10M2 8v4h4M14 10h4V6M6 15q4 2 8 0"/></svg>
+    <span>Balançar</span>
+   </button>
+   <button id="hairReset" type="button" class="reset" title="Ativar o cabelo, restaurar o movimento e desligar o vento">Restaurar</button>
+  </div>
+</section>

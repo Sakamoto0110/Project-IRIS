@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; connect-src 'none'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>Iris · Reações ao vivo</title>
+<link rel="stylesheet" href="actor.css">
+</head>
+<body>
+<header><strong>Iris <i>•</i> Reações</strong><div><span>Teste local · sem áudio</span><a href="../Iris/index.html">Abrir editor ↗</a></div></header>
+<main>
+ <section id="frame">
+  <canvas id="avatar" width="1024" height="1536" aria-label="Iris segue o ponteiro"></canvas>
+  <div class="toolbar"><button id="fit">Corpo inteiro</button><button id="back">Estúdio</button><button id="pause">Pausar</button></div>
+  <div id="line" aria-live="polite" hidden></div>
+  <div id="preload">Carregando a Iris…</div>
+ </section>
+ <aside>
+  <h1>Direção em tempo real</h1>
+  <p>Mova o ponteiro pelo palco para guiar o olhar. A cabeça acompanha os olhos com um pequeno atraso.</p>
+  <div class="row"><select id="wardrobe" aria-label="Figurino"><option value="base">Camiseta · A09</option><option value="sage">Moletom sálvia</option><option value="pajamas">Pijama azul</option></select><label><input type="checkbox" id="follow" checked> Seguir olhar</label></div>
+  <h2>Reação</h2><div id="reactions"></div>
+  <p id="hint"></p>
+  <div class="row"><h2>Fala simulada</h2><output id="phoneme">Repouso</output></div>
+  <textarea rows="2" id="text" maxlength="320" aria-label="Texto para a boca">Oi! Tudo bem por aí? Eu sou a Iris.</textarea>
+  <div class="row"><button id="speak" class="accent">Interpretar texto</button><label id="speedBox">Ritmo <input type="range" id="speed" min=".55" max="1.8" step=".05" value="1"></label></div>
+  <p>As letras sugerem formas de boca. Funciona sem microfone, voz ou envio de dados.</p>
+  <div class="row lower"><button id="save">Salvar pose JSON</button><button id="savePng">PNG transparente</button></div>
+  <div id="details" aria-live="off"></div>
+ </aside>
+</main>
+<script src="../Iris/assets/bundle.js"></script>
+<script src="../Iris/lib/kinematics.js"></script><script src="../Iris/lib/anchors.js"></script>
+<script src="../Iris/lib/hands.js"></script><script src="../Iris/lib/face.js"></script>
+<script src="../Iris/lib/turn.js"></script><script src="../Iris/lib/rig.js"></script>
+<script src="behavior.js"></script><script src="actor.js"></script>
+</body>
+</html>

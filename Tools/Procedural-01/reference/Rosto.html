@@ -1,0 +1,33 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Violeta · Proporções do rosto</title>
+<style>
+:root{color-scheme:dark;--ink:#f5f1fe;--sub:#b9b2cb;--violet:#d1bbff}
+*{box-sizing:border-box}body{background:#17141f;color:var(--ink);font:15px system-ui;margin:0}main{margin:3vh auto;width:min(96%,1320px)}header{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}h1{font-size:24px;margin:0;font-weight:640}h1 span,p,small{color:var(--sub);font-weight:400}button{color:var(--ink);background:#31293f;padding:10px 14px;border:1px solid #534566;border-radius:9px;cursor:pointer;font:inherit}button[aria-pressed=true]{color:#211633;background:var(--violet)}section{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:21px 0 15px}article{background:#292433;border-radius:14px;border:1px solid #463958;overflow:hidden}article b{display:block;padding:13px 16px;font-weight:580}article:last-child b{color:var(--violet)}.photo{display:block;position:relative;aspect-ratio:.89;background:#d4cfda;overflow:hidden}.photo img{position:absolute;max-width:none}.align .photo:before,.align .photo:after{content:"";position:absolute;z-index:2;pointer-events:none;left:0;right:0;top:54%;height:1px;background:#a73354aa}.align .photo:after{top:82.32%}p{margin:10px 0;font-size:14px;line-height:1.55}a{color:var(--violet)}@media(max-width:800px){section{gap:4px}article b{padding:8px;font-size:12px}.photo{aspect-ratio:.78}header h1{font-size:19px}}
+.align .photo:before{top:45%}.align .photo:after{top:var(--chin,82.7%)}.photo{background:#d5d0db}
+</style>
+<main>
+<header><h1>Violeta <span> / Proporções do rosto</span></h1><button aria-pressed="false">Guias dos olhos e do queixo</button></header>
+<section>
+<article><b>3D anterior</b><a class="photo" href="../evidence/chin/before/face.png" data-frame="300.5 350 146 602"><img alt="Rosto antes do ajuste das bochechas e do queixo"></a></article>
+<article><b>Referência da API</b><a class="photo" href="Sunburst/violeta-amethyst-up-2x-tta.png" data-frame="1024 359 146 2048"><img alt="Detalhe de Violeta na referência ampliada"></a></article>
+<article><b>3D ajustado</b><a class="photo" href="../artifacts/violeta-api/face.png" data-frame="300.5 350 146 602"><img alt="Rosto do modelo ajustado"></a></article>
+</section>
+<p>As três vistas são frontais, com a mesma distância entre as pupilas na tela. A segunda guia marca a altura do queixo na ilustração. Clique em uma vista para abrir o arquivo original.</p>
+<p><a href="Comparar.html">Comparar o uniforme</a>　 <a href="../artifacts/violeta-api/pose.html">Testar as expressões em 3D</a></p>
+</main>
+<script>
+for(const frame of document.querySelectorAll('.photo')){
+ const [x,y,d,width]=frame.dataset.frame.split(' ').map(Number);
+ const img=frame.firstElementChild;img.src=frame.href;img.style.width=100*width*.36/d+'%';
+ img.style.left=(50-36*x/d)+'%';img.style.top='45%';
+ img.style.transform='translateY('+(-100*y/(width===2048?3072:width))+'%)';
+}
+const button=document.querySelector('button');
+function guides(){
+ const section=document.querySelector('section');
+ const frame=document.querySelector('.photo'),r=frame.getBoundingClientRect();
+ section.style.setProperty('--chin',(45+100*.36*r.width/r.height*86/73)+'%');
+}
+addEventListener('resize',guides);guides();
+button.onclick=()=>button.setAttribute('aria-pressed',document.querySelector('section').classList.toggle('align'));
+</script></html>

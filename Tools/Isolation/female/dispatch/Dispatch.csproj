@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <UseImages>true</UseImages>
+  </PropertyGroup>
+  <Import Project="../../Studio.targets" />
+</Project>

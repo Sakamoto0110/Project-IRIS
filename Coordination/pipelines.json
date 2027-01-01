@@ -1,0 +1,299 @@
+{
+  "schema": "iris.pipelines/1",
+  "pipelines": {
+    "image-batch": {
+      "goal": "Produce a new set of original references.",
+      "stage": "documented",
+      "steps": [
+        {
+          "project": "catgirls-studio",
+          "action": "Plan the selection, quantity and estimated cost offline. Reuse matching approved originals first.",
+          "tools": [
+            "graph-sdk",
+            "dotnet"
+          ],
+          "inputs": []
+        },
+        {
+          "project": "catgirls-studio",
+          "action": "Only run the requested paid generation or edit within the owner's current scope. Keep the original, manifest and request-level usage.",
+          "tools": [
+            "openai-images"
+          ],
+          "inputs": []
+        }
+      ],
+      "acceptance": "Verify returned files and failed attempts separately. The receipt estimates are independent of the organization balance."
+    },
+    "upscale": {
+      "goal": "Enlarge a selected Studio original offline.",
+      "stage": "documented",
+      "steps": [
+        {
+          "project": "catgirls-studio",
+          "action": "Use the selected factor and TTA setting, preserving the original PNG and its receipt.",
+          "tools": [
+            "realesrgan"
+          ],
+          "inputs": []
+        }
+      ],
+      "acceptance": "Check dimensions and edges against the original alpha channel. Keep the output as a derivative."
+    },
+    "graph-review": {
+      "goal": "Inspect the Studio catalog in the graph explorer.",
+      "stage": "documented",
+      "steps": [
+        {
+          "project": "catgirls-engine",
+          "action": "Identify the approved graph package and ABI.",
+          "tools": [
+            "graph-sdk"
+          ],
+          "inputs": []
+        },
+        {
+          "project": "catgirls-cli",
+          "action": "Build the matching scene executable for staging.",
+          "tools": [
+            "graph-sdk",
+            "cmake",
+            "msvc"
+          ],
+          "inputs": []
+        },
+        {
+          "project": "catgirls-calibrator",
+          "action": "Validate the selector and launch Explorer with the staged CLI and local Pixie baseline.",
+          "tools": [
+            "python",
+            "powershell",
+            "graph-sdk",
+            "pixie-calibrator"
+          ],
+          "inputs": []
+        }
+      ],
+      "acceptance": "Confirm the loaded SDK identity, selected catalog and CLI agree. This operation is unrelated to pilot anatomy."
+    },
+    "body-fit": {
+      "goal": "Rebuild the current male and female authoring pilots offline.",
+      "stage": "documented",
+      "steps": [
+        {
+          "project": "body-fit",
+          "action": "Validate selected originals and their receipts, then measure the two cohorts.",
+          "tools": [
+            "python",
+            "pillow"
+          ],
+          "inputs": [
+            "female-originals",
+            "male-originals"
+          ]
+        },
+        {
+          "project": "workshop",
+          "action": "Supply the shared generator, rig and pose viewer from the local workshop.",
+          "tools": [
+            "blender",
+            "python"
+          ],
+          "inputs": []
+        },
+        {
+          "project": "body-fit",
+          "action": "Build, reopen and check the neutral pair and isolated options. Inspect silhouette overlays.",
+          "tools": [
+            "blender",
+            "python",
+            "pillow",
+            "webgl"
+          ],
+          "inputs": []
+        }
+      ],
+      "acceptance": "Review the local calibration report and deviations. Body study GLBs do not fulfill the Lumen actor contract."
+    },
+    "actor-delivery": {
+      "goal": "Prepare a gameplay actor from an approved workshop study. Violeta is the reference case.",
+      "stage": "documented",
+      "steps": [
+        {
+          "project": "workshop",
+          "action": "Verify the study, its archive and recipe. Confirm the actor ID and any changes to copied motion routines.",
+          "tools": [
+            "python"
+          ],
+          "inputs": [
+            "violeta-study"
+          ]
+        },
+        {
+          "project": "workshop",
+          "action": "Bake and verify each runtime file and the matching transport ZIP.",
+          "tools": [
+            "python",
+            "blender"
+          ],
+          "inputs": []
+        },
+        {
+          "project": "lumen",
+          "action": "Verify the selected archive before installing its two runtime files. Preserve conflicts. Check actor selection and the local SDK.",
+          "tools": [
+            "python",
+            "pixie-lumen"
+          ],
+          "inputs": [
+            "violeta-package"
+          ]
+        },
+        {
+          "project": "lumen",
+          "action": "Build the selected game configuration. Inspect the live actor, gaze, texture, turn, gesture and mirror.",
+          "tools": [
+            "pixie-toolchain",
+            "pixie-lumen"
+          ],
+          "inputs": [
+            "lumen-player",
+            "lumen-companion"
+          ]
+        }
+      ],
+      "acceptance": "Record package integrity, installation, cast selection and visual acceptance separately. Keep work files outside the game package."
+    },
+    "geometry": {
+      "goal": "Evaluate a geometry profile against a known character.",
+      "stage": "documented",
+      "steps": [
+        {
+          "project": "workshop",
+          "action": "Use a separate output folder and compare matching poses, weights and textures.",
+          "tools": [
+            "blender",
+            "node",
+            "meshoptimizer"
+          ],
+          "inputs": [
+            "lumen-player"
+          ]
+        },
+        {
+          "project": "lumen",
+          "action": "Measure the approved candidate in game with the same camera and graphics settings.",
+          "tools": [
+            "pixie-lumen",
+            "python"
+          ],
+          "inputs": []
+        }
+      ],
+      "acceptance": "Keep the source intact. Report visible shape errors and performance separately."
+    },
+    "lumen-dev": {
+      "goal": "Check a change in the private development player.",
+      "stage": "documented",
+      "steps": [
+        {
+          "project": "pixieengine",
+          "action": "Identify the development SDK produced by the matching native toolchain.",
+          "tools": [
+            "pixie-toolchain"
+          ],
+          "inputs": []
+        },
+        {
+          "project": "lumen",
+          "action": "Use the project presets and inspect the actor pair before running focused gameplay checks.",
+          "tools": [
+            "pixie-lumen",
+            "pixie-toolchain",
+            "python"
+          ],
+          "inputs": [
+            "lumen-player",
+            "lumen-companion"
+          ]
+        }
+      ],
+      "acceptance": "Report SDK identity, game configuration and results. Editor qualification and shipping remain independent."
+    },
+    "lumen-shipping": {
+      "goal": "Prepare a distinct shipping verification run.",
+      "stage": "documented",
+      "steps": [
+        {
+          "project": "lumen",
+          "action": "Select an isolated export copy and identify the matching public authoring SDK and exporter.",
+          "tools": [
+            "pixie-shipping"
+          ],
+          "inputs": []
+        },
+        {
+          "project": "lumen",
+          "action": "Check the export manifest and run the packaged game without source assets.",
+          "tools": [
+            "python",
+            "powershell"
+          ],
+          "inputs": []
+        }
+      ],
+      "acceptance": "Retain the verification report and runtime evidence. Public distribution needs its own owner instruction."
+    },
+    "hybrid-dialogue": {
+      "goal": "Research illustrated close-ups alongside animated 3D shots.",
+      "stage": "deferred",
+      "steps": [
+        {
+          "project": "npc-lab",
+          "action": "Review the existing reaction study and propose a portrait matching the active appearance.",
+          "tools": [
+            "browser"
+          ],
+          "inputs": [
+            "2d-study"
+          ]
+        },
+        {
+          "project": "lumen",
+          "action": "Compare authored 3D, illustrated and mixed shots. The runtime integration is still unverified.",
+          "tools": [
+            "pixie-lumen"
+          ],
+          "inputs": [
+            "lumen-player"
+          ]
+        }
+      ],
+      "acceptance": "Research note only. The owner deferred implementation."
+    },
+    "materials": {
+      "goal": "Produce and review the four procedural material sets offline.",
+      "stage": "documented",
+      "steps": [
+        {
+          "project": "materials",
+          "action": "Bake the maps with Blender Python and NumPy in a separate local working directory.",
+          "tools": [
+            "blender"
+          ],
+          "inputs": []
+        },
+        {
+          "project": "materials",
+          "action": "Check the files, build the viewer and inspect the four sample surfaces.",
+          "tools": [
+            "blender",
+            "webgl"
+          ],
+          "inputs": []
+        }
+      ],
+      "acceptance": "Verify map dimensions and digests and inspect seams under changing light. Consumer adoption is a separate step."
+    }
+  }
+}

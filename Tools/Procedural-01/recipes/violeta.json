@@ -1,0 +1,19 @@
+{
+  "accent": "#7A4BA3",
+  "bottom": "#4A4A52",
+  "build": 0.96,
+  "earSize": 1.0,
+  "eyeSize": 1.04,
+  "eyes": "#8A5CD6",
+  "faceWidth": 1.0,
+  "fur": "#D7DAE3",
+  "hair": "#D7DAE3",
+  "hairStyle": "ponytail",
+  "heightCm": 171,
+  "id": "violeta",
+  "outfit": "blazer",
+  "seed": 652,
+  "skin": "#F9C8AB",
+  "tailLength": 1.0,
+  "top": "#4A4A52"
+}

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'">
+<title>Iris · Estúdio de poses 3D</title>
+<style>/* __STYLE__ */</style>
+</head>
+<body>
+<header class="head">
+ <div class="brand">
+  <svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36"><path d="M5 19 3 5l10 6a15 15 0 0 1 10 0l10-6-2 14c0 7-6 13-13 13S5 26 5 19Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/><path d="M10 19q3-3 6 0m4 0q3-3 6 0m-10 4 2 2 2-2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="2"/></svg>
+  Iris <span>A09</span>
+ </div>
+ <div class="subtitle">Estúdio de poses 3D</div>
+ <div class="spacer"></div>
+ <button class="outline" id="png" title="Baixar a vista atual com transparência, sem os controles">Salvar PNG</button>
+ <button class="accent" id="save" title="Baixar a pose atual como modelo GLB com esqueleto, sem animação">Salvar pose .glb</button>
+</header>
+<main>
+ <section class="left">
+  <div class="viewport" id="view" tabindex="0" aria-label="Modelo 3D. Arraste para girar. Use a roda para aproximar ou afastar. Shift e arraste para deslocar.">
+   <canvas id="mesh"></canvas>
+   <canvas id="guides"></canvas>
+   <div class="topline">
+    <div id="views" class="group">
+     <button data-view="front">Frente</button><button class="on" data-view="turn">¾</button><button data-view="side">Perfil</button><button data-view="back">Costas</button>
+    </div>
+    <div class="group">
+     <button data-focus="face">Rosto</button><button data-focus="active">Junta</button>
+     <button data-view="fit" id="fit">Enquadrar</button>
+    </div>
+   </div>
+   <div class="viewport-bottom">
+    <div id="hint">Arraste para girar · Roda para zoom · Shift + arraste para mover</div>
+    <div class="group zoom"><button id="out" aria-label="Afastar">−</button><div id="readout">Frente</div><button id="in" aria-label="Aproximar">+</button></div>
+   </div>
+   <div id="load" role="status">Abrindo o modelo 3D local…</div>
+  </div>
+  <div class="transport">
+   <div class="line">
+    <button id="play" class="accent" aria-label="Reproduzir animação">▶ Iniciar</button>
+    <button id="previous" title="Quadro anterior" aria-label="Quadro anterior">‹</button>
+    <button id="next" title="Próximo quadro" aria-label="Próximo quadro">›</button>
+    <input id="frame" type="range" min="1" max="292" value="35" aria-label="Quadro da animação">
+    <span class="count" id="clock">035 / 292</span>
+    <select id="speed" aria-label="Velocidade de reprodução"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select>
+   </div>
+  </div>
+ </section>
+ <aside>
+  <section>
+   <div class="labelrow"><h2>Movimento</h2><small>24 FPS</small></div>
+   <div class="grid" id="moments"></div>
+  </section>
+  <section>
+   <div class="labelrow"><h2>Pose</h2><button class="reset" id="clear">Limpar ajustes</button></div>
+   <div class="line switch">
+    <button id="ik" aria-pressed="false">Arrastar juntas</button>
+    <button id="bones" aria-pressed="false">Esqueleto</button>
+   </div>
+   <div class="line">
+    <label for="joint">Junta ativa</label>
+    <select id="joint">
+     <option value="hand.R">Pulso direito</option><option value="hand.L">Pulso esquerdo</option>
+     <option value="foot.R">Tornozelo direito</option><option value="foot.L">Tornozelo esquerdo</option>
+    </select>
+   </div>
+   <div class="line"><label for="depth">Profundidade</label><output id="dz">0,0 cm</output></div>
+   <input type="range" id="depth" min="-40" max="40" step=".25" value="0" aria-label="Aproximar ou afastar a junta ativa da câmera">
+   <p id="ikNote">Ative Arrastar juntas e mova um pulso ou tornozelo. A profundidade segue a câmera.</p>
+   <details id="precision"><summary>Posição e rotação</summary>
+    <div class="xyz" id="position">
+     <label>X <input type="number" id="xPos" step="0.1" min="-300" max="300"></label>
+     <label>Y <input type="number" id="yPos" step="0.1" min="-300" max="300"></label>
+     <label>Z <input type="number" id="zPos" step="0.1" min="-300" max="300"></label>
+    </div>
+    <p>Alvo em cm no espaço do GLB. Y aponta para cima e Z para a frente. Plano gira a direção do cotovelo ou joelho.</p>
+    <div id="turnEdits"></div>
+    <label class="tick"><input type="checkbox" checked id="follow"> Mãos acompanham antebraços</label>
+    <button class="reset" id="clearJoint">Soltar esta junta</button>
+   </details>
+  </section>
+  <section>
+   <div class="labelrow"><h2>Mãos</h2><small>LADOS DA IRIS</small></div>
+   <div class="line">
+    <label for="gripR">Direita</label><select id="gripR"></select>
+    <label for="gripL">Esquerda</label><select id="gripL"></select>
+   </div>
+   <details><summary>Dobrar os dedos</summary>
+     <div class="line switch"><button id="rightFingers" class="on">Direita</button><button id="leftFingers">Esquerda</button></div>
+     <div id="digitEdits"></div>
+     <p>Esquerda abre, direita fecha. O centro mantém o gesto.</p>
+   </details>
+  </section>
+  <section>
+   <div class="labelrow"><h2>Expressão</h2><small>AJUSTE</small></div>
+   <div id="faceEdits"></div>
+   <details><summary>Olhar e sobrancelhas</summary><div id="lookEdits"></div></details>
+  </section>
+  <section>
+   <details><summary>Tronco, cabeça e cauda</summary>
+    <div id="bodyEdits"></div>
+    <p>Ao abaixar o quadril, os pés ficam apoiados até o limite das pernas.</p>
+   </details>
+   <details><summary>Guardar os ajustes</summary>
+    <div class="line switch"><button id="writeState">Salvar JSON</button><button id="pickState">Abrir JSON</button></div>
+    <input id="readState" type="file" accept=".json" hidden>
+    <p id="ioNote">O arquivo guarda o quadro, a câmera e os controles desta página.</p>
+   </details>
+  </section>
+  <footer>A referência mostra apenas a frente. A profundidade e as costas são estimativas. Para retomar uma edição depois, salve o JSON. O GLB guarda o modelo na pose atual.</footer>
+ </aside>
+</main>
+<script id="file" type="application/octet-stream">__BINARY__</script>
+<script>const fingerLibrary=__GRIPS__,nativeControls=__NATIVE__;
+/* __CORE__ */
+/* __VIEW__ */</script>
+</body>
+</html>
