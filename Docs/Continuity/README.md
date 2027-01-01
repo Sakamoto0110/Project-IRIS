@@ -90,6 +90,19 @@ The Studio comparison covered 37 local paths. The selected public revision alrea
 | LFS, SDK or a native tool is missing | Use the individual guide for that dependency. Record the exact version, source and digest. Do not infer software availability from a passing Git check. |
 | A source fix passed but the user sees the old behavior | Trace the actual package, copied file, runtime DLL or process that the receiving application uses. See [connections](../Contracts.md) and [failure diagnosis](../Operations.md#diagnose-a-failure). |
 
+## Verification record
+
+The checks below were run on 1 January 2027. The results apply to the selected revisions. Treat them as a starting point when reviewing a new revision.
+
+| Exercise | Result | Remaining boundary |
+| --- | --- | --- |
+| Clone Project IRIS without a credential helper | The clean checkout passed 13 repository tests and two workshop tests. A dry run found 418 tool files. The provider was paused with no local observation. | No service, paid operation or private study was needed. |
+| Restore from GitHub | Twelve source checkouts matched the full IDs and both workspace compositions. | SDK provisioning, dependencies and compilation are separate steps. |
+| Repeat Pixie recovery in a second directory | The five checkouts verified with both staged patches. The Git trees matched the captured Engine and Editor trees, including previously untracked files. | These development changes need their own builds and consumer acceptance. |
+| Compare the earlier Catgirls installation | The staged CLI and Calibrator agreed on eight replay cases and 44 comparisons. Studio 2.75's simulated catalog report succeeded. The older viewer loaded Pixie `1db5853b` while its baseline required `4b08aa27`. | No rebuild was performed. Use the public recipe's own selection for a new checkout. |
+| Trace Violeta and inspect the game | A fresh [isolated export](../Production.md#5-rehearse-export-and-installation-in-isolation) matched both installed files. All seven comparisons passed. A changed recipe seed failed exactly one comparison. The existing Release declaration matched 58 assets and 392 development inputs. | A game walkthrough, full Release suite and Shipping acceptance remain separate. |
+| Rebuild the NekoLib release | [NekoLib verification](NekoLib.md#reproduction-record) distinguishes the full suite from reruns, API baselines and publication history. | No packages were republished. |
+
 ## Leave the next checkpoint
 
 Use the [handoff record](../Operations.md#handoff-record) for each affected receiver. Include the source revision, uncommitted work, the exact failing or passing command, inputs, tools, what changed on screen, rollback and the first unresolved decision. Keep access credentials and user data on the owning machine.

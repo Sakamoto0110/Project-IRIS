@@ -71,6 +71,8 @@ Edit tool sources here. Several studies write beside their inputs. For those, st
 
 ## Verification
 
+The [repository checks](.github/workflows/verify.yml) run on pushes and pull requests. They need no provider key, external project installation or private library. [Recovery evidence](Docs/Continuity/README.md#verification-record) records the separate checks made with real projects.
+
 ```powershell
 python -B -m unittest discover -s tests -v
 python -B Tools/Procedural-01/tests/workshop.py

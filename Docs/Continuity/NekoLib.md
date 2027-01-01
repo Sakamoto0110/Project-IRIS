@@ -44,6 +44,19 @@ The restore resolves the package graph. The build compiles the selected target f
 
 The release's [master CI](https://github.com/Sakamoto0110/NekoLib/actions/runs/52219719962) and [tag CI](https://github.com/Sakamoto0110/NekoLib/actions/runs/52220139952) each recorded 2,369 tests over 26 target runs, with zero skips or failures. Compare against the matching revision. A different total needs an explanation by assembly and framework. Windows desktop scenarios, interactive designers, real equipment and package-only consumers have separate procedures.
 
+## Reproduction record
+
+On 1 January 2027 a clean checkout of the release commit built in Release mode with SDK 10.0.402, 178 warnings and zero errors. Documentation and premise validation passed. The API check verified 42 baseline files. When using `verify-public-api.ps1 -NoBuild`, first build `src/Tools/NekoLib.PublicApiTool/NekoLib.PublicApiTool.csproj` in Release. Building the solution alone left that executable absent. The default verification command builds its prerequisites.
+
+The first solution run passed 2,367 of 2,369 tests with zero skips. Preserve these two observations if a later run fails intermittently.
+
+| Target | First failure | Follow-up on the same binaries |
+| --- | --- | --- |
+| Watchdog, `net481` | `WatchdogAttachTests.Start_ValidInitialPid_AttachesWithoutLaunchingSecondProcess` failed while reading the initial process module name. | The individual test passed, then the whole target passed 146 of 146. |
+| Devices, `net9.0` | `DevicesF1Tests.SendAsync_DefaultOff_LateReplyIsDeliveredToTheNextOperation` saw an unexpected true value. | The whole target passed 50 of 50. |
+
+Keep the initial logs when rerunning. Record the framework, elapsed time, concurrent processes and first exception. A passing retry does not explain the original cause. Do not change a timeout, remove an assertion or update a baseline solely to obtain a green run.
+
 ## Locate the owning code
 
 Start at the [module map](https://github.com/Sakamoto0110/NekoLib/blob/7ce7f6d5b043b8379ac3ce46dc5e9eb942747de4/README.md#module-map). The following table covers all 24 published IDs. Prefix each name with `NekoLib.`. The last column gives the first useful observation for a change.

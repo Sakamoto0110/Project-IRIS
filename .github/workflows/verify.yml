@@ -1,0 +1,25 @@
+name: Verify Project IRIS
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  checkout:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - name: Check the recovery inventory
+        run: python -B Coordination/restore.py
+      - name: Verify the guides, recovery patches and command behavior
+        run: python -B -m unittest discover -s tests -v
+      - name: Exercise the workshop without private assets
+        run: python -B Tools/Procedural-01/tests/workshop.py
+      - name: Check staging without writing a study
+        run: .\iris.cmd stage .local\ci --dry-run
