@@ -1,0 +1,29 @@
+{
+  "schema": "iris.assets/1",
+  "repository": "Sakamoto0110/vD-Resources",
+  "commit": "8bd25a47fb47513630b7b62a81e6af0bd40ca9de",
+  "assets": {
+    "inter-regular.ttf": {
+      "path": "fonts/inter-regular.ttf",
+      "sha256": "40d692fce188e4471e2b3cba937be967878f631ad3ebbbdcd587687c7ebe0c82",
+      "license": "SIL Open Font License 1.1",
+      "notice": "inter-license.txt"
+    },
+    "inter-license.txt": {
+      "path": "fonts/inter-license.txt",
+      "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+    },
+    "neko-purple-light": {
+      "path": "windows_icons/neko-purple-light.ico",
+      "sha256": "375461422cf914a28ee84b9d74147e835f1b23a2fccb06c6f47b3cdf007367e5"
+    },
+    "neko-purple-light.png": {
+      "path": "logos/neko-purple-light.png",
+      "sha256": "6da93cf0b76c78e2e779955a50a493850c2de4d14d571a902b3b57704fa97864"
+    },
+    "neko-purple": {
+      "path": "windows_icons/neko-purple.ico",
+      "sha256": "a307f4347cebe1f7b4562c49c4f6415ddc0438dced033df25ff547f76bb3ee2d"
+    }
+  }
+}

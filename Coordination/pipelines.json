@@ -1,6 +1,25 @@
 {
   "schema": "iris.pipelines/1",
   "pipelines": {
+    "asset-review": {
+      "goal": "Select a reusable VDR asset and trace its adoption by one consumer.",
+      "stage": "documented",
+      "steps": [
+        {
+          "project": "vdr",
+          "action": "Identify the store revision. Resolve the exact alias with vdr get and inspect its origin and notices with vdr info.",
+          "tools": ["git", "python", "pillow", "vdr"],
+          "inputs": ["vdr-contract"]
+        },
+        {
+          "project": "vdr",
+          "action": "Review the terms. Stage the selection with vdr cp in an empty folder and compare it with the intended receiver before adoption.",
+          "tools": ["vdr", "asset-terms"],
+          "inputs": []
+        }
+      ],
+      "acceptance": "Record the alias, VDR commit, digest, notices and receiver path. Run iris.cmd assets for the receiver, then verify its own build and package separately."
+    },
     "image-batch": {
       "goal": "Produce a new set of original references.",
       "stage": "documented",

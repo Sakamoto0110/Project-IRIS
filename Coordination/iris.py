@@ -13,6 +13,8 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from zipfile import ZipFile, BadZipFile
 
+from asset_checks import AssetChecks
+
 HERE = Path(__file__).resolve().parent
 ROOTS = {"iris": HERE.parent, "dev": HERE.parent.parent, "pictures": Path.home() / "Pictures",
          "programs": Path(os.environ.get("ProgramFiles", "C:/Program Files"))}
@@ -138,6 +140,7 @@ class Map:
         _, _, self.provider = provider_state()
         self.resources["providers"]["openai"] = self.provider
         self.validate()
+        self.assets = AssetChecks(manifest("assets"), self.projects, self.edges)
 
     def scope(self, project):
         record = self.projects[project]
@@ -203,6 +206,9 @@ class Map:
         p = self.projects[key]
         print(p["label"], "|", local(p["root"]))
         print(p["role"])
+        if key == "vdr":
+            print(f"  https://github.com/{self.assets.repository}/tree/{self.assets.commit}")
+            print("  Use plan asset-review before adoption and assets <project> to verify copies.")
         for tool in sorted(self.scope(key)):
             print(f"  {tool}: {self.tool_status(key, tool)}")
         for e in self.edges:
@@ -246,6 +252,7 @@ class Map:
             require(local(edge["proof"]).is_file(), "Missing proof " + edge["proof"])
         for name, spec in self.artifacts.items():
             require(local(spec["path"]).is_file(), f"Missing artifact {name}")
+        self.assets.verify(ROOTS["dev"], all_projects=True)
         for wid, workspace in self.workspaces.items():
             root = local(workspace["root"])
             workplace = read(root / workspace["contract"])
@@ -324,6 +331,9 @@ def main():
     copy.add_argument("--dry-run", action="store_true")
     commands.add_parser("project").add_argument("id")
     commands.add_parser("plan").add_argument("id")
+    assets = commands.add_parser("assets", help="Verify VDR assets and notices without changing files")
+    assets.add_argument("id", nargs="?", help="One receiver or vdr. Defaults to all public receivers.")
+    assets.add_argument("--root", type=Path, default=ROOTS["dev"], help="Parent of the checkouts")
     api = commands.add_parser("api", help="Record an observation or owner decision locally")
     api.add_argument("--availability", choices=["available", "unavailable", "unknown"])
     api.add_argument("--use", choices=["paused", "eligible"])
@@ -348,6 +358,8 @@ def main():
     board = Map()
     if options.command == "check":
         board.check()
+    elif options.command == "assets":
+        board.assets.verify(options.root, options.id)
     elif options.command == "project":
         board.project(options.id)
     elif options.command == "plan":

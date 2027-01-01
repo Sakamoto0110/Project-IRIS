@@ -4,7 +4,7 @@
 
 **Interproject Resource Integration & Synthesis**
 
-IRIS brings together the source recovery tools, maintainer guides and production tools for four independent projects. Start with the product you want to continue. A new maintainer can recover all twelve Git repositories at known revisions, inspect the changes that had not reached a branch, and follow the build, test and release instructions for each one.
+IRIS brings together the source recovery tools, maintainer guides and production tools for four independent products and their shared resource store. Start with the product you want to continue. A new maintainer can recover the twelve product repositories at known revisions, inspect the changes that had not reached a branch, and follow the build, test and release instructions for each one.
 
 ## Download the offline kit
 
@@ -20,6 +20,9 @@ The named ZIP includes IRIS, the twelve source checkouts and all 592 Lumen files
 | [PixieEngineWorkspace](Docs/Continuity/Pixie.md) | Build PixieEngine, PixieLib, PixieInspector and PixieEditor. Follow SDK and library changes to their consumers. |
 | [CatgirlsWorkspace](Docs/Continuity/Catgirls.md) | Build CatgirlsEngine, CatgirlsCLI, CatgirlsCalibrator and CatgirlsStudio. Trace a design or graph decision and verify the distributed programs. |
 | [NekoLib](Docs/Continuity/NekoLib.md) | Maintain the stable 3.1.0 library family, qualify an application and prepare a coordinated 24-package candidate. |
+| [vD-Resources (VDR)](Docs/Continuity/VDR.md) | Recover the shared store, inspect asset provenance and verify the fonts, icons, logos and notices each consumer carries. |
+
+**Using VDR with the first release?** The [public store](https://github.com/Sakamoto0110/vD-Resources) joined the coordination map after v1.0.0. Its checkout is optional. From this version of IRIS, run `.\iris.cmd assets --root "$HOME/dev/iris-v1"` to check the 21 files already present in a restored kit. The check works offline without VDR installed. To retrieve the store along with a fresh GitHub recovery, use [`--with-vdr`](Docs/Continuity/VDR.md#recover-the-store).
 
 **Starting without the original machine?** Use the [continuity index](Docs/Continuity/README.md) for the exact revisions and recovery steps. From this checkout, `python -B Coordination/restore.py` lists the sources offline. [Recover the clean sources](Docs/Continuity/README.md#restore-an-exact-source-set) first. A separate [Pixie recovery](Docs/Continuity/README.md#recover-the-local-pixie-work) preserves 51 Engine and 27 Editor file changes. Each project retains its own Git history and release process.
 
@@ -48,6 +51,7 @@ Open PowerShell 7 in the IRIS checkout with Git and Python 3.12 or newer on PATH
 ```powershell
 .\iris.cmd tools
 .\iris.cmd project workshop
+.\iris.cmd project vdr
 .\iris.cmd plan actor-delivery
 ```
 

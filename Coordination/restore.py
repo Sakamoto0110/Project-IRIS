@@ -30,6 +30,13 @@ def git(where, *args):
 
 def selection(only):
     for family in only or FAMILIES:
+        if family == "VDR":
+            store = json.loads((HERE / "assets.json").read_text(encoding="utf-8"))
+            require(store["schema"] == "iris.assets/1"
+                    and store["repository"] == "Sakamoto0110/vD-Resources"
+                    and re.fullmatch("[0-9a-f]{40}", store["commit"]), "Invalid VDR selection")
+            yield Path(".resources"), store["commit"]
+            continue
         root = SOURCES["roots"][family]
         for name, commit in [(family, root["commit"]), *root.get("members", {}).items()]:
             require(re.fullmatch("[A-Za-z][A-Za-z0-9]+", name), f"Unexpected repository {name}")
@@ -66,7 +73,8 @@ def apply_change(folder, commit):
 def acquire(folder, commit, with_changes):
     folder.mkdir(parents=True, exist_ok=False)
     git(folder, "init", "--quiet")
-    git(folder, "remote", "add", "origin", f"https://github.com/Sakamoto0110/{folder.name}.git")
+    repository = "vD-Resources" if folder.name == ".resources" else folder.name
+    git(folder, "remote", "add", "origin", f"https://github.com/Sakamoto0110/{repository}.git")
     git(folder, "fetch", "--quiet", "--depth=1", "--no-tags", "origin", commit)
     git(folder, "checkout", "--quiet", "--detach", commit)
     verify_composition(folder)
@@ -93,7 +101,9 @@ def main(argv=None):
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--restore", type=Path, metavar="NEW_DIRECTORY")
     mode.add_argument("--check", type=Path, metavar="EXISTING_DIRECTORY")
-    parser.add_argument("--only", choices=FAMILIES)
+    parser.add_argument("--only", choices=(*FAMILIES, "VDR"))
+    parser.add_argument("--with-vdr", action="store_true",
+                        help="Include the separate public vD-Resources checkout in .resources")
     parser.add_argument("--local-pixie", action="store_true",
                         help="Include the two reviewed work-in-progress patches in a new restoration")
     args = parser.parse_args(argv)
@@ -102,7 +112,10 @@ def main(argv=None):
     root = args.restore or args.check
     current = "Source inventory"
     try:
-        entries = list(selection([args.only] if args.only else None))
+        families = [args.only] if args.only else list(FAMILIES)
+        if args.with_vdr and "VDR" not in families:
+            families.append("VDR")
+        entries = list(selection(families))
         if args.local_pixie:
             for name, commit in entries:
                 if name.name in SOURCES["changes"]:
@@ -122,7 +135,8 @@ def main(argv=None):
         print("Keep any partial checkout. Inspect git status before trying a new directory.",
               file=sys.stderr)
         return 1
-    print(f"{len(entries)} sources {'verified' if root else 'listed'}. "
+    noun = "source" if len(entries) == 1 else "sources"
+    print(f"{len(entries)} {noun} {'verified' if root else 'listed'}. "
           "LFS objects, SDKs, dependencies, builds and runtime behavior require separate checks.")
     return 0
 

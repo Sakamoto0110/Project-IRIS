@@ -199,6 +199,8 @@ Open `PixieEditor/src/bin/Release/net10.0/PixieEditor.exe`. Select the verified 
 
 ## Test a real consumer
 
+For shared asset changes, run `.\iris.cmd assets pixieengine --root "$tree"` and `.\iris.cmd assets pixieeditor --root "$tree"` from current IRIS. Use the parent of `PixieEngineWorkspace` as `$tree`. The [VDR checks](VDR.md#verify-the-receivers) cover the fonts and notices in seven samples, the sprites PNG and the Editor's ICO. Rebuild the affected target and inspect its own resources. Changing the sample image cannot replace the Editor's executable icon.
+
 Lumen has an independent [public Windows handoff](https://github.com/Sakamoto0110/Lumen/blob/65123c7041097f5fd2ddb96c1025f6a2d8fc09d1/docs/HANDOFF.md#build-on-windows). For that baseline, start from a separate Lumen clone with Git LFS installed and hydrated, MSVC v145 19.52.37029 or newer in that toolset, the corresponding x64 redistributable and CMake tools. From the Lumen root, run `./tools/Build-Public.ps1`. It verifies a **public 0.8.0.0 SDK** under `build/inputs/e776cafb-9e637e1e`, uses `cmake/public/.pixie-code/sdk.json` for `authoring/Release`, checks assets, builds and runs four tests. Start `./build/public-release/bin/Release/Lumen.exe` inside the checkout and walk through the game. The build script never opens the window.
 
 To test distribution separately, use `./tools/Build-Public.ps1 -Export` in a clean Lumen checkout with Ninja. This stages the public requirement under `build/ship/project` and invokes the paired exporter for `shipping/Release`. Keep the staging tree intact until verification finishes. The root `.pixie-code/sdk.json` remains the private local-development selection. See [Lumen continuity](Lumen.md) for the complete game and export checks.

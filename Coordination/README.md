@@ -2,6 +2,8 @@
 
 **To recover published source**, use the separate [continuity guide](../Docs/Continuity/README.md) and [restore.py](restore.py). Its [source manifest](sources.json) selects twelve repositories for reproduction. The operator commands below inspect the installed integration environment and the original studies. They have a different scope.
 
+The [public VDR catalog](../Docs/Continuity/VDR.md) is a separate project at `dev/.resources`. The current restoration tool accepts `--only VDR` for the store or `--with-vdr` to add it to the selected products. Its [reviewed assets](assets.json) can also verify an existing v1.0.0 recovery with no network access.
+
 For the [offline release](../Docs/Continuity/Offline.md), use the copy of [recover.py](recover.py) in the extracted kit. It expects a sibling contents manifest, Git bundle and archives. The GitHub-generated source ZIP lacks those data files. The offline command restores the complete set, checks Git and LFS integrity, and optionally stages the two Pixie patches.
 
 [IRIS home](../README.md) · [Architecture](../Docs/Architecture.md) · [Connection register](../Docs/Contracts.md) · [Operations](../Docs/Operations.md)
@@ -26,6 +28,7 @@ $code = $LASTEXITCODE
 | `status` or no command | Provider observation, free space on the checkout volume, project and plan IDs | Read-only. Output can include private credit information. |
 | `tools` | Top-level guides under `Tools/*/README.md` | Read-only. Counts source groups, independently of the resource tools available on the host. |
 | `project <id>` | Root, role, scoped tools and relations touching this project or its workspace | Read-only. Prints missing tools without failing a successful query. Workspace IDs themselves are not valid project arguments. |
+| `assets [id] [--root PATH]` | Verify all five public receivers by default, one named receiver, or the source catalog with `assets vdr`. Use `assets vaw` only on an installed checkout. | Read-only. The root is the parent of the repositories, defaulting to the parent of IRIS. Exit 0 for verified files and 1 for a missing file, unknown receiver, wrong digest or invalid record. No VDR command runs. |
 | `plan <id>` | Ordered steps, anchors, specified tools, recorded inputs and acceptance criteria | Read-only. Does not run a step or check every possible precondition. |
 | `check` | The full installation and original Violeta delivery described below | Read-only. Stops at the first failed requirement. It can fail because of an unrelated missing historical file. |
 | `api` | Local provider record or tracked defaults | Read-only without update arguments. Explicit updates write only the ignored local record. |
@@ -50,6 +53,7 @@ The exact order and acceptance criteria live in [pipelines.json](pipelines.json)
 
 | Plan ID | Order and purpose | What the operator still needs to establish |
 | --- | --- | --- |
+| `asset-review` | VDR resolves a curated asset, its origin and required notices before a consumer reviews the copy. | Check intended use, terms and the selected receiver's build or package. A ready store still returns `REVIEW`. [VDR walkthrough](../Docs/Continuity/VDR.md#review-one-adoption) |
 | `image-batch` | Studio prepares selections and estimates, then uses its provider only if requested. | Reuse existing originals first. Establish scope and budget, account for failures and retain receipts. [Studio image path](../Docs/Catgirls.md#trace-a-single-image) |
 | `upscale` | Studio reads an approved original and runs Real-ESRGAN locally. | Check scale, test-time augmentation, dimensions and transparency against the source. Preserve the original. |
 | `graph-review` | Engine package → CLI → Calibrator | Verify actual loaded modules, staged CLI and catalog. [Runtime identity](../Docs/Catgirls.md#replay-and-runtime-identity) |
@@ -70,11 +74,12 @@ For the full list of valid `project` arguments, including projects with no curre
 | File | Key fields and validation |
 | --- | --- |
 | [projects.json](projects.json) | `workspaces` names the two containers with their membership and composition files. Each `projects` entry has a stable ID, root, anchor file, role, tool list and optional workspace. `context-only` entries cannot own pipeline steps. |
-| [relations.json](relations.json) | `from` and `to` reference a known project or workspace. `delivers` names the contribution. `proof` identifies a file. `state` determines how to interpret it. The [connection register](../Docs/Contracts.md) explains each one. |
+| [relations.json](relations.json) | `from` and `to` reference a known project or workspace. `delivers` names the contribution. `proof` identifies a file. `state` determines how to interpret it. Observed VDR rows map aliases to paths relative to the receiving project under `copies`. `localOnly` excludes a receiver from the public file check. |
+| [assets.json](assets.json) | Reviewed VDR repository, commit and subset of aliases. Each entry records the catalog path and SHA-256. An optional `notice` points to the text file that must accompany each copy. [File checks](asset_checks.py) use these pins even if the store is absent. |
 | [resources.json](resources.json) | `tools` defines one locator per tool. `artifacts` records named input paths. `providers` supplies safe defaults for new clones. `sharedTools` adds common utilities. `disabledTools` and `disabledByProject` can narrow access in the planner. |
 | [pipelines.json](pipelines.json) | Each key names a goal, stage, ordered nonempty `steps` and acceptance text. Every step names a project, action, scoped tool IDs and artifact IDs. A new step must reference entries defined in the other records. |
 
-These are four version-1 schemas, each named `iris.<file-stem>/1`. The loader checks the schema string. The reader resolves paths relative to its own location and rejects resolved paths outside the selected root.
+These are five version-1 schemas, each named `iris.<file-stem>/1`. The loader checks the schema string. The reader resolves paths relative to its own location and rejects resolved paths outside the selected root. The [connection register](../Docs/Contracts.md) explains the recorded relationships.
 
 | Prefix | Resolution | Example |
 | --- | --- | --- |
@@ -91,7 +96,7 @@ An alternate Git worktree can have a different parent. Redirected Pictures folde
 
 [Map.check](iris.py) reads local files in the following order.
 
-1. Check each project anchor, relationship proof and recorded artifact. These are presence checks. The graph includes governance and historical records in addition to active build inputs.
+1. Check each project anchor, relationship proof and recorded artifact. Then compare the reviewed VDR catalog entries, their source bytes and all six receivers, including local VAW Setup. For a partial checkout use [targeted checks](../Docs/Continuity/VDR.md#verify-the-receivers) instead.
 2. For each workspace compare its ID and member set with the registry and composition. Compare member paths. Require an observed relation for each declared build dependency.
 3. For each package row require a known manifest path in the consumer's tool scope, inside the workspace. Compare the manifest SHA-256 with the composition. There are five Catgirls rows and one Pixie row in the reviewed composition. Three rows use the same graph manifest for different receivers.
 4. Compare the full SDK IDs in the declared selectors and their package catalogs. A file comparison does not inspect a running binary. See the [Calibrator mismatch](../Docs/Catgirls.md#replay-and-runtime-identity).

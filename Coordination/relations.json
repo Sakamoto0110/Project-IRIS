@@ -2,6 +2,77 @@
   "schema": "iris.relations/1",
   "relations": [
     {
+      "from": "vdr",
+      "to": "catgirls-studio",
+      "delivers": "Neko Purple Light ICO for the executable and WPF windows.",
+      "proof": "dev/CatgirlsWorkspace/CatgirlsStudio/src/CatgirlsStudio.App/CatgirlsStudio.App.csproj",
+      "state": "observed",
+      "copies": {
+        "neko-purple-light": ["src/CatgirlsStudio.App/Resources/neko-purple-light.ico"]
+      }
+    },
+    {
+      "from": "vdr",
+      "to": "pixieengine",
+      "delivers": "Inter Regular and its notice in seven samples, plus the Neko Purple Light PNG in the sprites sample.",
+      "proof": "dev/PixieEngineWorkspace/PixieEngine/DEPENDENCIES.md",
+      "state": "observed",
+      "copies": {
+        "inter-regular.ttf": [
+          "samples/coupling-lab/fonts/inter-regular.ttf",
+          "samples/light-machine/fonts/inter-regular.ttf",
+          "samples/lumen-facility/fonts/inter-regular.ttf",
+          "samples/particles/fonts/inter-regular.ttf",
+          "samples/scene-lab/fonts/inter-regular.ttf",
+          "samples/sparks/fonts/inter-regular.ttf",
+          "samples/warehouse-lab/fonts/inter-regular.ttf"
+        ],
+        "neko-purple-light.png": ["samples/sprites/images/neko-purple-light.png"]
+      }
+    },
+    {
+      "from": "vdr",
+      "to": "pixieeditor",
+      "delivers": "Neko Purple Light ICO for the executable and the embedded window icon.",
+      "proof": "dev/PixieEngineWorkspace/PixieEditor/src/PixieEditor.csproj",
+      "state": "observed",
+      "copies": {
+        "neko-purple-light": ["src/assets/neko-purple-light.ico"]
+      }
+    },
+    {
+      "from": "vdr",
+      "to": "lumen",
+      "delivers": "The game's packaged Inter Regular and notice match the catalog. Lumen reads its own files.",
+      "proof": "dev/Lumen/CMakeLists.txt",
+      "state": "observed",
+      "copies": {
+        "inter-regular.ttf": ["fonts/inter-regular.ttf"]
+      }
+    },
+    {
+      "from": "vdr",
+      "to": "nekolib",
+      "delivers": "The reference manual logo and the BundlerTool icon match two catalog entries. These are independent of the library APIs.",
+      "proof": "dev/NekoLib/docs/reference/build.py",
+      "state": "observed",
+      "copies": {
+        "neko-purple-light.png": ["docs/assets/neko-purple-light.png"],
+        "neko-purple": ["src/Tools/BundlerTool/NekoLibPurpleIco.ico"]
+      }
+    },
+    {
+      "from": "vdr",
+      "to": "vaw",
+      "delivers": "The local VAW Setup executable and WPF windows use the Neko Purple Light ICO.",
+      "proof": "dev/VAW/apps/Vaw.Setup/Vaw.Setup.csproj",
+      "state": "observed",
+      "localOnly": true,
+      "copies": {
+        "neko-purple-light": ["apps/Vaw.Setup/assets/neko-purple-light.ico"]
+      }
+    },
+    {
       "from": "vaw",
       "to": "catgirls-workspace",
       "delivers": "Workspace profiles for the four members. Repository-owned work stays with each member.",

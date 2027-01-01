@@ -59,6 +59,8 @@ A second complete solution run on the same Release binaries passed **2,369 of 2,
 
 ## Locate the owning code
 
+For branding, the reference manual reads `docs/assets/neko-purple-light.png` while BundlerTool selects `NekoLibPurpleIco.ico`. These match different [VDR aliases](VDR.md#verify-the-receivers). Run `.\iris.cmd assets nekolib --root "$tree"` from current IRIS, using the parent of `NekoLib` as `$tree`. Verify the published site and the executable separately. The library packages can still be maintained without a VDR checkout.
+
 Start at the [module map](https://github.com/Sakamoto0110/NekoLib/blob/7ce7f6d5b043b8379ac3ce46dc5e9eb942747de4/README.md#module-map). The following table covers all 24 published IDs. Prefix each name with `NekoLib.`. The last column gives the first useful observation for a change.
 
 | Package suffixes | Source under `src/` and contract | First verification |

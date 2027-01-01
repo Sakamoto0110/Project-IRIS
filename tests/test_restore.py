@@ -35,6 +35,22 @@ class RecoveryChecks(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Wrong base"):
                 restore.change(name, "0" * 40)
 
+    def test_vdr_is_an_optional_sibling_with_a_separate_upstream(self):
+        pin = json.loads((ROOT / "Coordination/assets.json").read_text(encoding="utf-8"))
+        destination = Path(".resources")
+        self.assertNotIn(destination, dict(restore.selection(None)))
+        self.assertEqual(list(restore.selection(["VDR"])), [(destination, pin["commit"])])
+        with patch.object(restore, "inspect") as inspect:
+            self.assertEqual(restore.main(["--with-vdr", "--check", str(self.root)]), 0)
+            self.assertEqual(inspect.call_count, 13)
+            inspect.assert_called_with(self.root / destination, pin["commit"], False)
+        with patch.object(restore, "git") as git:
+            folder = self.root / destination
+            restore.acquire(folder, pin["commit"], False)
+            git.assert_any_call(folder, "remote", "add", "origin",
+                                "https://github.com/Sakamoto0110/vD-Resources.git")
+            git.assert_any_call(folder, "checkout", "--quiet", "--detach", pin["commit"])
+
     def test_refuses_existing_root_before_any_git_operation(self):
         keep = self.root / "sentinel"
         keep.write_bytes(b"keep")

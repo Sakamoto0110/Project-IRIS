@@ -1,6 +1,6 @@
 {
   "schema": "iris.projects/1",
-  "reviewDate": "2026-12-30",
+  "reviewDate": "2027-01-01",
   "coordinator": {
     "owner": "Project owner",
     "operator": "Codex in the active conversation",
@@ -20,6 +20,19 @@
     }
   },
   "projects": {
+    "vdr": {
+      "label": "vD-Resources (VDR)",
+      "root": "dev/.resources",
+      "role": "Public store for reusable assets, aliases, provenance and license notices. Consumers own their copies and releases.",
+      "anchor": "manifest.json",
+      "tools": [
+        "git",
+        "python",
+        "pillow",
+        "vdr",
+        "asset-terms"
+      ]
+    },
     "vaw": {
       "label": "Void Agent Workplace",
       "root": "dev/VAW",
@@ -201,7 +214,7 @@
     "nekolib": {
       "label": "NekoLib",
       "root": "dev/NekoLib",
-      "role": "Related .NET libraries. A historical PixieLib compatibility note is the only link recorded here. No current integration inferred.",
+      "role": "Independent .NET libraries. The documentation and BundlerTool carry matching VDR marks. The PixieLib compatibility note is historical.",
       "anchor": "README.md",
       "tools": [
         "git",

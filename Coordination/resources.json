@@ -32,7 +32,7 @@
     "pillow": {
       "label": "Pillow",
       "module": "PIL",
-      "purpose": "Read the transparent originals used in body fitting."
+      "purpose": "Read the transparent originals used in body fitting and support the VDR catalog tools."
     },
     "node": {
       "label": "Node.js",
@@ -108,9 +108,17 @@
       "manual": "Resolve the public SDK identity and its paired exporter for this release in an isolated copy. A private development SDK cannot serve as shipping evidence."
     },
     "vdr": {
-      "label": "Shared asset lookup",
-      "path": "dev/.resources/vdr.cmd",
-      "purpose": "Read dev/AGENTS.md for shared asset requests. Use aliases. Shared icons and logos remain in their own repository."
+      "label": "vD-Resources catalog and CLI",
+      "paths": [
+        "dev/.resources/vdr.cmd",
+        "dev/.resources/tools/vdr.py",
+        "dev/.resources/manifest.json"
+      ],
+      "purpose": "Read dev/.resources/AGENTS.md. Resolve curated names with VDR and review the terms of each selected asset."
+    },
+    "asset-terms": {
+      "label": "Asset provenance and distribution review",
+      "manual": "Confirm the intended use, origin, license and required notices for the selected files and the target package."
     },
     "openai-images": {
       "label": "OpenAI Images generation and editing",
@@ -124,6 +132,10 @@
   "disabledTools": [],
   "disabledByProject": {},
   "artifacts": {
+    "vdr-contract": {
+      "path": "dev/.resources/AGENTS.md",
+      "description": "VDR selection, copying, provenance and catalog maintenance instructions."
+    },
     "female-originals": {
       "path": "pictures/Catgirls/Iris/Iris-Base/isolation/resultados-revisados.csv",
       "description": "Selected female images and manifests, including reviewed replacements."

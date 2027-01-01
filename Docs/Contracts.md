@@ -13,6 +13,7 @@ Run `.\iris.cmd project <id>` with a project ID below. Its anchor is the file th
 | Project ID | First file to check | Responsibility |
 | --- | --- | --- |
 | `vaw` | `VAW/README.md` | Governance source. Inspect the receiving project's installed version too. |
+| `vdr` | `.resources/manifest.json` | Public vD-Resources catalog, asset identities, provenance, notices and selection tools. |
 | `catgirls-engine` | `CatgirlsWorkspace/CatgirlsEngine/README.md` | Produce the graph engine and its SDK. |
 | `catgirls-cli` | `CatgirlsWorkspace/CatgirlsCLI/README.md` | Inspect and replay graph requests from a shell. |
 | `catgirls-calibrator` | `CatgirlsWorkspace/CatgirlsCalibrator/README.md` | Visualize the graph and examine selected decisions. |
@@ -27,7 +28,7 @@ Run `.\iris.cmd project <id>` with a project ID below. Its anchor is the file th
 | `pixieinspector` | `PixieEngineWorkspace/PixieInspector/README.md` | Provide the inspection model and UI adapters. |
 | `pixieeditor` | `PixieEngineWorkspace/PixieEditor/README.md` | Author project data and host an engine session. |
 | `lumen` | `Lumen/README.md` | Select assets, implement game behavior and validate the packaged player. |
-| `nekolib` | `NekoLib/README.md` | Historical compatibility context. No assigned production work. |
+| `nekolib` | `NekoLib/README.md` | Independent library family, VDR marks in the manual and BundlerTool, and historical PixieLib context. |
 
 The workspace IDs `catgirls-workspace` and `void-workplace` refer to `CatgirlsWorkspace` and `PixieEngineWorkspace` respectively. Inspect a member to see its workspace relationships. The [Lumen tool snapshot](../Tools/Lumen/README.md) is the sixth IRIS tool group. It has no separate project ID. Query `lumen` for the live consumer.
 
@@ -48,6 +49,19 @@ The workspace IDs `catgirls-workspace` and `void-workplace` refer to `CatgirlsWo
 | `vaw` | `catgirls-workspace` | `observed` | Four installed project profiles. Compare the active selection with workplace membership. A fresh workspace has a separate bootstrap route. | `CatgirlsWorkspace/.governance/README.md` |
 | `vaw` | `void-workplace` | `observed` | Four Pixie members and local policy authorities. The recorded blocked operations include `push` and `publish` in this workspace. | `PixieEngineWorkspace/workplace.json` |
 | `vaw` | `lumen` | `observed` | Independent game binding. Follow `Lumen/AGENTS.md` for managed work. Public asset checks use the game’s own instructions. | `Lumen/.governance/profile.json` |
+
+## Shared assets
+
+Use [the VDR guide](Continuity/VDR.md) to resolve a name, compare hashes or reproduce the copy. Here `observed` means the consumer has matching bytes and a use site. Some projects additionally record the original import command. The same alias in two consumers does not link their releases.
+
+| Supplier | Receiver | State | Transfer and verification | Evidence |
+| --- | --- | --- | --- | --- |
+| `vdr` | `catgirls-studio` | `observed` | Neko Purple Light ICO. Check the application icon and WPF resource, then the icon on a secondary window. | `CatgirlsWorkspace/CatgirlsStudio/src/CatgirlsStudio.App/CatgirlsStudio.App.csproj` |
+| `vdr` | `pixieengine` | `observed` | Inter Regular and its notice in seven samples. Also check the sprites sample's PNG against `samples/sprites/README.md` and its main scene. | `PixieEngineWorkspace/PixieEngine/DEPENDENCIES.md` |
+| `vdr` | `pixieeditor` | `observed` | Check the application ICO and the embedded stream read by `src/Ui/WindowIcon.cs`. | `PixieEngineWorkspace/PixieEditor/src/PixieEditor.csproj` |
+| `vdr` | `lumen` | `observed` | Inter Regular and its notice appear in `lumen_assets`. Check both files in the export and render a text screen. | `Lumen/CMakeLists.txt` |
+| `vdr` | `nekolib` | `observed` | Check the reference site's PNG and the distinct legacy ICO selected by `src/Tools/BundlerTool/BundlerTool.csproj`. | `NekoLib/docs/reference/build.py` |
+| `vdr` | `vaw` | `observed` | The Setup app embeds the ICO as an application icon and a WPF resource. This local check is independent of the public recovery set. | `VAW/apps/Vaw.Setup/Vaw.Setup.csproj` |
 
 ## Character design and graph inspection
 
@@ -101,7 +115,6 @@ The CLI groups several contracts together. Other dependencies live only in the c
 | Workshop → duty clothing | `Lumen/assets/crew_district/duty.py` takes `--workshop` pointing to `Procedural-01`. It uses the generator, recipes and optimization modules. | It replaces `models/crew/duty.glb` or `duty-iris.glb` in the game checkout. Use an isolated copy. Verify the actual room and uniform. |
 | Optimizer → optional crew package | `Lumen/tools/crew_export.py` takes `--workshop` pointing one level deeper to `Procedural-01/optimization`. Its Play copy requires `stage.py` and `release/play`. | A source-only stage lacks those release variants. Check their source hashes. Full detail can omit both `--workshop` and `--play`. |
 | IRIS materials → prospective consumer | [Material publication](../Tools/Materials-01/generator/publish.py) creates a local inventory and preview. | Check the receiving material paths and channel assignments. A material named after a ship supplies no proof that the game loads it. |
-| VDR → authoring projects | `vdr search` finds candidates, `vdr info` shows provenance, `vdr get` resolves an alias and `vdr cp` imports reviewed files. | Keep curated names and terms with adopted resources. Verify the consuming package independently of this shared store. |
 | Earlier 2D prototype → Lumen | The game carries a source snapshot under `Lumen/third_party`. Its [project guide](https://github.com/Sakamoto0110/Lumen/blob/3b75124d6e954e89e92dc95c2e8f8258c6f885ac/docs/PROJECTS.md) describes provenance and notices. | The build reads the copy inside Lumen. Treat a change in the originating project as a separate integration decision. |
 | Image service → local records | Studio and explicit IRIS image clients can produce images, receipts and failure records. | Preserve the original, matching manifest, request identity and retry history locally. Read the [provider boundary](../Coordination/README.md#provider-state) before submitting. |
 

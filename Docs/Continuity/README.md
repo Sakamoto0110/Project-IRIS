@@ -15,7 +15,7 @@ If the original maintainer is unavailable, begin with the product you need to ch
 
 ## What is frozen here
 
-The [source manifest](../../Coordination/sources.json) records a reproducible public selection from 1 January 2027. These abbreviated IDs are for recognition. The restoration tool uses the full commit IDs. The rows describe **12 separate Git repositories**. IRIS is the thirteenth checkout. The operator map's 16 IDs count internal tool groups and external participants differently.
+The [source manifest](../../Coordination/sources.json) records a reproducible public selection from 1 January 2027. These abbreviated IDs are for recognition. The restoration tool uses the full commit IDs. The rows describe **12 separate Git repositories**. IRIS is the thirteenth checkout. The operator map counts internal tool groups and external participants separately.
 
 | Parent | Selected repositories | Keep separate |
 | --- | --- | --- |
@@ -23,6 +23,8 @@ The [source manifest](../../Coordination/sources.json) records a reproducible pu
 | PixieEngineWorkspace `ad37dc0` | PixieEngine `131d4ed`, PixieLib `738be5f`, PixieInspector `73a8224`, PixieEditor `827b924` | The released Editor build package, Engine source, development changes and the game's runtime each have their own identity. |
 | Lumen `65123c7` | Independent game, with Git LFS assets | Public authoring build, public standalone export and private development are separate configurations. |
 | NekoLib `7ce7f6d` | Independent library family at `v3.1.0` | Released packages, a newly built candidate and the version an application resolved are separate evidence. |
+
+**Optional shared store.** [vD-Resources](VDR.md) joined the public coordination map after the first release. The [asset selection](../../Coordination/assets.json) records the reviewed commit `8bd25a4`, five catalog entries and their digests. Run `.\iris.cmd assets --root "$HOME/dev/iris-v1"` from current IRIS to verify the copies already in a recovered v1.0.0 tree.
 
 Prefer a full clone using the individual guide if you need branch history, tags or long-term development. Use the following procedure to reproduce this exact selection without relying on branch names. An earlier diagnostic in the IRIS operator guides is evidence about its named machine and revision. For a fresh public build, the four guides above take precedence.
 
@@ -40,6 +42,8 @@ if ($LASTEXITCODE) { throw 'Source selection or checkout state changed' }
 ```
 
 Expect `12 sources verified`. Each workspace comes first, followed by its children in their expected directories. Every directory has its own `.git`. The script fetches one commit per repository, checks out a detached HEAD, compares each workspace's membership and commits to `composition.json`, then checks the index, working tree and nonignored untracked files. It leaves ignored files alone. A successful check cannot establish the contents of an ignored SDK store. For a single family add `--only Lumen`, `--only NekoLib`, `--only CatgirlsWorkspace` or `--only PixieEngineWorkspace` to **both** commands. Use a new root for each separate restore.
+
+To add the public resource catalog to a new restoration, include `--with-vdr` in both commands. Expect `13 sources verified` for the complete product selection plus `.resources`. Use `--only VDR` for the store alone. The [VDR guide](VDR.md#recover-the-store) covers both cases.
 
 **Large assets are a separate download.** Restoration skips LFS smudging. A checkout can have the right commit while its model files are still text pointers. From the same PowerShell session use the following for the game.
 
@@ -100,6 +104,8 @@ The checks below were run on 1 January 2027. The results apply to the selected r
 | --- | --- | --- |
 | Clone Project IRIS without a credential helper | The initial checkout passed 13 repository tests and two workshop tests. Version 1.0.0 adds six offline recovery tests. Staging carries 418 tool files plus the MIT notice. The provider was paused with no local observation. | No service, paid operation or private study was needed. |
 | Restore from GitHub | Twelve source checkouts matched the full IDs and both workspace compositions. | SDK provisioning, dependencies and compilation are separate steps. |
+| Download v1.0.0 anonymously and recover outside an existing Git checkout | The ZIP matched the release checksum. Both workspace inspections found all four members. Lumen passed `LumenPowerQuality` and `LumenRuntimeAssets`. The recovered IRIS passed 19 repository tests and two workshop tests. | These Lumen checks use `LUMEN_CHECKS_ONLY`. They do not build or run a complete player. |
+| Add the [VDR store](VDR.md) after v1.0.0 | The optional GitHub restore verified 13 repositories. The standalone store matched all five pins. All 21 consumer files in the restored ZIP matched byte for byte. `vdr cp` staged the same Inter font and notice as Lumen. | The first release contains the consumer copies. The separate store and the later coordination commands are optional. |
 | Recover from an offline archive on the reference machine | A fresh extraction restored all twelve Git checkouts. Lumen's 422 distinct LFS objects populated 592 files with no pointers left. Git LFS integrity checks and the runtime asset check passed. | The [public offline kit](Offline.md) excludes machine-specific test logs, personal state and private build prerequisites. |
 | Repeat Pixie recovery in a second directory | The five checkouts verified with both staged patches. The Git trees matched the captured Engine and Editor trees, including previously untracked files. | These development changes need their own builds and consumer acceptance. |
 | Compare the earlier Catgirls installation | The staged CLI and Calibrator agreed on eight replay cases and 44 comparisons. Studio 2.75's simulated catalog report succeeded. The older viewer loaded Pixie `1db5853b` while its baseline required `4b08aa27`. | No rebuild was performed. Use the public recipe's own selection for a new checkout. |

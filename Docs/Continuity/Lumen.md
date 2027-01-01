@@ -168,6 +168,8 @@ For a slow frame, first reproduce with one player and an identical camera. `tool
 
 ## Prepare a handoff
 
+**Check the font and its notice together.** The game declares `fonts/inter-regular.ttf` and `fonts/inter-license.txt` in `lumen_assets`. From a current IRIS checkout, run `.\iris.cmd assets lumen --root "$tree"` where `$tree` is the parent of `Lumen`. This [VDR check](VDR.md#verify-the-receivers) works without the store. Verify inclusion in the actual player export below.
+
 1. **Compare inputs.** From a clean candidate after configuration, run the command below. For the managed player substitute `build/lumen` for `build/public-release`. A changed file, missing path or difference in names warrants review. Exit code 2 means the check could not run.
 
    ```powershell

@@ -23,7 +23,7 @@ class IrisTests(unittest.TestCase):
         self.root = Path(temp.name).resolve()
         self.here = self.root / "Coordination"
         self.here.mkdir()
-        for name in ("resources", "projects", "relations", "pipelines"):
+        for name in ("resources", "projects", "relations", "pipelines", "assets"):
             shutil.copyfile(iris.HERE / f"{name}.json", self.here / f"{name}.json")
         self.enterContext(patch.object(iris, "HERE", self.here))
 
@@ -70,6 +70,27 @@ class IrisTests(unittest.TestCase):
                 self.assertTrue(iris.local(entry["path"]).is_file())
         with self.assertRaises(ValueError):
             iris.local("iris/../external")
+
+    def test_vdr_project_and_manual_asset_review(self):
+        board = iris.Map()
+        self.assertEqual(set(board.assets.public), {
+            "catgirls-studio", "pixieengine", "pixieeditor", "lumen", "nekolib"})
+        self.assertEqual(sum(len(board.assets.copies[key]) for key in board.assets.public), 21)
+        self.assertIn("vaw", board.assets.copies)
+        self.assertNotIn("vdr", board.scope("nekolib"))
+        self.assertEqual(board.projects["vdr"]["root"], "dev/.resources")
+        with patch.dict(iris.ROOTS, {"dev": self.root}):
+            self.assertEqual(board.plan("asset-review"), 2)
+            store = self.root / ".resources"
+            for name in ("AGENTS.md", "manifest.json", "tools/vdr.py", "vdr.cmd"):
+                path = store / name
+                path.parent.mkdir(exist_ok=True, parents=True)
+                path.touch()
+            with patch("iris.importlib.util.find_spec", return_value=True), \
+                    patch("iris.shutil.which", return_value="available"):
+                self.assertEqual(board.plan("asset-review"), 3)
+            board.resources["disabledByProject"]["vdr"] = ["vdr"]
+            self.assertEqual(board.plan("asset-review"), 2)
 
     def test_stage_and_repeat(self):
         dest = self.root / "study"

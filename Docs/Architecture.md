@@ -61,12 +61,28 @@ A workspace composition specifies the set of repositories and packages to assemb
 | Which producer can satisfy a request and how to verify the result | IRIS operator, currently a person or Codex during an active conversation | [Plans](../Coordination/pipelines.json), [connections](Contracts.md) and the receiving project's checks |
 | Which repositories form a workspace, which commits and package manifests they select | Each workspace root | `workplace.json` declares membership. `composition.json` selects source revisions, dependencies and packages. `recipes/solution.json` describes the solution. |
 | Which instructions, profiles, skills and local coordination services apply in an installed project | VAW and the project owner | Installed project guidance, bindings and activation records. A portable checkout has its own bootstrap instructions. |
-| Which reusable icon, logo or asset has a known identity and provenance | The private resource store, VDR | `dev/.resources/AGENTS.md` and `vdr info`. An alias identifies a file. A tag selects a set. Review terms before a handoff. |
+| Which reusable icon, logo or asset has a known identity and provenance | The public [vD-Resources store](Continuity/VDR.md) | `dev/.resources/AGENTS.md` and `vdr info`. An alias identifies a file. A tag selects a set. Review terms before a handoff. |
 | What ships and which tests count | The consuming project | Its asset declaration, build selection, package inventory and acceptance evidence |
 
 IRIS stands for **Interproject Resource Integration & Synthesis**. Its [reader](../Coordination/iris.py) inspects records. It can open a loopback workshop or copy tracked sources on explicit commands. It has no resident job scheduler. There is no central transaction across repositories. A plan cannot grant authority, change another project's configuration, pair conversations or send an image request.
 
 VAW means **Void Agent Workplace**. It manages work inside bound projects. The workspace roots and Lumen can have VAW installations. The [public IRIS recovery procedure](Continuity/README.md) operates independently. The optional IRIS installation check reads some installed records. A clean clone can run its own tests without VAW.
+
+### Shared assets across the three views
+
+`vdr` identifies both a project in the [operator map](../Coordination/projects.json) and a CLI available to several projects. The six arrows describe files already held by receivers. A change to the source store leaves every installed binary and checked-in copy unchanged.
+
+```mermaid
+flowchart LR
+    VDR["vD-Resources"] -->|Inter and notice| Game["Lumen"]
+    VDR -->|Inter, notice and PNG| Samples["PixieEngine samples"]
+    VDR -->|ICO| Editor["PixieEditor"]
+    VDR -->|ICO| Studio["CatgirlsStudio"]
+    VDR -->|PNG and ICO| Neko["NekoLib docs and BundlerTool"]
+    VDR -->|ICO| Setup["VAW Setup"]
+```
+
+The [file checks](Continuity/VDR.md#verify-the-receivers) compare each copy against a reviewed digest. An exact match establishes content identity. It cannot establish who first made the copy. Each consumer's own project file or packaging list determines where the resource is used. VAW Setup is local to the reference environment. The five public receivers can be checked independently.
 
 ## Find a checkout
 
@@ -95,8 +111,8 @@ Home
 │  │  └─ SDKs                      separate public and internal selections
 │  ├─ Lumen [Git]             game, installed actor pairs and tests
 │  ├─ VAW [Git]               governance source
-│  ├─ .resources [Git]        VDR asset store
-│  └─ NekoLib [Git]           compatibility context
+│  ├─ .resources [Git]        public vD-Resources catalog and CLI
+│  └─ NekoLib [Git]           .NET libraries, reference manual and tools
 └─ Pictures/Catgirls/Iris     private inputs, studies and run evidence
 ```
 
