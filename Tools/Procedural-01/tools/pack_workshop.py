@@ -29,8 +29,9 @@ archive=options.output
 DOC=options.docs/'Violeta.md'
 actors=options.lumen/'cmake/IrisActors.cmake'
 notice=options.lumen/'LICENSE'
+iris_notice=options.docs/'LICENSE'
 image=source()
-inputs=[ROOT/path for path in parts]+[DOC, options.docs/'PixieExport.md', options.docs/'Geometry.md', actors, notice, image]
+inputs=[ROOT/path for path in parts]+[DOC, options.docs/'PixieExport.md', options.docs/'Geometry.md', actors, notice, iris_notice, image]
 for item in inputs:
     if not item.is_file():
         parser.error(f'Missing local input: {item}')
@@ -40,6 +41,8 @@ def standalone(text):
            '../Lumen/cmake/IrisActors.cmake':'cmake/IrisActors.cmake'}
     def replace(match):
         label, path = match.groups()
+        if path.startswith('https://github.com/Sakamoto0110/Lumen/blob/') and path.endswith('/cmake/IrisActors.cmake'):
+            return f'[{label}](cmake/IrisActors.cmake)'
         return f'[{label}]({links[path]})' if path in links else label
     return re.sub(r'\[([^]]+)\]\(([^)]+)\)',replace,text)
 
@@ -55,7 +58,8 @@ with ZipFile(archive,'w',compression=ZIP_DEFLATED,compresslevel=7) as z:
     geometry=geometry.replace('Run `python -B optimization/quality/review.py` and `python -B optimization/quality/audit.py` to recheck the recorded release.', 'The release gallery, test harness and game package are available separately in the original workshop.')
     z.writestr('Iris-Workshop/Geometry.md',geometry)
     z.write(actors,'Iris-Workshop/cmake/IrisActors.cmake')
+    z.write(iris_notice,'Iris-Workshop/LICENSE')
     z.write(notice,'Iris-Workshop/LICENSE-Lumen.txt')
 with ZipFile(archive) as z:
-    assert z.testzip() is None and len(z.namelist())==len(set(parts))+6
+    assert z.testzip() is None and len(z.namelist())==len(set(parts))+7
 print(archive,archive.stat().st_size,sha256(archive.read_bytes()).hexdigest())

@@ -77,6 +77,7 @@ class IrisTests(unittest.TestCase):
         self.assertFalse(dest.exists())
         stage.stage(dest)
         actual = {p.relative_to(dest) for p in dest.rglob("*") if p.is_file()}
+        self.assertEqual((dest / "LICENSE").read_bytes(), (REPO / "LICENSE").read_bytes())
         self.assertEqual(set(stage.files()), actual)
         self.assertTrue((dest / "Isolation/Studio.targets").is_file())
         self.assertTrue((dest / "Lumen/LICENSE").is_file())

@@ -96,7 +96,7 @@ The checks below were run on 1 January 2027. The results apply to the selected r
 
 | Exercise | Result | Remaining boundary |
 | --- | --- | --- |
-| Clone Project IRIS without a credential helper | The clean checkout passed 13 repository tests and two workshop tests. A dry run found 418 tool files. The provider was paused with no local observation. | No service, paid operation or private study was needed. |
+| Clone Project IRIS without a credential helper | The clean checkout passed 13 repository tests and two workshop tests. Staging carries 418 tool files plus the MIT notice. The provider was paused with no local observation. | No service, paid operation or private study was needed. |
 | Restore from GitHub | Twelve source checkouts matched the full IDs and both workspace compositions. | SDK provisioning, dependencies and compilation are separate steps. |
 | Recover from an offline archive on the reference machine | A fresh extraction restored all twelve Git checkouts. Lumen's 422 distinct LFS objects populated 592 files with no pointers left. Git LFS integrity checks and the runtime asset check passed. | The offline archive stays local. Public readers use the GitHub sources and LFS steps above. |
 | Repeat Pixie recovery in a second directory | The five checkouts verified with both staged patches. The Git trees matched the captured Engine and Editor trees, including previously untracked files. | These development changes need their own builds and consumer acceptance. |

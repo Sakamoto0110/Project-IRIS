@@ -1,5 +1,7 @@
 # Project IRIS
 
+[MIT License](LICENSE) · [Maintainer guides](Docs/Continuity/README.md) · [Recovery tools](Coordination/restore.py)
+
 **Interproject Resource Integration & Synthesis**
 
 IRIS brings together the source recovery tools, maintainer guides and production tools for four independent projects. Start with the product you want to continue. A new maintainer can recover all twelve Git repositories at known revisions, inspect the changes that had not reached a branch, and follow the build, test and release instructions for each one.
@@ -85,3 +87,9 @@ Run both from a clean clone. The tests cover the repository, the documentation m
 [Character presentation](CharacterPresentation.md) defines standalone 2D, animated 3D and hybrid dialogue. An illustrated close-up is a design option for selected shots. The [connection register](Docs/Contracts.md#iris-production) identifies which transfers have a working consumer.
 
 Use [Violeta](Violeta.md) for workshop controls, [Geometry](Geometry.md) for mesh profiles and [Pixie export](PixieExport.md) for the gameplay format. The [original PixieEngine roadmap](ForPixie.md) preserves requirement IDs and acceptance targets. Check the receiving project for current implementation and release evidence.
+
+## License
+
+Project IRIS is distributed under the [MIT License](LICENSE). This covers the original code, tools, documentation and other original files in this repository. A staged tool directory includes [the same notice](Tools/LICENSE).
+
+Preserve the notices for [meshoptimizer](Tools/Procedural-01/optimization/vendor/meshoptimizer/LICENSE.md), [the Lumen tools](Tools/Lumen/LICENSE), [PixieEngine](Continuity/Changes/PixieEngine.LICENSE.txt) and [PixieEditor](Continuity/Changes/PixieEditor.LICENSE.txt). The Engine patch carries the SMAA notice in `external/smaa/LICENSE.txt`. The source recovery tool retrieves independent repositories. Consult each checkout's notices for its own materials, including Lumen's separate terms for game assets.
